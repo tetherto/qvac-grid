@@ -1,0 +1,142 @@
+{
+  "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "target": "sm120",
+  "entries": [
+    {
+      "m": 1,
+      "k": 2560,
+      "n": 18432,
+      "operation": "kda_qwen3x_nvfp4_gemm_m1_k2560_n18432",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m1_k2560_n18432",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":144,\"sf_k\":40,\"direct_scheduler\":false,\"m1_epilogue\":true,\"cache_policy\":true,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m1_k2560_n18432\"}}"
+    },
+    {
+      "m": 1,
+      "k": 4096,
+      "n": 24576,
+      "operation": "kda_qwen3x_nvfp4_gemm_m1_k4096_n24576",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m1_k4096_n24576",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":192,\"sf_k\":64,\"direct_scheduler\":false,\"m1_epilogue\":true,\"cache_policy\":true,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m1_k4096_n24576\"}}"
+    },
+    {
+      "m": 1,
+      "k": 9216,
+      "n": 2560,
+      "operation": "kda_qwen3x_nvfp4_gemm_m1_k9216_n2560",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m1_k9216_n2560",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":20,\"sf_k\":144,\"direct_scheduler\":true,\"m1_epilogue\":true,\"cache_policy\":true,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m1_k9216_n2560\"}}"
+    },
+    {
+      "m": 1,
+      "k": 12288,
+      "n": 4096,
+      "operation": "kda_qwen3x_nvfp4_gemm_m1_k12288_n4096",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m1_k12288_n4096",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":32,\"sf_k\":192,\"direct_scheduler\":true,\"m1_epilogue\":true,\"cache_policy\":true,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m1_k12288_n4096\"}}"
+    },
+    {
+      "m": 2,
+      "k": 2560,
+      "n": 18432,
+      "operation": "kda_qwen3x_nvfp4_gemm_m2_k2560_n18432",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m2_k2560_n18432",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":144,\"sf_k\":40,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m2_k2560_n18432\"}}"
+    },
+    {
+      "m": 2,
+      "k": 4096,
+      "n": 24576,
+      "operation": "kda_qwen3x_nvfp4_gemm_m2_k4096_n24576",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m2_k4096_n24576",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":192,\"sf_k\":64,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m2_k4096_n24576\"}}"
+    },
+    {
+      "m": 2,
+      "k": 9216,
+      "n": 2560,
+      "operation": "kda_qwen3x_nvfp4_gemm_m2_k9216_n2560",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m2_k9216_n2560",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":20,\"sf_k\":144,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m2_k9216_n2560\"}}"
+    },
+    {
+      "m": 2,
+      "k": 12288,
+      "n": 4096,
+      "operation": "kda_qwen3x_nvfp4_gemm_m2_k12288_n4096",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m2_k12288_n4096",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":32,\"sf_k\":192,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m2_k12288_n4096\"}}"
+    },
+    {
+      "m": 4,
+      "k": 2560,
+      "n": 18432,
+      "operation": "kda_qwen3x_nvfp4_gemm_m4_k2560_n18432",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m4_k2560_n18432",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":144,\"sf_k\":40,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m4_k2560_n18432\"}}"
+    },
+    {
+      "m": 4,
+      "k": 4096,
+      "n": 24576,
+      "operation": "kda_qwen3x_nvfp4_gemm_m4_k4096_n24576",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m4_k4096_n24576",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":192,\"sf_k\":64,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m4_k4096_n24576\"}}"
+    },
+    {
+      "m": 4,
+      "k": 9216,
+      "n": 2560,
+      "operation": "kda_qwen3x_nvfp4_gemm_m4_k9216_n2560",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m4_k9216_n2560",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":20,\"sf_k\":144,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m4_k9216_n2560\"}}"
+    },
+    {
+      "m": 4,
+      "k": 12288,
+      "n": 4096,
+      "operation": "kda_qwen3x_nvfp4_gemm_m4_k12288_n4096",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m4_k12288_n4096",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":32,\"sf_k\":192,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m4_k12288_n4096\"}}"
+    },
+    {
+      "m": 8,
+      "k": 2560,
+      "n": 18432,
+      "operation": "kda_qwen3x_nvfp4_gemm_m8_k2560_n18432",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m8_k2560_n18432",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":144,\"sf_k\":40,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m8_k2560_n18432\"}}"
+    },
+    {
+      "m": 8,
+      "k": 4096,
+      "n": 24576,
+      "operation": "kda_qwen3x_nvfp4_gemm_m8_k4096_n24576",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m8_k4096_n24576",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":192,\"sf_k\":64,\"direct_scheduler\":false,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m8_k4096_n24576\"}}"
+    },
+    {
+      "m": 8,
+      "k": 9216,
+      "n": 2560,
+      "operation": "kda_qwen3x_nvfp4_gemm_m8_k9216_n2560",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m8_k9216_n2560",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":20,\"sf_k\":144,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m8_k9216_n2560\"}}"
+    },
+    {
+      "m": 8,
+      "k": 12288,
+      "n": 4096,
+      "operation": "kda_qwen3x_nvfp4_gemm_m8_k12288_n4096",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m8_k12288_n4096",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":32,\"sf_k\":192,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":false,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m8_k12288_n4096\"}}"
+    },
+    {
+      "m": 9,
+      "k": 17408,
+      "n": 5120,
+      "operation": "kda_qwen3x_nvfp4_gemm_m9_k17408_n5120",
+      "symbol": "kda_qwen3x_nvfp4_gemm_m9_k17408_n5120",
+      "entry": "{\"recipe\":\"kda_qwen3x_nvfp4_gemm\",\"source\":\"python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py\",\"parameters\":{\"sf_m\":1,\"sf_n\":40,\"sf_k\":272,\"direct_scheduler\":true,\"m1_epilogue\":false,\"cache_policy\":true,\"function_name\":\"kda_qwen3x_nvfp4_gemm_m9_k17408_n5120\"}}"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+FlashInfer: build norm.cu/renorm.cu without Python.
+
+Drop <Python.h> and the FLASHINFER_EXT_MODULE_INIT block, whose weak
+PyInit_* called PyModule_Create (the undefined PyModule_Create2 the
+sglang-kernel wheel carried). Operators register through
+TORCH_LIBRARY_FRAGMENT static initializers.
+
+--- a/csrc/pytorch_extension_utils.h
++++ b/csrc/pytorch_extension_utils.h
+@@ -14,7 +14,6 @@
+  * limitations under the License.
+  */
+ #pragma once
+-#include <Python.h>
+ #include <c10/cuda/CUDAGuard.h>
+ #include <c10/cuda/CUDAStream.h>
+ #include <torch/library.h>
+@@ -38,42 +37,10 @@
+ #endif
+ #endif
+ 
+-#ifndef FLASHINFER_EXT_MODULE_INITED
+-#define FLASHINFER_EXT_MODULE_INITED
+-
+-// To expand macros in #name
+-#define FLASHINFER_EXT_MODULE_INIT_EXPAND(name) FLASHINFER_EXT_MODULE_INIT(name)
+-
+-/* Creates a dummy empty module that can be imported from Python.
+-   The import from Python will load the .so consisting of the file
+-   in this extension, so that the TORCH_LIBRARY_FRAGMENT static initializers
+-   are run. */
+-#define FLASHINFER_EXT_MODULE_INIT(name)                                  \
+-  extern "C" {                                                            \
+-  __attribute__((weak)) PyObject* PyInit_##name(void) {                   \
+-    static struct PyModuleDef module_def = {                              \
+-        PyModuleDef_HEAD_INIT,                                            \
+-        #name, /* name of module */                                       \
+-        NULL,  /* module documentation, may be NULL */                    \
+-        -1,    /* size of per-interpreter state of the module,            \
+-                  or -1 if the module keeps state in global variables. */ \
+-        NULL,  /* methods */                                              \
+-        NULL,  /* slots */                                                \
+-        NULL,  /* traverse */                                             \
+-        NULL,  /* clear */                                                \
+-        NULL,  /* free */                                                 \
+-    };                                                                    \
+-    return PyModule_Create(&module_def);                                  \
+-  }                                                                       \
+-  }
+-
+-FLASHINFER_EXT_MODULE_INIT_EXPAND(TORCH_EXTENSION_NAME)
++// qvac-grid: the Python module entry point (FLASHINFER_EXT_MODULE_INIT) is
++// removed. These operators register through TORCH_LIBRARY_FRAGMENT static
++// initializers and are loaded by the C++ runtime, never imported by Python.
+ 
+-#undef FLASHINFER_EXT_MODULE_INIT
+-#undef FLASHINFER_EXT_MODULE_INIT_EXPAND
+-
+-#endif
+-
+ #define _DISPATCH_CASE_I32(c_type, ...) \
+   case at::ScalarType::Int: {           \
+     using c_type = int32_t;             \

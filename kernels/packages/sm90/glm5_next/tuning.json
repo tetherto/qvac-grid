@@ -1,0 +1,584 @@
+{
+  "triton": [
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        2,
+        64,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        2,
+        64,
+        16,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 64,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_gla_fwd_kernel_o",
+      "key": [
+        64,
+        1
+      ],
+      "config": {
+        "BK": 64,
+        "BV": 64,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        4,
+        128,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        4,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        4,
+        128,
+        128,
+        64,
+        1
+      ],
+      "config": {
+        "BK": 128,
+        "BV": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        16,
+        128,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        16,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        16,
+        128,
+        128,
+        64,
+        1
+      ],
+      "config": {
+        "BK": 128,
+        "BV": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        16,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 2,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_sub_chunk",
+      "key": [
+        64,
+        16
+      ],
+      "config": {
+        "num_warps": 1,
+        "num_stages": 4
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        2,
+        256,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        2,
+        256,
+        16,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+      "key": [
+        128,
+        16
+      ],
+      "config": {
+        "BH": 2,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        8,
+        128,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        8,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        8,
+        128,
+        128,
+        64,
+        1
+      ],
+      "config": {
+        "BK": 128,
+        "BV": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        8,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        64,
+        128,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        64,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        64,
+        128,
+        128,
+        64,
+        1
+      ],
+      "config": {
+        "BK": 128,
+        "BV": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        64,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+      "key": [
+        128,
+        64
+      ],
+      "config": {
+        "BH": 2,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        32,
+        128,
+        64,
+        1,
+        1
+      ],
+      "config": {
+        "BS": 32,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        32,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 4,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        32,
+        128,
+        128,
+        64,
+        1
+      ],
+      "config": {
+        "BK": 128,
+        "BV": 128,
+        "num_warps": 8,
+        "num_stages": 2
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        32,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "config": {
+        "BK": 32,
+        "BV": 64,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+      "key": [
+        128,
+        32
+      ],
+      "config": {
+        "BH": 2,
+        "num_warps": 1,
+        "num_stages": 3
+      }
+    }
+  ],
+  "provenance": {
+    "upstream_sglang_commit": "390acf84e31d3b63dac64e021911d94770e55a8c",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "evidence": "h100-node-b:<work>/codex-glmk/g3",
+    "sources": [
+      {
+        "file": "fixture-large/cases.json",
+        "sha256": "22fcc336d884b65d391cc148e430cf0218c9b767443ca813b9a3c28a7ba5cc23"
+      },
+      {
+        "file": "fixture/cases.json",
+        "sha256": "117af9e98766ef7a59da5466c70a2d69816fdfc855d34273449c1d8a6634fac0"
+      },
+      {
+        "file": "checkpoint-layer-fixture/cases.json",
+        "sha256": "01e8b5c47fdf5bb2af968e8e7c729d66c1805d96a80199847e1f24f47fe6f72a"
+      }
+    ],
+    "unquantized_moe": {
+      "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+      "method": "T get_moe_configs up/down for every packaged key",
+      "source_sha256": "b669102fc149afa6b2ad3f55ec0ab6930526836cffd420ba7e78b0cecd0cad7b",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    "tp8": {
+      "upstream_sglang_commit": "390acf84e31d3b63dac64e021911d94770e55a8c",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "command": "tests/glm5_next/kda_fixture.py <work>/kda-tp8-r5 --shape 8 128 128",
+      "evidence": "h100-node-a:<work>/kda-tp8-r5",
+      "sources": [
+        {
+          "file": "kda-tp8-r5/cases.json",
+          "sha256": "ae996a7c19b0dd5baf9d98878029c7a04ebd498fe9af0f1341e638cc4d32fe3e"
+        },
+        {
+          "file": "gate-root/cache/triton/FA5TITHLXQAM5HZ2IJJWJZM46DWU3FLXGQGY2QVIURWBXSQ2XCYA/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+          "sha256": "2cc5396861dbdfd6513e370db457ecb71d3e32efef4f7e99db263cdf52630551"
+        }
+      ]
+    },
+    "attention_dp": {
+      "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+      "gpu": "NVIDIA H100 80GB HBM3",
+      "evidence": "h100-node-a:<work>/evidence",
+      "command": "tests/glm5_next/kda_fixture.py <work>/evidence/run41-tuning-attntp<N> --shape <checkpoint-heads/attention-tp> 128 128 --upstream-revision 999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d --upstream-tree-manifest <T-tree-manifest>",
+      "scope": "Additional rank-local head keys only; existing keys retain their recorded choices.",
+      "sources": [
+        {
+          "file": "run41-tuning-attntp1/cases.json",
+          "sha256": "cc244b4f6d044a8ddd47fa5b4c18b61879952a5b8e059708fcf9ad575ce6fb21"
+        },
+        {
+          "file": "run41-tuning-attntp1/identity.json",
+          "sha256": "d6675b44eeba3000dbd3eefd5bbbd99a3b844e8bc251267a7a7c6d29d4d88416"
+        },
+        {
+          "file": "run41-tuning-attntp2/cases.json",
+          "sha256": "ec3891ed03d97c3e913a917311124913a24346551192ec585fcd38942b8dbaf7"
+        },
+        {
+          "file": "run41-tuning-attntp2/identity.json",
+          "sha256": "27c85781f2e2daa21672fe5553b973825d64ba5adb619f7ab9a94f1180fb3f47"
+        }
+      ]
+    }
+  },
+  "unquantized_moe": [
+    {
+      "num_experts": 289,
+      "intermediate_size_per_partition": 256,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 289,
+      "intermediate_size_per_partition": 512,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 289,
+      "intermediate_size_per_partition": 1024,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 289,
+      "intermediate_size_per_partition": 2048,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 288,
+      "intermediate_size_per_partition": 256,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 288,
+      "intermediate_size_per_partition": 512,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 288,
+      "intermediate_size_per_partition": 1024,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 288,
+      "intermediate_size_per_partition": 2048,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 36,
+      "intermediate_size_per_partition": 2048,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    },
+    {
+      "num_experts": 72,
+      "intermediate_size_per_partition": 2048,
+      "dtype": "bfloat16",
+      "swap_ab": true,
+      "up": {},
+      "down": {}
+    }
+  ]
+}

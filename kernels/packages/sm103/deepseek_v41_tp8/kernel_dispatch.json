@@ -1,0 +1,28 @@
+{
+  "hc_prenorm": {
+    "header": "deep_gemm/impls/sm100_tf32_hc_prenorm_gemm.cuh",
+    "function": "sm100_tf32_hc_prenorm_gemm_impl",
+    "barriers_per_stage": 4,
+    "shared_memory": "device_capacity"
+  },
+  "mqa_logits": {
+    "abi": "umma"
+  },
+  "mxfp8_dense_gemm": {
+    "backend": "flashinfer_cutedsl"
+  },
+  "dsv41_indexer": {
+    "scoring": "deep_gemm_fp4",
+    "index_page_size": 128
+  },
+  "dsv41_decode_attention": {
+    "backend": "swapab_gluon",
+    "max_rows": 40
+  },
+  "dsv41_prefer_custom_all_reduce": {
+    "world_sizes": [
+      8
+    ],
+    "hidden_size": 5120
+  }
+}

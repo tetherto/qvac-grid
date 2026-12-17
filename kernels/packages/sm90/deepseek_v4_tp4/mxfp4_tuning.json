@@ -1,0 +1,1957 @@
+{
+  "flashinfer_moe": [
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 1,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 4
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 1,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 116
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 2,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 53
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 2,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 168
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 4,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 1
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 4,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 164
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 8,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 57
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 8,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 168
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 16,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 57
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 16,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 168
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 32,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 53
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 32,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 168
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 64,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 57
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 64,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 164
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 128,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 57
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 128,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 164
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 256,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 57
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 256,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 164
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 512,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 56
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 512,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 164
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 768,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 64
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 768,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 176
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 1024,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 64
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 1024,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 128
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 1280,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 64
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 1280,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 141
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 1536,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 1536,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 141
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 1792,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 1792,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 141
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 2048,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 2048,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 141
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 2560,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 2560,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 141
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 3072,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 3072,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 205
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 3584,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 3584,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 205
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 4096,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 4096,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 205
+    },
+    {
+      "op": "trtllm::fused_moe::gemm1",
+      "runner": "MoERunner",
+      "m_bucket": 8192,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 73
+    },
+    {
+      "op": "trtllm::fused_moe::gemm2",
+      "runner": "MoERunner",
+      "m_bucket": 8192,
+      "shapes": [
+        [
+          4096
+        ],
+        [
+          256,
+          1024,
+          2048
+        ],
+        [
+          0
+        ],
+        [
+          256,
+          4096,
+          256
+        ],
+        [
+          0
+        ]
+      ],
+      "extras": [
+        "torch.bfloat16",
+        "torch.uint8",
+        "torch.bfloat16",
+        "6",
+        "4",
+        "1",
+        "1",
+        "False",
+        "False",
+        "True",
+        "False",
+        "False",
+        "False",
+        "True",
+        "3",
+        "False",
+        "False"
+      ],
+      "tactic": 205
+    }
+  ],
+  "provenance": {
+    "upstream": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+    "cache_sha256": "b1ce06049c6e3facca4188db0df5a11c0f58d795e95ef4c081407cdfe3ba9cc1",
+    "metadata": {
+      "flashinfer_version": "0.7.4",
+      "cuda_version": "13.0",
+      "cublas_version": "12.8.4",
+      "cudnn_version": "92400",
+      "cudnn_frontend_version": "1.32.0",
+      "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:3a39c9841ae320effc42bfed7706e579fc1a22d18edc550bc603ce71c483b70b;nvidia-cutlass-dsl-libs-base==4.8.0:6cd55588448374d01fb369cb0b78cafd452dc2e9ba7a1746db7719f9054ea731;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1:9139431ee48873ee481885a71e0ebd866c49a65816a2f5678167f201dcf0d3d5",
+      "gpu": "NVIDIA H100 80GB HBM3"
+    },
+    "source": {
+      "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+      "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+      "files": 12540
+    },
+    "normalizer_sha256": "2fac356b82ce36bf4d197c2e6f33cb71797ca51f6d3a1640729084f2d576eab1",
+    "validation_sha256": "db1dc8b5f49d810a1809a00e2dfc2151924fa458bb6da5f3ff456333d76704ef",
+    "raw_profile_log_sha256": "4068ccd41b9d584d0953853c63f9ec78d7192bf6ec78fe9e8121086c0f2f1203"
+  }
+}

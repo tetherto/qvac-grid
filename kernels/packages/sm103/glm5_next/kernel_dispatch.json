@@ -1,0 +1,15 @@
+{
+  "block_fp8_gemm": {
+    "backend": "deep_gemm",
+    "scale_fmt": "ue8m0_packed"
+  },
+  "hc_prenorm": {
+    "header": "deep_gemm/impls/sm100_tf32_hc_prenorm_gemm.cuh",
+    "function": "sm100_tf32_hc_prenorm_gemm_impl",
+    "barriers_per_stage": 4,
+    "shared_memory": "device_capacity"
+  },
+  "mqa_logits": {
+    "abi": "umma"
+  }
+}

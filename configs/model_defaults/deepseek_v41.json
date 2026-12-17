@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "deepseek-v41-fused-indexer-prefill",
+      "architecture": "DeepseekV41ForCausalLM",
+      "values": {
+        "--enable-fused-indexer-prefill": true
+      },
+      "reason": "The fused dense prefill index scorer raises long-context prefill throughput and lowers time to first token."
+    },
+    {
+      "id": "deepseek-v41-flash-h100-80gb-tp8",
+      "architecture": "DeepseekV41ForCausalLM",
+      "model_type": "deepseek_v41",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          32,
+          32
+        ],
+        "expert_dtype": "fp4"
+      },
+      "tp_size": 8,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "launch_layout": {
+        "tp_size": 8,
+        "attn_dp_size": 8,
+        "enable_dp_lm_head": true
+      },
+      "values": {
+        "--context-length": 524288,
+        "--max-running-requests": 64,
+        "--chunked-prefill-size": 4096,
+        "--enable-exact-chunk-fill": true,
+        "--cuda-graph-backend-prefill": "breakable",
+        "--disable-overlap-after-prefill": true,
+        "--moe-runner-backend": "humming",
+        "--engram-config": {
+          "placement": "cpu"
+        },
+        "--mem-fraction-static": 0.874,
+        "--max-total-tokens": 10617088,
+        "--speculative-algorithm": "DSPARK",
+        "--enable-fused-indexer-prefill": true,
+        "--enable-prefill-delayer": true,
+        "--prefill-delayer-max-wait-ms": 10
+      },
+      "speculative_expert_layout": {
+        "algorithm": "DSPARK",
+        "attn_dp_size": 8,
+        "ep_size": 8,
+        "backend": "humming_adaptive",
+        "attn_dp_rank_values": {
+          "--chunked-prefill-size": 8192
+        },
+        "overlap_rank_chunks": [
+          4096,
+          8192
+        ],
+        "values": {
+          "--context-length": 1048576,
+          "--max-running-requests": 90,
+          "--mem-fraction-static": 0.95,
+          "--max-total-tokens": 11249920,
+          "--enable-two-batch-overlap": true,
+          "--enable-tbo-fused-moe-finalize": true
+        }
+      },
+      "attn_dp_rank_values": {
+        "--chunked-prefill-size": 4096
+      },
+      "reason": "With 8 visible H100 80GB GPUs a bare launch takes TP8 with attention DP8 and the DP LM head (the DP8 DSpark layout), which decodes and prefills much faster than plain TP8 at the same peak memory; each layout flag passed explicitly wins. CPU Engram frees device memory for KV, so fraction .874 with these KV, request and chunk limits serves the 524,288-token context with 64 running requests. DSpark drafts from the checkpoint's draft head, with the draft count picked per decode batch size, and Humming MoE is faster than Marlin. Chunk 4096 with exact chunk fill, breakable prefill graphs and the early prefill result lowers time to first token; other attention-DP launches prefill 4096 tokens per rank. The DP8 DSpark layout prefills 8192 tokens per rank with two-batch overlap and grouped MoE finalize for faster decode and prefill, and serves the 1,048,576-token context with 90 running requests (11 per rank) from an 11,249,920-token pool per rank (90M over eight ranks, rounded down to the 256-token page): 11 requests of 983,040 prompt tokens per rank fill 96% of the pool and peak at 78.0 GiB per GPU. With DSpark under attention DP the prefill delayer starts a burst's prefill on all ranks together, which raises prefill throughput; its 10 ms wall-clock bound keeps the wait of a request that arrives alone to one scheduling pass.",
+      "adaptive_values": {
+        "--speculative-adaptive": true,
+        "--speculative-adaptive-policy": "cost",
+        "--speculative-adaptive-config": "v41-tp8-drafts.json",
+        "--cuda-graph-bs-decode": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64
+        ]
+      }
+    },
+    {
+      "id": "deepseek-v41-flash-nvfp4-h100-80gb-tp8",
+      "architecture": "DeepseekV41ForCausalLM",
+      "model_type": "deepseek_v41",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          32,
+          32
+        ],
+        "expert_dtype": "fp4",
+        "moe_quant_algo": "NVFP4",
+        "group_size": 16
+      },
+      "tp_size": 8,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "launch_layout": {
+        "tp_size": 8,
+        "attn_dp_size": 8,
+        "enable_dp_lm_head": true
+      },
+      "values": {
+        "--context-length": 524288,
+        "--max-running-requests": 64,
+        "--chunked-prefill-size": 4096,
+        "--enable-exact-chunk-fill": true,
+        "--cuda-graph-backend-prefill": "breakable",
+        "--disable-overlap-after-prefill": true,
+        "--moe-runner-backend": "humming",
+        "--engram-config": {
+          "placement": "cpu"
+        },
+        "--mem-fraction-static": 0.874,
+        "--max-total-tokens": 10617088,
+        "--speculative-algorithm": "DSPARK",
+        "--enable-fused-indexer-prefill": true
+      },
+      "speculative_expert_layout": {
+        "algorithm": "DSPARK",
+        "attn_dp_size": 8,
+        "ep_size": 8,
+        "backend": "humming_adaptive",
+        "alternate_backends": ["marlin"],
+        "attn_dp_rank_values": {
+          "--chunked-prefill-size": 8192
+        },
+        "overlap_rank_chunks": [
+          4096,
+          8192
+        ],
+        "values": {
+          "--context-length": 1048576,
+          "--max-running-requests": 80,
+          "--mem-fraction-static": 0.95,
+          "--max-total-tokens": 9999872,
+          "--enable-two-batch-overlap": true,
+          "--enable-tbo-fused-moe-finalize": true
+        }
+      },
+      "attn_dp_rank_values": {
+        "--chunked-prefill-size": 4096
+      },
+      "reason": "Adaptive Humming runs group-16 NVFP4 experts with BF16 activations, distributing short batches over tensor ranks and wide batches over expert owners. CPU Engram reserves device memory for the attention-DP context and KV pool. The DP8 DSpark layout serves the 1,048,576-token context with 80 running requests (10 per rank) from its 9,999,872-token pool per rank: 10 requests of 983,040 prompt tokens per rank fill 98% of the pool and peak at 78.7 GiB per GPU. The group-16 experts take 2.2 GiB more per GPU than the FP4 experts, so the pool stays below that checkpoint's.",
+      "adaptive_values": {
+        "--speculative-adaptive": true,
+        "--speculative-adaptive-policy": "cost",
+        "--speculative-adaptive-config": "v41-tp8-drafts.json",
+        "--cuda-graph-bs-decode": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48,
+          56,
+          64
+        ]
+      }
+    },
+    {
+      "id": "deepseek-v41-flash-b300-tp4",
+      "architecture": "DeepseekV41ForCausalLM",
+      "model_type": "deepseek_v41",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          32,
+          32
+        ],
+        "expert_dtype": "fp4"
+      },
+      "tp_size": 4,
+      "gpu": {
+        "compute_capability": [
+          10,
+          3
+        ],
+        "device_name": "NVIDIA B300 SXM6 AC",
+        "memory_min_bytes": 280000000000,
+        "memory_max_bytes": 300000000000
+      },
+      "launch_layout": {
+        "tp_size": 4,
+        "exact_device_count": true
+      },
+      "values": {
+        "--context-length": 524288,
+        "--max-running-requests": 128,
+        "--mem-fraction-static": 0.9,
+        "--chunked-prefill-size": 8192,
+        "--enable-exact-chunk-fill": true,
+        "--cuda-graph-backend-prefill": "breakable",
+        "--disable-overlap-after-prefill": true,
+        "--speculative-algorithm": "DSPARK"
+      },
+      "attn_dp_rank_values": {
+        "--chunked-prefill-size": 8192
+      },
+      "reason": "A bare launch on four visible B300 GPUs, or --tp-size 4, takes TP4 serving with DSpark, a 512K context and 128 running requests. DSpark raises output throughput over no draft by 2.8x/1.5x/1.2x at 1/16/64 requests (1024-token prompts, 2048 output tokens) and decode throughput by 1.3-2.0x on 16K and 64K-token prompts; at 128 requests it is level. Fraction .90 is the largest tested that starts with the draft (.93 runs out of memory at startup) and leaves a 65M-token KV pool; 256 running requests do not start at .90 or .85 with this context. Breakable prefill graphs, exact chunk fill, the early prefill result and 8192-token chunks lower TTFT; against 4096-token chunks, 8192 lowers TTFT by 16-25% at 64 to 256 requests. The FP4 indexer scores prefill itself, so the fused indexer prefill entry does not apply."
+    },
+    {
+      "id": "deepseek-v41-flash-b300-tp8",
+      "architecture": "DeepseekV41ForCausalLM",
+      "model_type": "deepseek_v41",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          32,
+          32
+        ],
+        "expert_dtype": "fp4"
+      },
+      "tp_size": 8,
+      "gpu": {
+        "compute_capability": [
+          10,
+          3
+        ],
+        "device_name": "NVIDIA B300 SXM6 AC",
+        "memory_min_bytes": 280000000000,
+        "memory_max_bytes": 300000000000
+      },
+      "launch_layout": {
+        "tp_size": 8,
+        "attn_dp_size": 8,
+        "ep_size": 8,
+        "enable_dp_lm_head": true,
+        "exact_device_count": true
+      },
+      "values": {
+        "--context-length": 524288,
+        "--max-running-requests": 256,
+        "--mem-fraction-static": 0.72,
+        "--chunked-prefill-size": 8192,
+        "--enable-exact-chunk-fill": true,
+        "--cuda-graph-backend-prefill": "breakable",
+        "--disable-overlap-after-prefill": true,
+        "--enable-prefill-delayer": true,
+        "--prefill-delayer-max-wait-ms": 60,
+        "--prefill-delayer-lone-wait-ms": 2,
+        "--speculative-algorithm": "DSPARK"
+      },
+      "attn_dp_rank_values": {
+        "--chunked-prefill-size": 8192
+      },
+      "reason": "A bare launch on eight visible B300 GPUs takes TP8 with attention DP8, expert parallelism 8 and the DP LM head, with DSpark, 8192 prefill tokens per shard, a 512K context and 256 running requests; each layout flag passed explicitly wins, and --attn-dp-size 1 keeps plain TP8 with tensor-parallel experts. Both the MXFP4 and the NVFP4 checkpoint match. ShareGPT prompts, 1024 output tokens, CC off, bare launches: against plain TP8, MXFP4 decodes 16K-token prompts 1.0x/1.5x/1.8x and 64K-token prompts 1.4x/2.0x/2.3x as fast at 8/32/64 users, and NVFP4 1.0x/1.7x/2.0x and 1.5x/2.1x/2.6x; prompt throughput is 3.0x-4.6x at 8 to 64 users for both. At one user plain TP8 decodes 1.2x-2.0x as fast and prefills as fast. Fraction .72 starts with the draft and 256 requests and leaves a KV pool of 75.8M (MXFP4) or 81.9M (NVFP4) tokens per attention-DP rank, 4.5x-4.9x the 16.8M a rank's 32 requests can hold at the 512K context; .80 and .85 also start (MXFP4: 89.4M and 97.9M per rank). Breakable prefill graphs and the early prefill result apply only without attention DP. The FP4 indexer scores prefill itself, so the fused indexer prefill entry does not apply."
+    }
+  ]
+}

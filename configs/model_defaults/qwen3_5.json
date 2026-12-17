@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "qwen38-27b-mixed-nvfp4-rtx5090-32gb-tp1",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": {
+        "quant_method": "modelopt",
+        "quant_algo": "MIXED_PRECISION",
+        "config_groups": {
+          "group_1": {
+            "weights": {
+              "num_bits": 4,
+              "type": "float",
+              "group_size": 16
+            }
+          }
+        }
+      },
+      "tp_size": 1,
+      "gpu": {
+        "compute_capability": [
+          12,
+          0
+        ],
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "memory_min_bytes": 32000000000,
+        "memory_max_bytes": 35000000000
+      },
+      "values": {
+        "--context-length": 180224,
+        "--kv-cache-dtype": "fp8_e4m3",
+        "--mem-fraction-static": 0.915,
+        "--max-running-requests": 1,
+        "--max-mamba-cache-size": 5,
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4,
+        "--cuda-graph-backend-prefill": "disabled"
+      },
+      "reason": "One request with NEXTN 3/1/4 and FP8 target and draft KV; five recurrent slots serve the request and the radix cache. Eager prefill frees 1072 MiB of prefill graphs at no measured speed cost (16K/64K prompt and decode, 32-1024-token TTFT). Memory fraction 0.915 is the largest that keeps 300 MiB free at the full-context peak: 184454 tokens, context 180224."
+    },
+    {
+      "id": "qwen38-27b-mixed-nvfp4-rtx5090-32gb-tp2",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": {
+        "quant_method": "modelopt",
+        "quant_algo": "MIXED_PRECISION",
+        "config_groups": {
+          "group_1": {
+            "weights": {
+              "num_bits": 4,
+              "type": "float",
+              "group_size": 16
+            }
+          }
+        }
+      },
+      "tp_size": 2,
+      "gpu": {
+        "compute_capability": [
+          12,
+          0
+        ],
+        "device_name": "NVIDIA GeForce RTX 5090",
+        "memory_min_bytes": 32000000000,
+        "memory_max_bytes": 35000000000
+      },
+      "values": {
+        "--kv-cache-dtype": "fp8_e4m3",
+        "--mem-fraction-static": 0.92,
+        "--max-running-requests": 4,
+        "--max-mamba-cache-size": 20,
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4,
+        "--cuda-graph-backend-prefill": "disabled"
+      },
+      "reason": "Four concurrent requests with NEXTN 3/1/4 and FP8 target and draft KV; twenty recurrent slots serve them and the radix cache. Eager prefill frees 1304 MiB per GPU of prefill graphs at no measured speed cost. Memory fraction 0.92 is the largest that keeps 300 MiB free on GPU 0 (which also holds the image preprocessor) with four requests filling the 919477-token pool."
+    },
+    {
+      "id": "qwen38-27b-mixed-nvfp4-gb10-tp1",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": {
+        "quant_method": "modelopt",
+        "quant_algo": "MIXED_PRECISION",
+        "config_groups": {
+          "group_1": {
+            "weights": {
+              "num_bits": 4,
+              "type": "float",
+              "group_size": 16
+            }
+          }
+        }
+      },
+      "tp_size": 1,
+      "gpu": {
+        "compute_capability": [
+          12,
+          1
+        ],
+        "device_name": "NVIDIA GB10"
+      },
+      "values": {
+        "--kv-cache-dtype": "fp8_e4m3",
+        "--mem-fraction-static": 0.799,
+        "--max-running-requests": 4,
+        "--max-mamba-cache-size": 20,
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4
+      },
+      "reason": "Four concurrent requests filled the checkpoint context with NEXTN 3/1/4, FP8 KV and twenty recurrent slots. With radix caching enabled, fraction 0.799 left 16.32 GiB of unified memory available at peak. Fraction 0.800 fell below 16 GiB."
+    },
+    {
+      "id": "qwen38-27b-mixed-nvfp4-h100-80gb-tp1",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": {
+        "quant_method": "modelopt",
+        "quant_algo": "MIXED_PRECISION",
+        "config_groups": {
+          "group_1": {
+            "weights": {
+              "num_bits": 4,
+              "type": "float",
+              "group_size": 16
+            }
+          }
+        }
+      },
+      "tp_size": 1,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--kv-cache-dtype": "fp8_e4m3",
+        "--mem-fraction-static": 0.94,
+        "--max-running-requests": 4,
+        "--max-mamba-cache-size": 20,
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4
+      },
+      "reason": "Four concurrent requests filled the checkpoint context with NEXTN 3/1/4, FP8 KV and twenty recurrent slots. With radix caching enabled, fraction 0.94 allocated 1,471,246 KV tokens and left 923 MiB free at peak. Fraction 0.95 ran out of memory during the fill."
+    },
+    {
+      "id": "qwen38-27b-bf16-h100-80gb-tp1-nextn",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": "none",
+      "tp_size": 1,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4,
+        "--mem-fraction-static": 0.9,
+        "--mamba-full-memory-ratio": 2.5,
+        "--enable-linear-replayssm-spec": true
+      },
+      "reason": "Static NEXTN 3/1/4 with the ReplaySSM ring raises output throughput 2.2-4.2x over the plain launch at 1.09x rank memory. The automatic fraction admits no request with NEXTN; fraction .90 and Mamba/KV ratio 2.5 give 48 running requests. With ReplaySSM, tokens may differ from the flag-off path at near-ties."
+    },
+    {
+      "id": "qwen38-27b-bf16-h100-80gb-tp2-nextn",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "model_type": "qwen3_5",
+      "quantization": "none",
+      "tp_size": 2,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--speculative-algorithm": "NEXTN",
+        "--speculative-num-steps": 3,
+        "--speculative-eagle-topk": 1,
+        "--speculative-num-draft-tokens": 4,
+        "--mamba-full-memory-ratio": 2.5,
+        "--max-total-tokens": 262144,
+        "--cuda-graph-bs-decode": [
+          1,
+          2,
+          4,
+          8,
+          16,
+          32,
+          48
+        ],
+        "--cuda-graph-max-bs-decode": 48,
+        "--enable-linear-replayssm-spec": true
+      },
+      "reason": "Static NEXTN 3/1/4 with the ReplaySSM ring; Mamba/KV ratio 2.5, a 262,144-token KV pool and decode graphs up to batch 48 keep the full context without recurrent-pool queueing at 32 users. ReplaySSM adds 12% output throughput at 32 users and 26% at 64; tokens may differ from the flag-off path at near-ties."
+    }
+  ]
+}

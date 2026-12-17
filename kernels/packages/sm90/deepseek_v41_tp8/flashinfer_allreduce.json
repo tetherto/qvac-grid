@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "description": "Per-GPU one-shot limit of FlashInfer's plain TRT-LLM all-reduce, in MiB of FlashInfer's communication size (token_num * hidden_size * 2 * world_size * 2 bytes). Where no entry matches every rank's device, FlashInfer's B200-tuned _use_oneshot_heuristics applies; the fused residual-RMSNorm pattern always keeps it. One-shot and two-shot both sum ranks 0..N-1 in fp32, so the plain output is identical. custom_all_reduce_first: plain all-reduce sizes (bytes, inclusive) that CustomAllReduceV2 takes before FlashInfer's where its own table accepts them (upstream dispatches FlashInfer first); its 1-shot, 2-shot and multicast algorithms also sum ranks in fp32 and matched FlashInfer bitwise.",
+  "all_reduce_oneshot_max_comm_mib": [
+    {
+      "device_name": "NVIDIA H100 80GB HBM3",
+      "world_size": 4,
+      "max_comm_mib": 14
+    },
+    {
+      "device_name": "NVIDIA H100 80GB HBM3",
+      "world_size": 8,
+      "max_comm_mib": 8
+    }
+  ],
+  "custom_all_reduce_first": [
+    {
+      "device_name": "NVIDIA H100 80GB HBM3",
+      "world_size": 8,
+      "min_bytes": 1,
+      "max_bytes": 7864320
+    }
+  ]
+}

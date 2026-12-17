@@ -1,0 +1,224 @@
+{
+  "description": "Humming (vllm-project/humming) MoE GEMM kernels compiled at run time, as upstream SGLang's opt-in `--moe-runner-backend humming` (python/sglang/srt/layers/moe/moe_runner/humming.py, layers/quantization/humming_utils.py) compiles them: no package ships humming kernels. The sidecar runs tools/aot/humming_kernels.py in a child process on the requesting GPU with the pinned humming-kernels release installed in the sidecar's interpreter; that child calls the release's own layer preparation (transform.prepare_layer_config, the schema the checkpoint names), its device heuristics (tune.get_heuristics_config) and HummingKernel.prepare_kernels, which compiles every interval of the tuning table with the release's NVRTC driver, and RepackWeightKernel for the expert weight layout. The server loads the returned cubins and launches them with the release's launcher logic (src/layers/moe/humming_launcher.cpp, from csrc/launcher of the same release); kernel metadata come from each cubin's symbols. humming_kernels_version pins the release upstream 999a6fa3d installs. supported_layouts lists the expert layouts the native weight transform implements; any other layout the release resolves is rejected by name.",
+  "humming_kernels_version": "0.1.18",
+  "source": "https://github.com/vllm-project/humming",
+  "license": "Apache-2.0",
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "upstream_sources": [
+    "python/sglang/srt/layers/moe/moe_runner/humming.py",
+    "python/sglang/srt/layers/quantization/humming_utils.py",
+    "python/sglang/srt/layers/quantization/mxfp4_humming_moe.py"
+  ],
+  "pad_n_to_multiple": 128,
+  "pad_k_to_multiple": 64,
+  "padding_note": "Upstream pads N to 256 and K to 128 (humming_utils.prepare_humming_moe_layer). 128/64 is a recorded deviation (docs/PARITY_AUDIT.md, AGENTS.md section 3): zero padding leaves the product unchanged, the release's heuristics accept it (block_n halves until it divides the padded N, minimum 64), and the V4.1 TP8 expert shard (w13 N 576, w2 K 288) then pads to 640/320 like Marlin instead of 768/384, which spends 20% more expert bytes per routed row. The upstream differential prepares upstream's layer with these multiples.",
+  "supported_layouts": [
+    {
+      "quant_method": "nvfp4",
+      "a_dtype": "bfloat16",
+      "note": "Group-16 E4M3 weight scales with a per-expert global scale."
+    },
+    {
+      "quant_method": "mxfp4",
+      "a_dtype": "bfloat16",
+      "note": "W4A16 MXFP4 experts (E8M0 group-32 scales, BF16 activations); T's default input schema (SGLANG_HUMMING_INPUT_QUANT_CONFIG unset)"
+    }
+  ],
+  "tuning_overrides_note": "Measured tile configurations for one expert GEMM on one device class (keys: SM version and count, expert count, padded N and K, dtypes, GEMM type); over the routed-row intervals listed (rows = tokens x top-k) they replace the release heuristic's choice, every other row count keeps the release's. The heuristic assumes uniform routing (DeviceHeuristics.expert_probability_cv 0); real verify batches route unevenly. Entries: DeepSeek V4.1 TP8 expert shard on H100 SXM (384 experts, w13 N640/K5120, w2 N5120/K320 after the 128/64 padding); DeepSeek V4.1 EP8 expert rank on H100 SXM (48 local experts, FP8 activations, w13 N4608/K5120, w2 N5120/K2304): for a grouped GEMM the row count is the rank's estimated local routes. Decode sizes (w13): the popular experts of a decode batch hold more rows than one 8-row tile, each tile reading the expert's weights again, so a 24-row tile reads them less often. Prefill sizes (w13 and w2, 16,384 to 98,304 rows): the heuristic varies the row tile between 120 and 160 rows with the row count; one 176-row tile measured faster at every row count sampled in that range, for even and uneven routing, and slower below it. Outputs are bit-identical for every row tile.",
+  "tuning_overrides": [
+    {
+      "sm_version": 90,
+      "num_sms": 132,
+      "num_experts": 384,
+      "a_dtype": "bfloat16",
+      "b_dtype": "float4e2m1",
+      "gemm_type": "indexed",
+      "shape_n": 5120,
+      "shape_k": 320,
+      "intervals": [
+        {
+          "min": 180,
+          "max": 420,
+          "tuning": {
+            "mma_type": "wgmma",
+            "block_shape": [
+              8,
+              256,
+              64
+            ],
+            "warp_shape": [
+              8,
+              64,
+              64
+            ],
+            "num_stages": 4,
+            "num_ctas_per_sm": 4,
+            "use_stream_k": false,
+            "use_tma": false,
+            "use_warp_spec": false
+          }
+        },
+        {
+          "min": 1300,
+          "max": 2464,
+          "tuning": {
+            "mma_type": "wgmma",
+            "block_shape": [
+              16,
+              256,
+              64
+            ],
+            "warp_shape": [
+              16,
+              64,
+              64
+            ],
+            "num_stages": 4,
+            "num_ctas_per_sm": 4,
+            "use_stream_k": false,
+            "use_tma": false,
+            "use_warp_spec": false
+          }
+        }
+      ]
+    },
+    {
+      "sm_version": 90,
+      "num_sms": 132,
+      "num_experts": 384,
+      "a_dtype": "bfloat16",
+      "b_dtype": "float4e2m1",
+      "gemm_type": "indexed",
+      "shape_n": 640,
+      "shape_k": 5120,
+      "intervals": [
+        {
+          "min": 1900,
+          "max": 2464,
+          "tuning": {
+            "mma_type": "mma",
+            "block_shape": [
+              8,
+              128,
+              64
+            ],
+            "warp_shape": [
+              8,
+              64,
+              32
+            ],
+            "num_stages": 4,
+            "num_ctas_per_sm": 4,
+            "use_stream_k": false,
+            "use_tma": false,
+            "use_warp_spec": false
+          }
+        }
+      ]
+    },
+    {
+      "sm_version": 90,
+      "num_sms": 132,
+      "num_experts": 48,
+      "a_dtype": "float8e4m3",
+      "b_dtype": "float4e2m1",
+      "gemm_type": "grouped_contiguous",
+      "shape_n": 4608,
+      "shape_k": 5120,
+      "intervals": [
+        {
+          "min": 112,
+          "max": 328,
+          "tuning": {
+            "mma_type": "wgmma",
+            "block_shape": [
+              24,
+              256,
+              128
+            ],
+            "warp_shape": [
+              24,
+              32,
+              128
+            ],
+            "num_stages": 3,
+            "num_ctas_per_sm": 2,
+            "use_tma": false,
+            "use_warp_spec": false,
+            "use_stream_k": false,
+            "wgmma_use_late_as": true,
+            "wgmma_split_issue_wait": true,
+            "smem_reuse_mode": "all_stages",
+            "raster_group_m": 1
+          }
+        },
+        {
+          "min": 16383,
+          "max": 98304,
+          "tuning": {
+            "mma_type": "wgmma",
+            "block_shape": [
+              176,
+              128,
+              128
+            ],
+            "warp_shape": [
+              176,
+              16,
+              128
+            ],
+            "num_stages": 4,
+            "num_ctas_per_sm": 1,
+            "use_tma": true,
+            "use_warp_spec": true,
+            "use_stream_k": false,
+            "wgmma_use_late_as": true,
+            "wgmma_split_issue_wait": true,
+            "smem_reuse_mode": "none",
+            "producer_stage_unroll": 1,
+            "raster_group_m": 1
+          }
+        }
+      ]
+    },
+    {
+      "sm_version": 90,
+      "num_sms": 132,
+      "num_experts": 48,
+      "a_dtype": "float8e4m3",
+      "b_dtype": "float4e2m1",
+      "gemm_type": "grouped_contiguous",
+      "shape_n": 5120,
+      "shape_k": 2304,
+      "intervals": [
+        {
+          "min": 16383,
+          "max": 98304,
+          "tuning": {
+            "mma_type": "wgmma",
+            "block_shape": [
+              176,
+              128,
+              128
+            ],
+            "warp_shape": [
+              176,
+              16,
+              128
+            ],
+            "num_stages": 4,
+            "num_ctas_per_sm": 1,
+            "use_tma": true,
+            "use_warp_spec": true,
+            "use_stream_k": false,
+            "wgmma_use_late_as": true,
+            "wgmma_split_issue_wait": true,
+            "smem_reuse_mode": "none",
+            "producer_stage_unroll": 1,
+            "raster_group_m": 1
+          }
+        }
+      ]
+    }
+  ]
+}

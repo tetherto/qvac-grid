@@ -1,0 +1,940 @@
+[
+ {
+  "name": "text_plain",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Name three primary colors, comma separated.",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 64
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "text_plain_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Name three primary colors, comma separated.",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 64,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "thinking_answer",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "What is 2+3? Reply with just the number.",
+   "temperature": 0,
+   "max_output_tokens": 2048,
+   "reasoning": {
+    "summary": "auto"
+   },
+   "include": [
+    "reasoning.encrypted_content"
+   ],
+   "store": false
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "thinking_answer_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "What is 2+3? Reply with just the number.",
+   "temperature": 0,
+   "max_output_tokens": 2048,
+   "reasoning": {
+    "summary": "auto"
+   },
+   "include": [
+    "reasoning.encrypted_content"
+   ],
+   "store": false,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "thinking_content_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "What is 7*6? Reply with just the number.",
+   "temperature": 0,
+   "max_output_tokens": 2048,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "thinking_incomplete",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Explain why the sky is blue.",
+   "temperature": 0,
+   "max_output_tokens": 24
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "thinking_incomplete_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Explain why the sky is blue.",
+   "temperature": 0,
+   "max_output_tokens": 24,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "instructions_developer",
+  "body": {
+   "model": "qwen3.8-27b",
+   "instructions": "You are terse.",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 64,
+   "input": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "Answer in French."
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "Say good morning."
+      }
+     ]
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "tool_call",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "What's the weather in Paris?",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    }
+   ],
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 256
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "tool_call_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "What's the weather in Paris?",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    }
+   ],
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 256,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "tool_roundtrip",
+  "body": {
+   "model": "qwen3.8-27b",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    }
+   ],
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 128,
+   "input": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "What's the weather in Paris?"
+      }
+     ]
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_abc",
+     "name": "get_weather",
+     "arguments": "{\"city\": \"Paris\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_abc",
+     "output": "Sunny, 21C"
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "custom_tool_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "tools": [
+    {
+     "type": "function",
+     "name": "exec_command",
+     "description": "Run a shell command and return its output.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "cmd": {
+        "type": "string",
+        "description": "The command to run."
+       }
+      },
+      "required": [
+       "cmd"
+      ],
+      "additionalProperties": false
+     },
+     "strict": false
+    },
+    {
+     "type": "custom",
+     "name": "apply_patch",
+     "description": "Use the `apply_patch` tool to edit files.",
+     "format": {
+      "type": "grammar",
+      "syntax": "lark",
+      "definition": "start: begin_patch hunk+ end_patch\nbegin_patch: \"*** Begin Patch\" LF\nend_patch: \"*** End Patch\" LF?\nhunk: \"*** Add File: \" filename LF add_line+\nfilename: /(.+)/\nadd_line: \"+\" /(.*)/ LF -> line\n%import common.LF"
+     }
+    }
+   ],
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 256,
+   "stream": true,
+   "input": "Create a file hello.txt containing the line hi. Use apply_patch."
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "codex_turn_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "instructions": "You are a coding agent running in a terminal. Use the tools to inspect and edit the workspace. Keep answers short.",
+   "tools": [
+    {
+     "type": "function",
+     "name": "exec_command",
+     "description": "Run a shell command and return its output.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "cmd": {
+        "type": "string",
+        "description": "The command to run."
+       }
+      },
+      "required": [
+       "cmd"
+      ],
+      "additionalProperties": false
+     },
+     "strict": false
+    },
+    {
+     "type": "custom",
+     "name": "apply_patch",
+     "description": "Use the `apply_patch` tool to edit files.",
+     "format": {
+      "type": "grammar",
+      "syntax": "lark",
+      "definition": "start: begin_patch hunk+ end_patch\nbegin_patch: \"*** Begin Patch\" LF\nend_patch: \"*** End Patch\" LF?\nhunk: \"*** Add File: \" filename LF add_line+\nfilename: /(.+)/\nadd_line: \"+\" /(.*)/ LF -> line\n%import common.LF"
+     }
+    },
+    {
+     "type": "web_search",
+     "external_web_access": false
+    },
+    {
+     "type": "namespace",
+     "name": "multi_agent_v1",
+     "description": "Tools for spawning and managing sub-agents.",
+     "tools": [
+      {
+       "type": "function",
+       "name": "close_agent",
+       "description": "Close an agent.",
+       "strict": false,
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "target"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "tool_choice": "auto",
+   "parallel_tool_calls": true,
+   "reasoning": {
+    "summary": "auto"
+   },
+   "store": false,
+   "include": [
+    "reasoning.encrypted_content"
+   ],
+   "prompt_cache_key": "fixture",
+   "stream": true,
+   "temperature": 0,
+   "max_output_tokens": 1536,
+   "input": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "The workspace is a small Python project."
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "List the files in the current directory."
+      }
+     ]
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "codex_followup_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "instructions": "You are a coding agent running in a terminal. Use the tools to inspect and edit the workspace. Keep answers short.",
+   "tools": [
+    {
+     "type": "function",
+     "name": "exec_command",
+     "description": "Run a shell command and return its output.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "cmd": {
+        "type": "string",
+        "description": "The command to run."
+       }
+      },
+      "required": [
+       "cmd"
+      ],
+      "additionalProperties": false
+     },
+     "strict": false
+    },
+    {
+     "type": "custom",
+     "name": "apply_patch",
+     "description": "Use the `apply_patch` tool to edit files.",
+     "format": {
+      "type": "grammar",
+      "syntax": "lark",
+      "definition": "start: begin_patch hunk+ end_patch\nbegin_patch: \"*** Begin Patch\" LF\nend_patch: \"*** End Patch\" LF?\nhunk: \"*** Add File: \" filename LF add_line+\nfilename: /(.+)/\nadd_line: \"+\" /(.*)/ LF -> line\n%import common.LF"
+     }
+    },
+    {
+     "type": "web_search",
+     "external_web_access": false
+    },
+    {
+     "type": "namespace",
+     "name": "multi_agent_v1",
+     "description": "Tools for spawning and managing sub-agents.",
+     "tools": [
+      {
+       "type": "function",
+       "name": "close_agent",
+       "description": "Close an agent.",
+       "strict": false,
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "target"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "tool_choice": "auto",
+   "parallel_tool_calls": true,
+   "reasoning": {
+    "summary": "auto"
+   },
+   "store": false,
+   "include": [
+    "reasoning.encrypted_content"
+   ],
+   "prompt_cache_key": "fixture",
+   "stream": true,
+   "temperature": 0,
+   "max_output_tokens": 1536,
+   "input": [
+    {
+     "type": "message",
+     "role": "developer",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "The workspace is a small Python project."
+      }
+     ]
+    },
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "List the files in the current directory."
+      }
+     ]
+    },
+    {
+     "type": "reasoning",
+     "id": "rs_0123456789abcdef0123456789abcdef",
+     "summary": [],
+     "encrypted_content": "sglang-reasoning-v1.eJwNx8EJgDAMBdBV_gDiHt69S0mDDaQJNCnV7fXd3tkYM3hgFctA_q0ymNLHC5VIsXtDOA5E86kVVFTBD9NF3nuxiiXZoLF_M48bzA=="
+    },
+    {
+     "type": "function_call",
+     "call_id": "call_0123456789abcdef01234567",
+     "name": "exec_command",
+     "arguments": "{\"cmd\":\"ls\"}"
+    },
+    {
+     "type": "function_call_output",
+     "call_id": "call_0123456789abcdef01234567",
+     "output": "README.md\nsrc\ntests"
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "codex_custom_followup",
+  "body": {
+   "model": "qwen3.8-27b",
+   "instructions": "You are a coding agent running in a terminal. Use the tools to inspect and edit the workspace. Keep answers short.",
+   "tools": [
+    {
+     "type": "function",
+     "name": "exec_command",
+     "description": "Run a shell command and return its output.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "cmd": {
+        "type": "string",
+        "description": "The command to run."
+       }
+      },
+      "required": [
+       "cmd"
+      ],
+      "additionalProperties": false
+     },
+     "strict": false
+    },
+    {
+     "type": "custom",
+     "name": "apply_patch",
+     "description": "Use the `apply_patch` tool to edit files.",
+     "format": {
+      "type": "grammar",
+      "syntax": "lark",
+      "definition": "start: begin_patch hunk+ end_patch\nbegin_patch: \"*** Begin Patch\" LF\nend_patch: \"*** End Patch\" LF?\nhunk: \"*** Add File: \" filename LF add_line+\nfilename: /(.+)/\nadd_line: \"+\" /(.*)/ LF -> line\n%import common.LF"
+     }
+    },
+    {
+     "type": "web_search",
+     "external_web_access": false
+    },
+    {
+     "type": "namespace",
+     "name": "multi_agent_v1",
+     "description": "Tools for spawning and managing sub-agents.",
+     "tools": [
+      {
+       "type": "function",
+       "name": "close_agent",
+       "description": "Close an agent.",
+       "strict": false,
+       "parameters": {
+        "type": "object",
+        "properties": {
+         "target": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "target"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "tool_choice": "auto",
+   "parallel_tool_calls": true,
+   "reasoning": {
+    "summary": "auto"
+   },
+   "store": false,
+   "include": [
+    "reasoning.encrypted_content"
+   ],
+   "prompt_cache_key": "fixture",
+   "stream": false,
+   "temperature": 0,
+   "max_output_tokens": 1536,
+   "input": [
+    {
+     "type": "message",
+     "role": "user",
+     "content": [
+      {
+       "type": "input_text",
+       "text": "Add hello.txt with the line hi."
+      }
+     ]
+    },
+    {
+     "type": "custom_tool_call",
+     "call_id": "call_1111111111111111aaaaaaaa",
+     "name": "apply_patch",
+     "input": "*** Begin Patch\n*** Add File: hello.txt\n+hi\n*** End Patch\n"
+    },
+    {
+     "type": "custom_tool_call_output",
+     "call_id": "call_1111111111111111aaaaaaaa",
+     "output": "Success. Updated the following files:\nA hello.txt"
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "required_tool",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hello!",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    }
+   ],
+   "tool_choice": "required",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 256
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "named_tool_stream",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Tell me something.",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    },
+    {
+     "type": "function",
+     "name": "exec_command",
+     "description": "Run a shell command and return its output.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "cmd": {
+        "type": "string",
+        "description": "The command to run."
+       }
+      },
+      "required": [
+       "cmd"
+      ],
+      "additionalProperties": false
+     },
+     "strict": false
+    }
+   ],
+   "tool_choice": {
+    "type": "function",
+    "name": "get_weather"
+   },
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 256,
+   "stream": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "json_schema",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Pick a color.",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 64,
+   "text": {
+    "format": {
+     "type": "json_schema",
+     "name": "color",
+     "schema": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ],
+      "additionalProperties": false
+     },
+     "strict": true
+    }
+   }
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "logprobs",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Count: one, two,",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 8,
+   "include": [
+    "message.output_text.logprobs"
+   ],
+   "top_logprobs": 2
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "echo_fields",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "top_p": 0.9,
+   "user": "u1",
+   "metadata": {
+    "k": "v"
+   },
+   "truncation": "disabled",
+   "max_output_tokens": 16,
+   "parallel_tool_calls": false
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "no_model",
+  "body": {
+   "input": "Hi",
+   "reasoning": {
+    "effort": "none"
+   },
+   "temperature": 0,
+   "max_output_tokens": 8
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_model",
+  "body": {
+   "model": "nope",
+   "input": "Hi"
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_previous_response",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "previous_response_id": "resp_123"
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_background",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "background": true
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_stream_logprobs",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "stream": true,
+   "include": [
+    "message.output_text.logprobs"
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_shell_tool",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "tools": [
+    {
+     "type": "shell"
+    }
+   ]
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_required_builtin",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "tools": [
+    {
+     "type": "web_search",
+     "external_web_access": false
+    }
+   ],
+   "tool_choice": "required"
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_named_undeclared",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "tools": [
+    {
+     "type": "function",
+     "name": "get_weather",
+     "description": "Get the current weather for a city.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "city": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "city"
+      ]
+     },
+     "strict": false
+    }
+   ],
+   "tool_choice": {
+    "type": "function",
+    "name": "missing"
+   }
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_output_budget",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "max_output_tokens": 1
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_context_budget",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "max_output_tokens": 100000
+  },
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_missing_input",
+  "body": {
+   "model": "qwen3.8-27b"
+  },
+  "compare": "error_shape",
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_bad_effort",
+  "body": {
+   "model": "qwen3.8-27b",
+   "input": "Hi",
+   "reasoning": {
+    "effort": "extreme"
+   }
+  },
+  "compare": "error_shape",
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_malformed",
+  "raw": "{not json",
+  "compare": "error_shape",
+  "path": "/v1/responses"
+ },
+ {
+  "name": "err_retrieve",
+  "method": "GET",
+  "path": "/v1/responses/resp_123"
+ },
+ {
+  "name": "err_cancel",
+  "body": {},
+  "path": "/v1/responses/resp_123/cancel"
+ }
+]

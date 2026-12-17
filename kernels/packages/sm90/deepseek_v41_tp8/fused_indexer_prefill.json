@@ -1,0 +1,7 @@
+{
+  "kernel": "qvac_grid_triton_kernels.qvac_grid.fused_indexer_prefill._score_32_heads",
+  "heads": 32,
+  "head_dim": 128,
+  "tile_rows": 4,
+  "tile_keys": 128
+}

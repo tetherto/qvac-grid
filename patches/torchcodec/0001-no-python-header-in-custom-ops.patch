@@ -1,0 +1,17 @@
+From: QVAC Grid
+Subject: [PATCH] custom_ops: omit unused pybind11 header for native loading
+
+custom_ops.cpp does not use pybind11. Including its header emits CPython
+references into the shared library even though these dispatcher bindings
+only call the native decoder core. Keep the operators and arithmetic intact.
+
+--- a/src/torchcodec/_core/custom_ops.cpp
++++ b/src/torchcodec/_core/custom_ops.cpp
+@@ -10,7 +10,6 @@
+ #pragma push_macro("TORCH_TARGET_VERSION")
+ #undef TORCH_TARGET_VERSION
+ #include <fmt/format.h>
+-#include <pybind11/pybind11.h>
+ #pragma pop_macro("TORCH_TARGET_VERSION")
+ #include <cstdint>
+ #include <string>

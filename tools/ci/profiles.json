@@ -1,0 +1,78 @@
+{
+  "full-cpu-core": {
+    "description": "Inference-linked CPU core without external checkpoints or upstream fixtures",
+    "required_environment": [],
+    "tests": [
+      "qvac_grid_server_environment_smoke",
+      "qvac_grid_model_defaults_smoke",
+      "qvac_grid_server_info_smoke",
+      "qvac_grid_serving_tokenize_smoke",
+      "qvac_grid_http_backpressure_smoke",
+      "qvac_grid_http_tool_schema_smoke",
+      "qvac_grid_http_chat_serialization_smoke",
+      "qvac_grid_speculative_decoding_smoke",
+      "qvac_grid_parallel_config_smoke",
+      "qvac_grid_http_serving_smoke",
+      "qvac_grid_chat_parser_selection_smoke",
+      "qvac_grid_http_socket_smoke",
+      "qvac_grid_http_event_signal_smoke",
+      "qvac_grid_http_intake_smoke",
+      "qvac_grid_decode_graph_schedule_smoke",
+      "qvac_grid_scheduler_smoke",
+      "qvac_grid_scheduler_ipc_smoke",
+      "qvac_grid_scheduler_loop_smoke",
+      "qvac_grid_finish_state_smoke",
+      "qvac_grid_request_manager_smoke"
+    ]
+  },
+  "sm90-components": {
+    "description": "Initial SM90 package loading and KV-index graph checks; H100 qualification pending",
+    "cuda_arch": "90a",
+    "serial": true,
+    "required_environment": [
+      "QVAC_GRID_TEST_ARTIFACTS"
+    ],
+    "tests": [
+      "qvac_grid_aot_package_load_smoke",
+      "qvac_grid_kv_indices_smoke"
+    ]
+  },
+  "sm120-components": {
+    "cuda_arch": "120a",
+    "serial": true,
+    "description": "Initial single-device SM120 package loading, KV-index graph and package BF16 GEMM bit-identity checks; hardware qualification pending",
+    "required_environment": [
+      "QVAC_GRID_TEST_ARTIFACTS"
+    ],
+    "tests": [
+      "qvac_grid_aot_package_load_smoke",
+      "qvac_grid_kv_indices_smoke",
+      "qvac_grid_package_bf16_gemm_identity"
+    ]
+  },
+  "sm120-greedy": {
+    "cuda_arch": "120a",
+    "serial": true,
+    "description": "TP1 eager/graph greedy replay against the recorded SM120 GPU-specific reference; qualification pending",
+    "required_environment": [
+      "QVAC_GRID_TEST_ARTIFACTS",
+      "QVAC_GRID_TEST_QWEN3_5_MODEL"
+    ],
+    "tests": [
+      "qvac_grid_qwen3_5_greedy_smoke",
+      "qvac_grid_qwen3_5_greedy_graph_smoke"
+    ]
+  },
+  "sm120-serving": {
+    "cuda_arch": "120a",
+    "serial": true,
+    "description": "Bounded TP1 HTTP core with a self-launched current-source server; qualification pending",
+    "required_environment": [
+      "QVAC_GRID_TEST_ARTIFACTS",
+      "QVAC_GRID_TEST_QWEN3_5_MODEL"
+    ],
+    "tests": [
+      "qvac_grid_single_gpu_http_ci"
+    ]
+  }
+}

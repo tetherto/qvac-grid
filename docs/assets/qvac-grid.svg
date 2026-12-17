@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="246" height="42" viewBox="0 0 738 126" role="img" aria-labelledby="name">
+  <title id="name">QVAC Grid</title>
+  <style>
+    .qvac { fill: #008474 }
+    .ink { stop-color: #111f1c }
+    .mint { stop-color: #009982 }
+    @media (prefers-color-scheme: dark) {
+      .qvac { fill: #15e3c2 }
+      .ink { stop-color: #eaf2ef }
+      .mint { stop-color: #5debd1 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="grid" x2="0" y2="123" gradientUnits="userSpaceOnUse">
+      <stop class="ink" offset=".44"/>
+      <stop class="mint" offset="1"/>
+    </linearGradient>
+  </defs>
+
+  <g class="qvac" transform="translate(0 41) scale(1.86)">
+    <path fill-rule="evenodd" d="M6 0H40L46 6V12H49L58 22H6L0 16V6ZM10 9V13H36V9Z"/>
+    <path d="M55 0H70V13H74V0H89L95 6L79 22H65L49 6Z"/>
+    <path d="M93 16L109 0H123L139 16L133 22H118V9H114V22H99Z"/>
+    <path d="M148 0H182L188 6L185 9H152V13H185L188 16L182 22H148L142 16V6Z"/>
+    <path d="M194 13H200L203 16L197 22L191 16Z"/>
+  </g>
+  <g fill="url(#grid)" transform="translate(403 2)">
+    <path d="M107 121H89L87 107C80 117 68 123 53 123C21 123 0 99 0 62C0 25 21 0 56 0C83 0 102 15 106 42H80C77 29 69 22 55 22C36 22 26 38 26 62C26 87 36 102 55 102C71 102 81 93 83 78H55V60H107Z"/>
+    <path d="M132 121V36H154V51C159 40 168 34 182 35V58C164 56 155 63 155 81V121Z"/>
+    <path d="M202 1H225V20H202ZM202 33H225V121H202Z"/>
+    <path fill-rule="evenodd" d="M332 1V121H310V110C305 118 296 123 284 123C261 123 246 105 246 78C246 52 261 33 284 33C295 33 303 38 309 46V1ZM289 52C277 52 270 62 270 78C270 94 277 104 289 104C302 104 309 94 309 78C309 62 302 52 289 52Z"/>
+  </g>
+</svg>

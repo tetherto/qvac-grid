@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "description": "Marlin MoE block_size_m per routed-token range of one expert GEMM shape on one GPU, in place of upstream's occupancy heuristic (first of 8/16/32/48/64 with tokens * top_k / num_experts / block < 0.9). intermediate_size is Marlin's per-rank N (w2.shape[1] * 16). Outside every range the heuristic applies. Block 16 reads each expert's weights once per 16 routed rows instead of 8; the k-split reduction order changes with the block, as it already changes with the batch.",
+  "block_size_m": [
+    {
+      "device_name": "NVIDIA H100 80GB HBM3",
+      "num_experts": 384,
+      "top_k": 6,
+      "hidden_size": 5120,
+      "intermediate_size": 320,
+      "min_tokens": 96,
+      "max_tokens": 460,
+      "block_size_m": 16
+    }
+  ]
+}

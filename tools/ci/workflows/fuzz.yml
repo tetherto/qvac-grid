@@ -1,0 +1,47 @@
+# Draft: schedule is enabled only when this file is promoted.
+name: Grid extended fuzzing
+
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grid-extended-fuzz
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  fuzz:
+    runs-on: [self-hosted, qvac-ubuntu2204-x64-gpu-4xh100]
+    timeout-minutes: 90
+    env:
+      QVAC_GRID_CI_ENV: ${{ vars.QVAC_GRID_CI_ENV }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Sanitizers, corpus replay and three 15-minute fuzz runs
+        run: |
+          test -n "$QVAC_GRID_CI_ENV" && test -r "$QVAC_GRID_CI_ENV"
+          # shellcheck disable=SC1090
+          source "$QVAC_GRID_CI_ENV"
+          python3 tools/ci/run.py --stage safety --stage fuzz \
+            --jobs 4 --fuzz-seconds 900 --output build-ci-results/extended-fuzz
+      - name: Upload corpus and evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: grid-extended-fuzz-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            build-ci-results/extended-fuzz/
+            build-ci-safety/fuzz-artifacts/
+            build-ci-safety/fuzz-corpus/
+          if-no-files-found: error
+          retention-days: 30

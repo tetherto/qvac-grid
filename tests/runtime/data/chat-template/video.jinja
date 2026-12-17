@@ -1,0 +1,8 @@
+{%- for message in messages -%}
+{%- for item in message.content -%}
+{%- if item.type == 'text' -%}{{ item.text }}
+{%- elif item.type == 'video' and item|length == 1 -%}<video>
+{%- else -%}{{ raise_exception('Unexpected item type in content.') }}
+{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}

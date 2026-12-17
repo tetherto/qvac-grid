@@ -1,0 +1,53 @@
+--- a/common/jinja/string.cpp
++++ b/common/jinja/string.cpp
+@@ -1,5 +1,6 @@
+ #include "jinja/string.h"
+ #include "jinja/value.h"
++#include "unicode.h"
+ 
+ #include <algorithm>
+ #include <functional>
+@@ -164,17 +165,37 @@
+     static auto strip_part = [](const std::string & s, bool left, bool right, std::optional<const std::string_view> chars) -> std::string {
+         size_t start = 0;
+         size_t end = s.length();
+-        auto match_char = [&chars](unsigned char c) -> bool {
+-            return chars ? (*chars).find(c) != std::string::npos : isspace(c);
++        // Python str.strip uses Unicode White_Space plus U+001C..U+001F.
++        // Explicit chars is a set of codepoints, not a set of UTF-8 bytes.
++        auto match_char = [&chars](uint32_t cp) -> bool {
++            if (chars) {
++                for (size_t i = 0; i < chars->size();) {
++                    const auto decoded = common_parse_utf8_codepoint(*chars, i);
++                    if (decoded.status != utf8_parse_result::SUCCESS) return false;
++                    if (decoded.codepoint == cp) return true;
++                    i += decoded.bytes_consumed;
++                }
++                return false;
++            }
++            return (cp >= 0x09 && cp <= 0x0d) || (cp >= 0x1c && cp <= 0x20) ||
++                cp == 0x85 || cp == 0xa0 || cp == 0x1680 ||
++                (cp >= 0x2000 && cp <= 0x200a) || cp == 0x2028 || cp == 0x2029 ||
++                cp == 0x202f || cp == 0x205f || cp == 0x3000;
+         };
+         if (left) {
+-            while (start < end && match_char(static_cast<unsigned char>(s[start]))) {
+-                ++start;
++            while (start < end) {
++                const auto decoded = common_parse_utf8_codepoint(s, start);
++                if (decoded.status != utf8_parse_result::SUCCESS || !match_char(decoded.codepoint)) break;
++                start += decoded.bytes_consumed;
+             }
+         }
+         if (right) {
+-            while (end > start && match_char(static_cast<unsigned char>(s[end - 1]))) {
+-                --end;
++            while (end > start) {
++                size_t previous = end - 1;
++                while (previous > start && (static_cast<unsigned char>(s[previous]) & 0xc0) == 0x80) --previous;
++                const auto decoded = common_parse_utf8_codepoint(s, previous);
++                if (decoded.status != utf8_parse_result::SUCCESS || !match_char(decoded.codepoint)) break;
++                end = previous;
+             }
+         }
+         return s.substr(start, end - start);

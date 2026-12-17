@@ -1,0 +1,264 @@
+QVAC Grid
+Copyright 2026 Tether Data, S.A. de C.V.
+
+This product includes third-party components under their respective
+licenses. QVAC Grid itself is licensed under Apache-2.0 (see LICENSE);
+third-party components are governed by the licenses listed below.
+
+Portions of QVAC Grid are ported from or derived from SGLang (Apache-2.0):
+https://github.com/sgl-project/sglang. The build compiles SGLang kernel
+sources at the commit set in cmake/QvacGridDependencies.cmake.
+See kernels/licenses/sglang.txt.
+
+The V4.1 CPU image resampler follows Pillow 13.0.0's bicubic algorithm.
+Pillow is distributed under MIT-CMU; see kernels/licenses/pillow.txt and
+https://github.com/python-pillow/Pillow/tree/13.0.0.
+
+License texts are in kernels/licenses/. kernels/THIRD_PARTY_NOTICES.md
+describes where each packaged binary comes from, and
+kernels/LICENSE_INVENTORY.md lists the kernel binaries declared by the package
+templates and their source licenses. The linked libraries below have separate
+licenses; that kernel inventory does not describe the complete server install.
+QVAC Grid is not affiliated with or endorsed by these projects.
+
+BLAKE3 C library1.8.2, linked into the multimodal processor, is used under
+Apache-2.0: https://github.com/BLAKE3-team/BLAKE3/tree/1.8.2
+See kernels/licenses/blake3.txt.
+
+The humming MoE launcher (src/layers/moe/humming_launcher.cpp) is ported from
+the csrc/launcher sources of humming-kernels 0.1.18, used under Apache-2.0:
+https://github.com/vllm-project/humming (kernels compile at run time from the
+installed release). See kernels/licenses/humming.txt.
+
+The DeepSeek V4.1 MegaAttention prefill follows vLLM 0.35.0, used under
+Apache-2.0: the FlashMLA MegaAttention Q and O weight layouts in
+src/models/deepseek_v41/deepseek_v41_attention.cpp are ported from vLLM's
+DeepSeek V4.1 fused_layout.py, and the DeepGEMM fp8_einsum ("bhr,hdr->bhd")
+launch settings for the FP8 wo_a in src/kernels/deep_gemm_aot.cpp from its
+fp8_einsum call. https://github.com/vllm-project/vllm/tree/v0.35.0
+See kernels/licenses/vllm.txt.
+
+Optional native video bindings compile torchcodec0.17.0 custom operators from
+the pinned BSD-3-Clause source, omitting an unused pybind11 include. The decoder
+core and compatible FFmpeg remain external runtime dependencies.
+https://github.com/pytorch/torchcodec/tree/v0.17.0
+See kernels/licenses/torchcodec.txt.
+
+=========================================================================
+Kernel packages (built from kernels/packages): compiled from these projects
+=========================================================================
+
+--- apache-2.0 (Apache License 2.0) ---
+
+  SGLang (kernel sources at the commit set in cmake/QvacGridDependencies.cmake)
+    https://github.com/sgl-project/sglang
+    kernels/licenses/sglang.txt, sglang-kernel-THIRDPARTYNOTICES.txt
+    Grouped MoE finalize attribution: kernels/licenses/sglang-moe-finalize-NOTICE.txt
+    Fused dense prefill scorer attribution: kernels/licenses/sglang-indexer-NOTICE.txt
+    QSA split-K sparse decode attribution: kernels/licenses/sglang-qsa-sparse-decode-NOTICE.txt
+  FlashInfer (source commit bc29697ba20b7e6bdb728ded98f04788e16ee021;
+    flashinfer_python 0.7.4, modified: the build image applies
+    patches/flashinfer-python/0001-moe-finalize-warp-per-token.patch, a
+    backport of FlashInfer 0.7.6's TRT-LLM MoE finalize kernel;
+    0002-moe-deepseek-activation-warp-per-row.patch, a warp-per-row DeepSeek
+    FP8 MoE activation kernel;
+    0003-moe-deepseek-activation-persistent.patch, a backport of FlashInfer
+    0.7.6's persistent DeepSeek FP8 MoE activation kernel; and
+    0004-moe-routing-permutation.patch, a backport of FlashInfer 0.7.6's
+    MoE routing permutation and activation launch waits)
+    https://github.com/flashinfer-ai/flashinfer
+    kernels/licenses/flashinfer.txt, flashinfer-NOTICE.txt
+  sgl-deep-gemm 0.2.8
+    https://github.com/sgl-project/DeepGEMM
+    kernels/licenses/sgl-deep-gemm.txt
+  Apache TVM runtime (as shipped in the tilelang 0.1.12 wheel)
+    https://github.com/apache/tvm
+    kernels/licenses/apache-tvm.txt, apache-tvm-NOTICE.txt
+  Apache TVM FFI 0.1.11 (headers, including DLPack)
+    https://github.com/apache/tvm-ffi
+    kernels/licenses/apache-tvm-ffi.txt, apache-tvm-ffi-NOTICE.txt
+  TensorRT-LLM (code adapted in FlashInfer and SGLang)
+    https://github.com/NVIDIA/TensorRT-LLM
+    kernels/licenses/sglang-kernel-THIRDPARTYNOTICES.txt
+  vLLM (code adapted in SGLang kernels, and the v0.34.0 sparse-index logits
+    upcast and the v0.35.0 hyperconnection up projection and gate mix
+    adapted directly; see kernels/THIRD_PARTY_NOTICES.md)
+    https://github.com/vllm-project/vllm
+    kernels/licenses/vllm.txt
+  IST-DASLab Marlin
+    https://github.com/IST-DASLab/marlin
+    kernels/licenses/marlin.txt
+  XGrammar (token bitmask kernel)
+    https://github.com/mlc-ai/xgrammar
+    kernels/licenses/xgrammar.txt, xgrammar-NOTICE.txt
+
+--- bsd-3-clause (BSD 3-Clause License) ---
+
+  CUTLASS v4.2.0 and FlashMLA CUTLASS commit
+    2c85f497547eb441f0fe80bfb0fb2e6f9add1719
+    https://github.com/NVIDIA/cutlass
+    kernels/licenses/cutlass.txt
+  flash-attention / FlashAttention-4 (flash-attn-4 4.0.0b37)
+    https://github.com/Dao-AILab/flash-attention
+    kernels/licenses/flash-attention.txt
+  sgl-fa3 0.1.0 (sgl-flash-attn commit 4d03021a)
+    https://github.com/sgl-project/sgl-flash-attn
+    kernels/licenses/flash-attention.txt
+  causal-conv1d
+    https://github.com/Dao-AILab/causal-conv1d
+    kernels/licenses/causal-conv1d.txt
+  PyTorch / LibTorch 2.14.1 (headers)
+    https://github.com/pytorch/pytorch
+    kernels/licenses/pytorch.txt
+
+--- mit (MIT License) ---
+
+  FlashMLA (sgl-project fork, v1.0.5, commit
+    85b5264bbe2fe66327afc8a94f1eed80629937ca)
+    https://github.com/sgl-project/FlashMLA
+    kernels/licenses/flashmla.txt
+  DeepGEMM
+    https://github.com/deepseek-ai/DeepGEMM
+    kernels/licenses/deepgemm.txt
+  Triton 3.8.0 (compiler of the Triton kernels)
+    https://github.com/triton-lang/triton
+    kernels/licenses/triton.txt
+  TileLang 0.1.12 (compiler of the TileLang kernels)
+    https://github.com/tile-ai/tilelang
+    kernels/licenses/tilelang.txt
+  flash-linear-attention
+    https://github.com/fla-org/flash-linear-attention
+    kernels/licenses/flash-linear-attention.txt
+  llama.cpp
+    https://github.com/ggml-org/llama.cpp
+    kernels/licenses/llama.cpp.txt
+  DeepEP
+    https://github.com/deepseek-ai/DeepEP
+    kernels/licenses/DeepEP.txt
+  DeepSelect
+    https://github.com/deepseek-ai/DeepSelect
+    kernels/licenses/deepselect.txt
+
+--- NVIDIA Software License Agreement ---
+
+  CuTe DSL (nvidia-cutlass-dsl 4.8.0): deployment compile dependency
+    https://pypi.org/project/nvidia-cutlass-dsl/
+    The DSL runtime and CuTe DSL outputs are not shipped; see
+    kernels/THIRD_PARTY_NOTICES.md.
+
+=========================================================================
+Source code ported into the server
+=========================================================================
+
+--- mit (MIT License) ---
+
+  deepseek-recipe 0.2.0 (Copyright (c) 2026 DeepSeek): the Chat Completions
+  request conversion, DeepSeek V4 prompt encoding and streaming output parser
+  that upstream SGLang serves DeepSeek V4 chat with, ported to C++ in
+  src/parser/deepseek_recipe_renderer.cpp and deepseek_recipe_output.cpp
+    https://github.com/deepseek-ai/deepseek-recipe
+    kernels/licenses/deepseek-recipe.txt
+
+=========================================================================
+Libraries the server links (deployment inputs or built from pinned sources)
+=========================================================================
+
+--- apache-2.0 (Apache License 2.0) ---
+
+  Apache TVM FFI 0.1.11 (libtvm_ffi)
+    https://github.com/apache/tvm-ffi
+  XGrammar 0.2.7 (libxgrammar_bindings; installed next to the server by `cmake --install`)
+    https://github.com/mlc-ai/xgrammar
+
+--- bsd-3-clause (BSD 3-Clause License) ---
+
+  PyTorch / LibTorch 2.14.1
+    https://github.com/pytorch/pytorch
+    Bundles third-party components under their own licenses.
+  NCCL 2.30.7
+    https://github.com/NVIDIA/nccl
+
+--- bsd-2-clause (BSD 2-Clause License) ---
+
+  picojson (embedded in libxgrammar_bindings by XGrammar 0.2.7)
+    Copyright 2009-2010 Cybozu Labs, Inc.
+    Copyright 2011-2014 Kazuho Oku
+    https://github.com/kazuho/picojson
+    kernels/licenses/picojson.txt
+
+--- bsl-1.0 (Boost Software License 1.0) ---
+
+  msgpack-c (msgpack-cxx, header-only, compiled into the server)
+    https://github.com/msgpack/msgpack-c
+    kernels/licenses/msgpack-c.txt
+
+--- mpl-2.0 (Mozilla Public License 2.0) ---
+
+  ZeroMQ (libzmq), dynamically linked
+    https://github.com/zeromq/libzmq
+    libzmq 4.3.5 and later; earlier releases are LGPL-3.0-or-later with a static-linking exception.
+
+--- lgpl-3.0-or-later OR gpl-2.0-or-later ---
+
+  GNU libunistring, dynamically linked
+    https://www.gnu.org/software/libunistring/
+
+--- NVIDIA proprietary ---
+
+  CUDA 13 runtime, cuBLAS and driver API
+    https://docs.nvidia.com/cuda/eula/
+  NVIDIA CuTe DSL runtime (libcute_dsl_runtime.so, nvidia-cutlass-dsl-libs-cu13 4.8.0)
+    https://pypi.org/project/nvidia-cutlass-dsl-libs-cu13/
+    Installed by the deployment; NVIDIA's license does not allow shipping it.
+
+=========================================================================
+Build and runtime compile tools (not distributed)
+=========================================================================
+
+  The CUDA Toolkit (nvcc), Triton, TileLang, nvidia-cutlass-dsl, CMake,
+  Ninja, and the Python packages pinned in docker/requirements-build.lock
+  run during the build or in the deployment's compile sidecar. Apart from
+  the files listed above, none of them is part of this repository or its packages.
+
+=========================================================================
+NOTICE files of Apache-2.0 components (reproduced as required)
+=========================================================================
+
+--- FlashInfer ---
+
+  FlashInfer
+  Copyright 2025 NVIDIA
+  Copyright 2023-2025 FlashInfer community (https://flashinfer.ai/)
+
+  -------------------------------------------------------------------------------------------------
+  Some of the code in this project are adapted from other open-source projects with different
+  licenses. This product also bundles some third-party components under other open source licenses.
+  See licenses/ for text of these licenses.
+
+--- Apache TVM ---
+
+  Apache TVM
+  Copyright 2019-2023 The Apache Software Foundation
+
+  This product includes software developed at
+  The Apache Software Foundation (http://www.apache.org/).
+
+--- Apache TVM FFI ---
+
+  Apache TVM FFI
+  Copyright 2024-present The Apache Software Foundation
+
+  This product includes software developed at
+  The Apache Software Foundation (http://www.apache.org/).
+
+--- XGrammar ---
+
+  XGrammar
+
+  Copyright (c) 2024 by XGrammar Contributors
+
+Native chat templating uses only the standalone Jinja engine from llama.cpp
+(commit 2fb989b9e79bf4da8159855e24892c8f4c20300f), MIT:
+https://github.com/ggml-org/llama.cpp; kernels/licenses/jinja-llama.txt.
+Its JSON dependency is nlohmann/json, MIT:
+https://github.com/nlohmann/json; kernels/licenses/jinja-nlohmann.txt.

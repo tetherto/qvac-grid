@@ -1,0 +1,30 @@
+{
+  "glm5_next": {
+    "model": "~/models/GLM-5.3-Flash-NVFP4",
+    "tp": [
+      2
+    ],
+    "spread": true,
+    "upstream_launches": 2,
+    "candidate_repeats": 1,
+    "parity_pass_rate": false,
+    "common": [
+      "--reasoning-parser",
+      "glm45",
+      "--speculative-algorithm",
+      "NEXTN",
+      "--speculative-num-steps",
+      "3",
+      "--speculative-eagle-topk",
+      "1",
+      "--speculative-num-draft-tokens",
+      "4"
+    ],
+    "native": [],
+    "upstream": [
+      "--trust-remote-code"
+    ],
+    "speculative_counters": true,
+    "parity_informational": true
+  }
+}

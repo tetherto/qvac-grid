@@ -1,0 +1,25 @@
+FA3: dispatcher registration without a Python module entrypoint.
+
+--- a/python/sglang/kernels/aot/include/sgl_flash_kernel_ops.h
++++ b/python/sglang/kernels/aot/include/sgl_flash_kernel_ops.h
+@@ -17,7 +17,6 @@
+ 
+ #include <ATen/ATen.h>
+ #include <ATen/Tensor.h>
+-#include <Python.h>
+ #include <torch/library.h>
+ #include <torch/torch.h>
+ 
+@@ -33,11 +32,7 @@
+ #define _STRINGIFY(A) #A
+ #define STRINGIFY(A) _STRINGIFY(A)
+ 
+-#define REGISTER_EXTENSION(NAME)                                                                      \
+-  PyMODINIT_FUNC CONCAT(PyInit_, NAME)() {                                                            \
+-    static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, STRINGIFY(NAME), nullptr, 0, nullptr}; \
+-    return PyModule_Create(&module);                                                                  \
+-  }
++#define REGISTER_EXTENSION(NAME)
+ 
+ /*
+  * From flash-attention

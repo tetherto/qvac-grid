@@ -1,0 +1,33 @@
+sgl-kernel: build as a plain shared library without Python.
+
+Drop <Python.h> and make REGISTER_EXTENSION emit nothing. Operators register
+through TORCH_LIBRARY_FRAGMENT static initializers; the C++ runtime loads the
+library and never imports it as a Python module. Also covers
+csrc/flashmla_extension.cc, which includes this header.
+
+--- a/python/sglang/kernels/aot/include/sgl_kernel_ops.h
++++ b/python/sglang/kernels/aot/include/sgl_kernel_ops.h
+@@ -17,7 +17,6 @@
+ 
+ #include <ATen/ATen.h>
+ #include <ATen/Tensor.h>
+-#include <Python.h>
+ #include <torch/all.h>
+ #include <torch/library.h>
+ #include <torch/torch.h>
+@@ -40,11 +39,10 @@
+ 
+ #define TORCH_LIBRARY_EXPAND(NAME, MODULE) TORCH_LIBRARY(NAME, MODULE)
+ 
+-#define REGISTER_EXTENSION(NAME)                                                                      \
+-  PyMODINIT_FUNC CONCAT(PyInit_, NAME)() {                                                            \
+-    static struct PyModuleDef module = {PyModuleDef_HEAD_INIT, STRINGIFY(NAME), nullptr, 0, nullptr}; \
+-    return PyModule_Create(&module);                                                                  \
+-  }
++// qvac-grid: operators register through TORCH_LIBRARY_FRAGMENT static
++// initializers and are loaded by the C++ runtime, never imported by Python, so
++// no Python module entry point is emitted.
++#define REGISTER_EXTENSION(NAME)
+ 
+ using fptr_t = int64_t;
+ 

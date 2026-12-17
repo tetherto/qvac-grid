@@ -1,0 +1,585 @@
+{
+  "description": "Pinned FlashInfer runtime recipes. The compile sidecar builds these on cache misses; artifacts contain no FlashInfer binaries.",
+  "flashinfer_version": "0.7.4",
+  "modules": [
+    {
+      "id": "rope",
+      "jit_name": "rope",
+      "generator": {
+        "module": "flashinfer.jit.rope",
+        "function": "gen_rope_module",
+        "args": []
+      },
+      "note": "mla_rope_quantize_fp8 (rope_quantize): the DSA trtllm FP8 path fuses MLA RoPE and FP8 quantization (_fuse_rope_for_trtllm_mla); runtime sidecar only.",
+      "targets": [
+        "sm103"
+      ],
+      "packages": [
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_rope_quantize"
+      ]
+    },
+    {
+      "id": "batch_prefill_bf16_e4m3_hd256",
+      "jit_name": "batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_qk_256_head_dim_vo_256_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_kv_stride_equal",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "_gen_batch_prefill_primary_module",
+        "args": [
+          "fa2",
+          "torch.bfloat16",
+          "torch.float8_e4m3fn",
+          "torch.bfloat16",
+          "torch.int32",
+          256,
+          256,
+          0,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": "FlashInferAttnBackend paged prefill/decode wrapper (backend fa2) for q bf16, FP8 e4m3 KV, head dim 256: FlashInfer 0.7.2 prefill.py get_batch_prefill_module builds this equal-K/V-stride primary module; its paged_run rejects unequal K/V strides (FlashInfer's lazy independent-stride module is not packaged)",
+      "targets": [
+        "sm121",
+        "sm120"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run",
+        "__tvm_ffi_workspace_size"
+      ]
+    },
+    {
+      "id": "batch_prefill_bf16_bf16_hd256",
+      "jit_name": "batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_256_head_dim_vo_256_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_kv_stride_equal",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "_gen_batch_prefill_primary_module",
+        "args": [
+          "fa2",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.int32",
+          256,
+          256,
+          0,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": "FlashInferAttnBackend paged prefill/decode (backend fa2) for BF16 Qwen3.5 KV and the unquantized MTP draft KV cache, head dim 256: the equal-K/V-stride primary module FlashInfer 0.7.2 get_batch_prefill_module builds; unequal K/V strides are rejected by its paged_run",
+      "targets": [
+        "sm121",
+        "sm90",
+        "sm120"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run",
+        "__tvm_ffi_workspace_size"
+      ]
+    },
+    {
+      "id": "batch_prefill_bf16_bf16_hd256_fa3",
+      "jit_name": "batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_256_head_dim_vo_256_posenc_0_use_swa_False_use_logits_cap_False_f16qk_False_sm90",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "gen_batch_prefill_module",
+        "args": [
+          "fa3",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.int32",
+          256,
+          256,
+          0,
+          false,
+          false,
+          false
+        ]
+      },
+      "note": "FlashInferAttnBackend ragged prefill (BatchPrefillWithRaggedKVCacheWrapper, fmha_backend auto) for BF16 Qwen3.5 text prefill, head dim 256: FlashInfer 0.7.4 determine_attention_backend resolves fa3 on SM90, and prefill.py get_batch_prefill_module builds this gen_batch_prefill_module SM90 module; paged prefill, verify and decode keep the fa2 module",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run"
+      ]
+    },
+    {
+      "id": "batch_prefill_bf16_bf16_hd128_swa",
+      "jit_name": "batch_prefill_with_kv_cache_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_qk_128_head_dim_vo_128_posenc_0_use_swa_True_use_logits_cap_False_f16qk_False_kv_stride_equal",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "_gen_batch_prefill_primary_module",
+        "args": [
+          "fa2",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.bfloat16",
+          "torch.int32",
+          128,
+          128,
+          0,
+          true,
+          false,
+          false
+        ]
+      },
+      "note": "FlashInferAttnBackend window wrapper (WrapperDispatch.SLIDING_WINDOW, backend fa2) for the BF16 DFLASH draft KV cache, head dim 128: plan(window_left>=0) selects this use_sliding_window equal-K/V-stride primary module (FlashInfer 0.7.4 get_batch_prefill_module)",
+      "targets": [
+        "sm103",
+        "sm90"
+      ],
+      "packages": [
+        "glm5_next",
+        "qwen3_5"
+      ],
+      "package_targets": {"glm5_next": ["sm103"]},
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run",
+        "__tvm_ffi_workspace_size"
+      ]
+    },
+    {
+      "id": "fp4_gemm_cutlass_sm120",
+      "jit_name": "fp4_gemm_cutlass_sm120",
+      "generator": {
+        "module": "flashinfer.jit.gemm.core",
+        "function": "gen_gemm_sm120_module_cutlass_fp4",
+        "args": []
+      },
+      "note": "mm_fp4(backend='cutlass') on SM12x: ModelOptFp4LinearMethod dense MLP and lm_head",
+      "targets": [
+        "sm121",
+        "sm120"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_fp4_gemm",
+        "__tvm_ffi_fp4_gemm_tactic_num"
+      ]
+    },
+    {
+      "id": "fp4_quantization_120f",
+      "jit_name": "fp4_quantization_120f",
+      "generator": {
+        "module": "flashinfer.jit.fp4_quantization",
+        "function": "gen_fp4_quantization_sm120f_module",
+        "args": []
+      },
+      "note": "fp4_quantize and silu_and_mul_scaled_nvfp4_experts_quantize on SM12x",
+      "targets": [
+        "sm121",
+        "sm120"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_block_scale_interleave_reverse_sm100",
+        "__tvm_ffi_block_scale_interleave_sm100",
+        "__tvm_ffi_e2m1_and_ufp8sf_scale_to_float_sm100",
+        "__tvm_ffi_fp4_batched_quantize",
+        "__tvm_ffi_fp4_quantize",
+        "__tvm_ffi_mxfp4_dequantize_host",
+        "__tvm_ffi_nvfp4_quant_and_per_token_scale",
+        "__tvm_ffi_silu_and_mul_scaled_nvfp4_experts_quantize"
+      ]
+    },
+    {
+      "id": "gemm",
+      "jit_name": "gemm",
+      "generator": {
+        "module": "flashinfer.jit.gemm.core",
+        "function": "gen_gemm_module",
+        "args": []
+      },
+      "note": "bmm_fp8 (CublasFp8GemmRunner) for per-tensor FP8 linears with M > 1",
+      "targets": [
+        "sm121",
+        "sm120",
+        "sm90",
+        "sm103"
+      ],
+      "packages": [
+        "qwen3_5",
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_bmm_fp8",
+        "__tvm_ffi_bmm_fp8_get_algos",
+        "__tvm_ffi_bmm_fp8_run_with_algo",
+        "__tvm_ffi_cutlass_segment_gemm"
+      ]
+    },
+    {
+      "id": "sampling",
+      "jit_name": "sampling",
+      "generator": {
+        "module": "flashinfer.jit.sampling",
+        "function": "gen_sampling_module",
+        "args": []
+      },
+      "note": "sampling_backend=flashinfer (top-k/top-p/min-p sampling)",
+      "targets": [
+        "sm121",
+        "sm120",
+        "sm90",
+        "sm103"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "deepseek_v4_tp4",
+        "glm5_next",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_chain_speculative_sampling",
+        "__tvm_ffi_min_p_sampling_from_probs",
+        "__tvm_ffi_sampling_from_logits",
+        "__tvm_ffi_sampling_from_probs",
+        "__tvm_ffi_softmax",
+        "__tvm_ffi_top_k_mask_logits",
+        "__tvm_ffi_top_k_renorm_probs",
+        "__tvm_ffi_top_k_sampling_from_probs",
+        "__tvm_ffi_top_k_top_p_sampling_from_probs",
+        "__tvm_ffi_top_p_renorm_probs",
+        "__tvm_ffi_top_p_sampling_from_probs"
+      ],
+      "selectors": {
+        "rng_offset": "pre_increment"
+      }
+    },
+    {
+      "id": "quantization",
+      "jit_name": "quantization",
+      "generator": {
+        "module": "flashinfer.jit.quantization",
+        "function": "gen_quantization_module",
+        "args": []
+      },
+      "note": "segment_packbits: BatchPrefillWithPagedKVCacheWrapper.plan packs the EAGLE draft-tree verify mask (custom_mask, bitorder little)",
+      "targets": [
+        "sm121",
+        "sm120",
+        "sm90"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_packbits",
+        "__tvm_ffi_segment_packbits"
+      ]
+    },
+    {
+      "id": "trtllm_comm",
+      "jit_name": "trtllm_comm",
+      "generator": {
+        "module": "flashinfer.jit.comm",
+        "function": "gen_trtllm_comm_module"
+      },
+      "targets": [
+        "sm90",
+        "sm100",
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "note": "Upstream IPC collective; dimensions and topology are checked at runtime.",
+      "selectors": {
+        "world_sizes": "2,4,6,8,16",
+        "element_alignment": "8"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_trtllm_allreduce_fusion",
+        "__tvm_ffi_trtllm_custom_all_reduce",
+        "__tvm_ffi_trtllm_lamport_initialize",
+        "__tvm_ffi_trtllm_lamport_initialize_all",
+        "__tvm_ffi_trtllm_moe_allreduce_fusion",
+        "__tvm_ffi_trtllm_moe_finalize_allreduce_fusion"
+      ]
+    },
+    {
+      "id": "trtllm_mnnvl_comm",
+      "jit_name": "trtllm_mnnvl_comm",
+      "generator": {
+        "module": "flashinfer.jit.comm",
+        "function": "gen_trtllm_mnnvl_comm_module"
+      },
+      "targets": [
+        "sm100",
+        "sm103"
+      ],
+      "packages": [
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "note": "MNNVL all-reduce fusion (the auto --flashinfer-allreduce-fusion-backend on SM10x); NVLink multicast and topology are checked at runtime.",
+      "selectors": {
+        "world_sizes": "2-64",
+        "element_alignment": "8"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_trtllm_mnnvl_allreduce_fusion"
+      ]
+    },
+    {
+      "id": "flashinfer_globaltimer",
+      "abi_kind": "cuda_driver",
+      "targets": [
+        "sm90",
+        "sm100",
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "entrypoints": [
+        "_get_globaltimer_timestamp"
+      ],
+      "recipe": "globaltimer"
+    },
+    {
+      "id": "topk",
+      "jit_name": "topk",
+      "generator": {
+        "module": "flashinfer.jit.topk",
+        "function": "gen_topk_module",
+        "args": []
+      },
+      "note": "Pinned QSA deterministic ragged top-k: SMALL tie break, graph-safe FilteredTopK; compiled only by the runtime sidecar.",
+      "targets": [
+        "sm90",
+        "sm100",
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen4_exp",
+        "qwen3_5",
+        "glm5_next"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_radix_topk_ragged_transform",
+        "__tvm_ffi_can_implement_filtered_topk",
+        "__tvm_ffi_radix_topk"
+      ]
+    },
+    {
+      "id": "trtllm_fmha",
+      "jit_name": "fmha_gen",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "gen_trtllm_gen_fmha_module",
+        "args": []
+      },
+      "targets": [
+        "sm103"
+      ],
+      "packages": [
+        "glm5_next",
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_trtllm_paged_attention_decode",
+        "__tvm_ffi_trtllm_ragged_attention"
+      ],
+      "note": "Pinned SM10x DSA attention / NVFP4 routed MoE; runtime sidecar only, no packaged FlashInfer binaries."
+    },
+    {
+      "id": "trtllm_fused_moe",
+      "jit_name": "fused_moe_trtllm_sm100",
+      "generator": {
+        "module": "flashinfer.jit.fused_moe",
+        "function": "gen_trtllm_gen_fused_moe_sm100_module",
+        "args": []
+      },
+      "targets": [
+        "sm103"
+      ],
+      "packages": [
+        "glm5_next",
+        "deepseek_v41_tp4",
+        "deepseek_v41_tp8",
+        "glm_moe_dsa"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_trtllm_fp4_block_scale_moe",
+        "__tvm_ffi_trtllm_fp8_block_scale_moe",
+        "__tvm_ffi_trtllm_bf16_moe",
+        "__tvm_ffi_trtllm_moe_run_finalize",
+        "__tvm_ffi_trtllm_get_valid_moe_configs"
+      ],
+      "note": "Pinned SM10x DSA attention / NVFP4 routed MoE; runtime sidecar only, no packaged FlashInfer binaries."
+    },
+    {
+      "id": "fused_moe_mxfp4",
+      "jit_name": "fused_moe_90",
+      "generator": {
+        "module": "flashinfer.jit.fused_moe",
+        "function": "gen_cutlass_fused_moe_sm90_module",
+        "args": []
+      },
+      "note": "Upstream flashinfer_mxfp4 W4A16 CUTLASS runner and packed-weight interleave; compiled by the sidecar before graph capture.",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "deepseek_v4_tp4"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_init",
+        "__tvm_ffi_interleave_moe_weights_for_sm90_mixed_gemm"
+      ],
+      "selectors": {
+        "run_moe_abi": "nvfp4_4over6_v1"
+      }
+    },
+    {
+      "id": "cascade",
+      "jit_name": "cascade",
+      "generator": {
+        "module": "flashinfer.jit.cascade",
+        "function": "gen_cascade_module",
+        "args": []
+      },
+      "note": "Pinned FlashInfer ragged fresh-token and paged prefix attention state merge.",
+      "targets": [
+        "sm90",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_merge_state"
+      ]
+    },
+    {
+      "id": "batch_mla_bf16_e4m3_nope_hd512",
+      "jit_name": "batch_mla_attention_dtype_q_bf16_dtype_kv_e4m3_dtype_o_bf16_dtype_idx_i32_head_dim_ckv_512_head_dim_kpe_0_profiler_False_planabi2_sm90",
+      "generator": {
+        "module": "flashinfer.jit.attention.modules",
+        "function": "gen_batch_mla_module",
+        "args": [
+          "fa3",
+          "torch.bfloat16",
+          "torch.float8_e4m3fn",
+          "torch.bfloat16",
+          "torch.int32",
+          512,
+          0,
+          false
+        ]
+      },
+      "note": "BatchMLAPagedAttentionWrapper FA3 generated plan/run for single-token pages, BF16 queries and per-tensor E4M3 latent KV.",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "glm5_next"
+      ],
+      "tp_independent": true,
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_plan",
+        "__tvm_ffi_run"
+      ],
+      "selectors": {
+        "operation": "flashinfer_mla_sparse",
+        "q_dtype": "bfloat16",
+        "kv_dtype": "fp8_e4m3",
+        "head_dim_ckv": "512",
+        "head_dim_kpe": "0"
+      }
+    }
+  ],
+  "cuda_architectures": {
+    "sm90": "9.0a",
+    "sm100": "10.0a",
+    "sm103": "10.3a",
+    "sm120": "12.0f",
+    "sm121": "12.1a"
+  },
+  "recipe_source_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "preparation_only": true
+}

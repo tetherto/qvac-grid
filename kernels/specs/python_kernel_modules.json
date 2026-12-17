@@ -1,0 +1,892 @@
+{
+  "note": "Kernel definitions tools/aot/extract_python_kernels.py extracts from the SGLang release. `kernels` lists the entry points per module; helpers, constants and imports they reference are pulled in automatically. `overrides` pin values SGLang selects at import time from the environment or the local GPU.",
+  "modules": [
+    {
+      "module": "sglang.kernels.ops.attention.metadata",
+      "kernels": [
+        "_fused_decode_metadata_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsa.transform_index",
+      "kernels": [
+        "prepare_trtllm_nope_sparse_metadata_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.row_argmax",
+      "kernels": [
+        "_medium_argmax_partial_kernel",
+        "_medium_argmax_final_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.linear.fused_kda_conv_recurrent_verify",
+      "kernels": [
+        "fused_kda_conv_gating_verify_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.mamba.kda_prefill_track",
+      "kernels": [
+        "_kda_track_conv_window_kernel",
+        "_kda_track_ssm_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.fused_norm_gate",
+      "kernels": [
+        "layer_norm_gated_fwd_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.kda",
+      "kernels": [
+        "kda_gate_chunk_cumsum_vector_kernel",
+        "_recompute_w_u_fwd_kernel",
+        "chunk_gla_fwd_kernel_o"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.chunk_intra",
+      "kernels": [
+        "chunk_kda_fwd_kernel_inter_solve_fused",
+        "chunk_kda_fwd_kernel_intra_sub_chunk"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.chunk_intra_token_parallel",
+      "kernels": [
+        "chunk_kda_fwd_kernel_intra_token_parallel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.quantization.act_quant_triton",
+      "kernels": [
+        "_act_quant_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.dsa.kpool_fp8_index",
+      "kernels": [
+        "_kpool_build_ragged_layout_kernel",
+        "_gather_index_k_scale_prefix_into_kernel",
+        "_kpool_assemble_softmax_rotate_write_cache_kernel",
+        "_scatter_kpool_tail_updates_kernel",
+        "_kpool_decode_update_and_maybe_write_cache_kernel",
+        "_update_kpool_write_plan_kernel",
+        "_kpool_write_tail_and_maybe_compress_kernel",
+        "_append_kpool_tail_to_topk_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.elementwise.qwen4_gate",
+      "kernels": [
+        "_qwen4_gate_reduce_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.mamba.qwen4_short_conv",
+      "kernels": [
+        "_qwen4_verify_conv_prepare_kernel",
+        "_qwen4_verify_conv_finish_kernel",
+        "_qwen4_varlen_conv_kernel",
+        "_qwen4_varlen_state_writeback_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.memory.small_copy",
+      "kernels": [
+        "_small_copy_kernel",
+        "_write_host_ints_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.memory.memcpy_triton",
+      "kernels": [
+        "memcpy_triton_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.mamba.mamba_state_indices_triton",
+      "kernels": [
+        "_fused_replay_state_indices_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.prefill_attention",
+      "kernels": [
+        "_fwd_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.mem_cache.mamba_slot_fused",
+      "kernels": [
+        "_fused_slot_clear_kernel",
+        "_fused_slot_copy_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.kv_indices",
+      "kernels": [
+        "create_flashinfer_kv_indices_triton"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.activation.softcap",
+      "kernels": [
+        "softcap_inplace_logits_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.batch_invariant_ops.batch_invariant_ops",
+      "kernels": [
+        "_log_softmax_kernel",
+        "mean_kernel",
+        "_rms_norm_kernel",
+        "_fused_add_rms_norm_kernel",
+        "matmul_kernel_persistent"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.kvcache.dsa_index_k_cache",
+      "kernels": [
+        "_get_k_and_s_triton_kernel",
+        "_set_k_and_s_triton_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.kvcache.mla_buffer",
+      "kernels": [
+        "set_mla_kv_buffer_kernel_norope"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.dequant_k_cache",
+      "kernels": [
+        "_dequantize_k_cache_paged_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.metadata_kernel",
+      "kernels": [
+        "_init_compressed_attn_metadata_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.sparse_prefill_kernels",
+      "kernels": [
+        "_build_swa_token_ids_kernel",
+        "_combine_topk_swa_indices_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.attn_metadata_kernels",
+      "kernels": [
+        "_expand_prefill_causally_kernel",
+        "_page_table_positions_kernel",
+        "_causal_swa_page_indices_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.chunk_delta_h",
+      "kernels": [
+        "chunk_gated_delta_rule_fwd_kernel_h_blockdim64"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.chunk_fwd",
+      "kernels": [
+        "chunk_gated_delta_rule_fwd_kkt_solve_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.chunk_o",
+      "kernels": [
+        "chunk_fwd_kernel_o"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.cumsum",
+      "kernels": [
+        "chunk_local_cumsum_scalar_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.linear.fused_gdn_gating",
+      "kernels": [
+        "fused_gdn_gating_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.fused_recurrent",
+      "kernels": [
+        "fused_recurrent_gated_delta_rule_fwd_kernel",
+        "fused_recurrent_gated_delta_rule_packed_decode_kernel",
+        "fused_recurrent_kda_packed_decode_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.linear.fused_sigmoid_gating_recurrent",
+      "upstream_patch_sha256": "2b79391d837bf2b62fbb44d7525340f8070f8116df46800e5735d779ab983332",
+      "kernels": [
+        "fused_sigmoid_gating_delta_rule_update_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.hybrid_linear_attn_backend",
+      "upstream_patch_sha256": "2b79391d837bf2b62fbb44d7525340f8070f8116df46800e5735d779ab983332",
+      "kernels": [
+        "_recon_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.linear.kda_replayssm_spec_decode",
+      "kernels": [
+        "kda_replayssm_exact_fold_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.linear.gdn_replayssm_spec_decode",
+      "kernels": [
+        "gdn_replayssm_spec_circular_kernel",
+        "gdn_replayssm_compact_commit_kernel",
+        "_finish_gdn_replayssm_circular_fold_kernel",
+        "_advance_gdn_spec_cursors_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.l2norm",
+      "kernels": [
+        "l2norm_fwd_kernel",
+        "gdn_prefill_qkv_prepare_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.layernorm_gated",
+      "kernels": [
+        "_layer_norm_fwd_1pass_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fla.wy_fast",
+      "kernels": [
+        "recompute_w_u_fwd_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.fused_qk_rmsnorm_rope_gate",
+      "kernels": [
+        "_fused_qk_rmsnorm_rope_gate_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.position",
+      "kernels": [
+        "compute_position_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.triton_gdn_fused_proj",
+      "kernels": [
+        "fused_qkvzba_split_reshape_cat_contiguous_kernel",
+        "_fused_qkvzba_causal_conv1d_update_contiguous_kernel",
+        "fused_qkv_split_gdn_prefill_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.elementwise.elementwise",
+      "kernels": [
+        "_fused_sigmoid_mul_kernel",
+        "_fused_gate_sigmoid_mul_add_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.embeddings.vocab_parallel_embedding",
+      "kernels": [
+        "_vocab_parallel_embedding_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.grammar.bitmask_ops",
+      "kernels": [
+        "apply_token_bitmask_inplace_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.kvcache.cache_move",
+      "kernels": [
+        "copy_all_layer_kv_cache_tiled",
+        "set_kv_buffer_prefix_valid_tiled",
+        "set_kv_buffer_prefix_valid_tiled_fp8"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.layernorm.mhc",
+      "kernels": [
+        "mhc_pre_big_fuse_tilelang",
+        "mhc_pre_big_fuse_with_norm_tilelang",
+        "mhc_post_tilelang",
+        "mhc_fused_post_pre_fma_tilelang",
+        "_hc_broadcast_kernel",
+        "_mhc_stream_mean_kernel",
+        "hc_split_sinkhorn_kernel",
+        "_hc_mix_stats_partial_kernel",
+        "_hc_mix_stats_reduce_kernel",
+        "_hc_mix_reduce_sinkhorn_kernel",
+        "_hc_mix_stats_bf16x3_kernel",
+        "_mhc_combine_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.layernorm.mhc_head",
+      "kernels": [
+        "_hc_head_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.mamba.causal_conv1d_triton",
+      "kernels": [
+        "_causal_conv1d_fwd_kernel",
+        "_causal_conv1d_update_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.mamba.mamba_state_scatter_triton",
+      "kernels": [
+        "_fused_commit_track_indices_kernel",
+        "_fused_conv_window_scatter_multi_kernel",
+        "_fused_conv_window_scatter_with_mask_kernel",
+        "_fused_mamba_state_scatter_with_mask_kernel",
+        "track_mamba_state_if_needed_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.memory.allocator",
+      "kernels": [
+        "alloc_extend_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.memory.common",
+      "kernels": [
+        "write_req_to_token_pool_triton",
+        "get_last_loc_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.moe.fused_moe_triton_kernels",
+      "kernels": [
+        "write_zeros_to_output",
+        "fused_moe_kernel",
+        "_moe_sum_reduce_kernel",
+        "act_and_mul_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.moe.moe_fused_mul_sum",
+      "kernels": [
+        "moe_fused_mul_sum_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.moe.moe_align_small_numel",
+      "kernels": [
+        "_moe_align_small_numel_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.moe.moe_fused_gate",
+      "kernels": [
+        "_router_triton_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.quantization.fp8_kernel",
+      "kernels": [
+        "_static_quant_fp8"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.embeddings.qwen4_ngram",
+      "kernels": [
+        "_qwen4_ngram_hash_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.sampling.murmur_hash",
+      "kernels": [
+        "murmur_hash32_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.cache_locs",
+      "kernels": [
+        "assign_extend_cache_locs",
+        "generate_draft_decode_kv_indices",
+        "assign_draft_cache_locs_contiguous",
+        "rebuild_compact_draft_req_to_token"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.dspark.dspark_accept",
+      "kernels": [
+        "_gather_two_level_bonus_kernel",
+        "_softmax_temp_kernel",
+        "_mixed_accept_select_kernel",
+        "_gather_row_bonus_kernel",
+        "_finalize_accept_lens_kernel",
+        "_cap_correct_len_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.dspark.dspark_attn_metadata",
+      "kernels": [
+        "_window_gather_kernel",
+        "_swa_page_indices_kernel",
+        "_block_seq_lens_casual_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.dspark.markov_sample",
+      "kernels": [
+        "_markov_sample_partial_kernel",
+        "_markov_sample_finish_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.dspark.dspark_verify_window",
+      "kernels": [
+        "_scatter_compact_to_strided_kernel",
+        "_build_out_tokens_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.reject_sampling",
+      "kernels": [
+        "speculative_sampling_classic_kernel",
+        "_split_sum_kernel",
+        "_split_cdf_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.topk1",
+      "kernels": [
+        "_draft_topk1_partial_argmax_kernel",
+        "_draft_topk1_finalize_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.distributed.device_communicators.triton_symm_mem_ag",
+      "kernels": [
+        "_multimem_st_128",
+        "_local_ld_128",
+        "_get_tid",
+        "_get_ntid",
+        "_get_flat_tid",
+        "_sync_threads",
+        "_send_signal",
+        "_send_signal_release",
+        "_wait_signal",
+        "_wait_signal_acquire",
+        "_blockwise_barrier",
+        "_all_gather_kernel_inner"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.qsa.graph_metadata",
+      "kernels": [
+        "_qsa_graph_layout_kernel",
+        "_qsa_graph_row_metadata_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.qsa.kernel",
+      "kernels": [
+        "_expand_qsa_block_indices_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.qsa.mqa",
+      "kernels": [
+        "_tilelang_qsa_mqa_prefill_kernel",
+        "_tilelang_qsa_mqa_mask_kernel",
+        "_tilelang_qsa_mqa_decode_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.attention.qsa.sparse_attn",
+      "upstream_patch_sha256": "d41c9163afa6897e406eedf948ec53b217f900f356b32521ef6fca191b78fcf7",
+      "kernels": [
+        "_sparse_gqa_prefill",
+        "_sparse_gqa_chunk_prefill",
+        "_fa2_valid_counts",
+        "_fa2_prefix_sum",
+        "_compact_kv"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.gemm.hc_mix",
+      "kernels": [
+        "_grid_barrier",
+        "_hc_mix_persistent_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.layers.logsumexp",
+      "kernels": [
+        "_row_logsumexp_kernel",
+        "_row_logsumexp_topk_kernel"
+      ]
+    },
+    {
+      "module": "sglang.srt.mem_cache.allocation",
+      "kernels": [
+        "assign_req_to_token_pool"
+      ]
+    },
+    {
+      "module": "sglang.srt.models.qwen4_exp",
+      "kernels": [
+        "_gather_ple_embedding_from_pinned_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.dflash",
+      "kernels": [
+        "_fused_correct_drafts_and_bonus_kernel",
+        "_dflash_grouped_conv_kernel",
+        "_selector_walk_kernel",
+        "_dflash_accept_bonus_contig_kernel",
+        "_prepare_dflash_draft_block_contig_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.extend_attention",
+      "kernels": [
+        "_fwd_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.decode_attention",
+      "kernels": [
+        "_fwd_kernel_stage1",
+        "_fwd_grouped_kernel_stage1",
+        "_fwd_kernel_stage2"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.metadata",
+      "kernels": [
+        "get_num_kv_splits_triton"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.gather_spec_extras",
+      "kernels": [
+        "_gather_rows_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.eagle",
+      "kernels": [
+        "_verify_commit_outputs_kernel",
+        "_prepare_draft_extend_lengths_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.embeddings.engram_gather",
+      "kernels": [
+        "_engram_gather_kernel",
+        "_engram_rows_to_token_major_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.embeddings.engram_gate",
+      "kernels": [
+        "_engram_gate_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.embeddings.engram_hash",
+      "kernels": [
+        "_engram_hash_kernel",
+        "_engram_commit_extend_history_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.layernorm.hc_combine_norm",
+      "kernels": [
+        "_hc_combine_norm",
+        "_hc_combine_norm_prefill"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.layernorm.mhc_post_split_h",
+      "kernels": [
+        "_mhc_post_split_h_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.layernorm.rmsnorm_fp32",
+      "kernels": [
+        "_rmsnorm_fp32_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.fp4_rope_fake_quant",
+      "kernels": [
+        "_rope_tail_fake_quant_fp4_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.index_score_reduce",
+      "kernels": [
+        "_reduce_32_heads"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.candidate_scores",
+      "kernels": [
+        "_candidate_matmul",
+        "_mask_scores"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.fp4_indexer",
+      "kernels": [
+        "_fp4_index_logits_paged_kernel",
+        "_finish_paged_indexer_topk_kernel",
+        "_grid_pin_values_index_q",
+        "_grid_pin_values_index_k"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.kvcache.dsv4_fp4_index_k_cache",
+      "kernels": [
+        "_store_fp4_index_k_cache_kernel",
+        "_gather_fp4_index_k_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.quantization.fp4_indexer_quant",
+      "kernels": [
+        "_quantize_fp4_indexer_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.c2_decode_pool",
+      "kernels": [
+        "_c2_decode_pool_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.communication.engram_gather_peer",
+      "kernels": [
+        "_engram_gather_peer_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsa.kpool_metadata.decode",
+      "kernels": [
+        "_fused_dsa_decode_metadata_kpool_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsa.kpool_metadata.verify",
+      "kernels": [
+        "_fused_dsa_target_verify_metadata_kpool_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsa.kpool_metadata.draft_extend",
+      "kernels": [
+        "_fused_dsa_draft_extend_metadata_kpool_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.speculative.fused_kv_materialize",
+      "kernels": [
+        "_fused_norm_rope_kernel_stacked"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.table_qk_norm_rope",
+      "kernels": [
+        "_table_qk_norm_rope_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.moe.ep_moe_kernels",
+      "kernels": [
+        "deepep_permute_triton_kernel",
+        "post_reorder_deepgemm_triton_kernel"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.decode_attention_sm100_gluon",
+      "kernels": [
+        "partial_gluon"
+      ]
+    },
+    {
+      "module": "sglang.kernels.ops.attention.dsv4.decode_attention_sm100",
+      "kernels": [
+        "_combine"
+      ]
+    }
+  ],
+  "overrides": {
+    "sglang.srt.batch_invariant_ops.batch_invariant_ops": {
+      "Callable": {
+        "source": "from collections.abc import Callable"
+      }
+    },
+    "sglang.kernels.ops.attention.dsa.transform_index": {
+      "torch": {
+        "source": "",
+        "imports": [
+          "import torch"
+        ],
+        "note": "Pinned pointer type annotations only; Torch is available in the compile sidecar, never imported by serving."
+      }
+    },
+    "sglang.kernels.ops.attention.fla.chunk_intra": {
+      "SOLVE_TRIL_DOT_PRECISION": {
+        "source": "SOLVE_TRIL_DOT_PRECISION = tl.constexpr('tf32')",
+        "imports": [
+          "import triton.language as tl"
+        ],
+        "note": "upstream is_tf32_supported on CUDA"
+      }
+    },
+    "sglang.kernels.ops.speculative.dspark.markov_sample": {
+      "libdevice": {
+        "source": "",
+        "imports": [
+          "from triton.language.extra import libdevice"
+        ],
+        "note": "SGLang imports CANN's libdevice on NPU, Triton's generic one otherwise (CUDA)"
+      }
+    },
+    "sglang.kernels.ops.attention.fla.op": {
+      "exp": {
+        "source": "exp = tl.exp  # FLA_USE_FAST_OPS unset",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      },
+      "exp2": {
+        "source": "exp2 = tl.math.exp2  # FLA_USE_FAST_OPS unset",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      },
+      "log": {
+        "source": "log = tl.log  # FLA_USE_FAST_OPS unset",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      },
+      "log2": {
+        "source": "log2 = tl.log2  # FLA_USE_FAST_OPS unset",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      },
+      "gather": {
+        "source": "gather = tl.gather  # is_gather_supported with Triton 3.8",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      },
+      "make_tensor_descriptor": {
+        "source": "make_tensor_descriptor = tl.make_tensor_descriptor  # Triton 3.4 and later",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      }
+    },
+    "sglang.kernels.ops.layernorm.mhc": {
+      "tilelang": {
+        "source": "",
+        "imports": [
+          "import tilelang"
+        ],
+        "note": "SGLang binds a lazy proxy that imports tilelang on first use"
+      },
+      "T": {
+        "source": "",
+        "imports": [
+          "import tilelang.language as T"
+        ],
+        "note": "SGLang binds a lazy proxy that imports tilelang.language on first use"
+      },
+      "is_arch_support_pdl": {
+        "source": "def is_arch_support_pdl():\n    # Programmatic dependent launch is available on the SM90 build target.\n    return True",
+        "note": "SGLang queries the local GPU"
+      }
+    },
+    "sglang.kernels.ops.attention.fla.utils": {
+      "autotune_cache_kwargs": {
+        "source": "autotune_cache_kwargs = {'cache_results': True}",
+        "note": "value upstream 390acf84e evaluates on DGX Spark GB10 (sm_121a)"
+      },
+      "is_tf32_supported": {
+        "source": "is_tf32_supported = True",
+        "note": "value upstream 390acf84e evaluates on DGX Spark GB10 (sm_121a)"
+      },
+      "is_nvidia_hopper": {
+        "source": "is_nvidia_hopper = True",
+        "note": "value upstream 390acf84e evaluates on DGX Spark GB10 (sm_121a) (its test is capability >= 9, not Hopper only)"
+      },
+      "is_gather_supported": {
+        "source": "is_gather_supported = True",
+        "note": "Triton 3.8 has tl.gather"
+      },
+      "check_shared_mem": {
+        "source": "def check_shared_mem(arch='none', tensor_idx=0):\n    return False",
+        "note": "value upstream 390acf84e evaluates on DGX Spark GB10 (sm_121a)"
+      },
+      "input_guard": {
+        "source": "def input_guard(fn):\n    return fn",
+        "note": "host-side contiguity/device guard; kernels are launched by the native runtime"
+      }
+    },
+    "sglang.kernels.ops.attention.fla.chunk_delta_h": {
+      "GDN_CHUNK_H_BV": {
+        "source": "GDN_CHUNK_H_BV = 32  # SGLANG_GDN_CHUNK_H_BV unset",
+        "note": "upstream default"
+      },
+      "GDN_CHUNK_H_NUM_WARPS": {
+        "source": "GDN_CHUNK_H_NUM_WARPS = 4  # SGLANG_GDN_CHUNK_H_NUM_WARPS unset",
+        "note": "upstream default"
+      },
+      "GDN_CHUNK_H_NUM_STAGES": {
+        "source": "GDN_CHUNK_H_NUM_STAGES = 2  # SGLANG_GDN_CHUNK_H_NUM_STAGES unset",
+        "note": "upstream default"
+      }
+    },
+    "sglang.kernels.ops.attention.fla.chunk_fwd": {
+      "_MERGE_DOT_PRECISION": {
+        "source": "_MERGE_DOT_PRECISION = tl.constexpr('tf32')  # is_tf32_supported on GB10",
+        "imports": [
+          "import triton.language as tl"
+        ]
+      }
+    },
+    "sglang.kernels.ops.attention.dsv4.decode_attention_sm100_gluon": {
+      "get_tmem_reg_layout": {
+        "source": "@constexpr_function\ndef get_tmem_reg_layout(element_ty, shape, layout, num_warps):\n    ty = tensor_memory_descriptor_type(element_ty, shape, layout, shape)\n    return ty.get_reg_layout(num_warps=num_warps)",
+        "imports": [
+          "from triton.experimental.gluon.language.nvidia.blackwell import tensor_memory_descriptor_type",
+          "from triton.runtime.jit import constexpr_function"
+        ],
+        "note": "the `except ImportError` branch: the build's Triton no longer exports get_tmem_reg_layout from blackwell; the extractor otherwise keeps the `try` import"
+      }
+    }
+  },
+  "recipe_source_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "preparation_only": true
+}

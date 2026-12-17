@@ -1,0 +1,79 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "preparation_only": true,
+  "cells": {
+    "scaling-ds": {
+      "source": {
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+        "files": 12540
+      },
+      "stamp": {
+        "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/srt/sampling/penaltylib/repetition_penalty.py",
+        "source_sha256": "f9b08e60ebfa9b315f762ddfd71fd955b455f7f9da6dd334c77e1445781e626e",
+        "function": "apply_scaling_penalties",
+        "shapes": {
+          "rows": [
+            3,
+            5
+          ],
+          "vocab": 129280
+        },
+        "versions": {
+          "torch": "2.14.1",
+          "triton": "3.8.0",
+          "flashinfer-python": "0.7.4",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cudnn-cu13": "9.24.0.43",
+          "nvidia-cublas": "13.1.1.3",
+          "sgl-deep-gemm": "0.2.8"
+        },
+        "cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "capability": [
+          9,
+          0
+        ],
+        "driver": [
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08"
+        ]
+      },
+      "command_sha256": "fccb19096bb9fa1c986728c4e159e82bd8cbe8329eb64d42d22237836aeb5947",
+      "reference_sha256": "dfb926c2c66568ca8a3b51449b0d056fae9db0799d0f6e6474988f2c977debe6",
+      "outputs": [
+        {
+          "file": "3f/39d0c1bd035abdd76deca0ceceb7327b6ec5bdad54189eeb9da9a0ca5bf7c47f.best_config",
+          "sha256": "6994d07f2b519cfe5af128630b5ac46c999e789d62d3a0fe60c98182a29f02a1",
+          "bytes": 259
+        },
+        {
+          "file": "3f/c3fue47ejb3qgj2zl54ho2kaufmw65virbc25bgeq772efc6k6nv.py",
+          "sha256": "5523ed4246ecc80486b49f97490cdcceaf3a413ecd747d710dc191b77b90dc2f",
+          "bytes": 2505
+        },
+        {
+          "file": "3l/c3lravayy3evvqikkz4zvu4yhogjwpwimsw73ridozgtozig2cfg.py",
+          "sha256": "51655f1f13aa0ad52000e2b7dbe6ea5c5e99a7478d54e36c8aac032c1b0369f3",
+          "bytes": 7730
+        },
+        {
+          "file": "triton/6YGC6AHFMRR4TFKBURGRSFWPQEDIZO4HYNKCJKKSF7JHL4TLHDOQ/triton_poi_fused_copy__div_lt_mul_where_0.cubin",
+          "sha256": "2aa6f078ace6101bf6945b6c9c1833fecd3dc6862ffbf3866e8797643848ad34",
+          "bytes": 12568
+        },
+        {
+          "file": "triton/PA72ULM64ZOBPUWDHDIC5FQYDNXCGJEPRP4BLF7GLHKDQX45MBFQ/triton_poi_fused_copy__div_lt_mul_where_0.cubin",
+          "sha256": "ed26d22eaadfaa4200867d3014da0ee74baef581480becab5792a24400a1a4f4",
+          "bytes": 7704
+        }
+      ]
+    }
+  }
+}

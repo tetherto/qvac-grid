@@ -1,0 +1,68 @@
+{
+  "flashinfer": [],
+  "triton": [
+    {
+      "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+      "key": [
+        12,
+        4,
+        128,
+        16,
+        "torch.bfloat16",
+        "torch.float32",
+        "torch.float32",
+        "torch.bfloat16",
+        "torch.int32",
+        "torch.int32"
+      ],
+      "config": {
+        "BK": 64,
+        "num_warps": 2,
+        "num_stages": 3,
+        "num_ctas": 1
+      }
+    },
+    {
+      "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+      "key": [
+        24,
+        8,
+        128,
+        16,
+        "torch.bfloat16",
+        "torch.float32",
+        "torch.float32",
+        "torch.bfloat16",
+        "torch.int32",
+        "torch.int32"
+      ],
+      "config": {
+        "BK": 64,
+        "num_warps": 1,
+        "num_stages": 3,
+        "num_ctas": 1
+      }
+    },
+    {
+      "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+      "key": [
+        48,
+        16,
+        128,
+        16,
+        "torch.bfloat16",
+        "torch.float32",
+        "torch.float32",
+        "torch.bfloat16",
+        "torch.int32",
+        "torch.int32"
+      ],
+      "config": {
+        "BK": 64,
+        "num_warps": 1,
+        "num_stages": 3,
+        "num_ctas": 1
+      }
+    }
+  ]
+}

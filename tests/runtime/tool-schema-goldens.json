@@ -1,0 +1,42 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "source": "sglang.srt.entrypoints.openai.protocol.Tool and Function.model_dump()",
+  "cases": [
+    {
+      "name": "minimal",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"ping\"}}]}",
+      "function_schema_json": "{\"name\": \"ping\", \"description\": null, \"parameters\": null}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"name\": \"ping\", \"description\": null, \"parameters\": null}}"
+    },
+    {
+      "name": "client_order",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"parameters\": {\"type\": \"object\", \"properties\": {\"z\": {\"default\": 1.0}, \"a\": {\"type\": \"string\"}}}, \"name\": \"weather\", \"description\": \"Météo\"}}]}",
+      "function_schema_json": "{\"parameters\": {\"type\": \"object\", \"properties\": {\"z\": {\"default\": 1.0}, \"a\": {\"type\": \"string\"}}}, \"name\": \"weather\", \"description\": \"Météo\"}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"parameters\": {\"type\": \"object\", \"properties\": {\"z\": {\"default\": 1.0}, \"a\": {\"type\": \"string\"}}}, \"name\": \"weather\", \"description\": \"Météo\"}}"
+    },
+    {
+      "name": "explicit_false",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"strict\": false, \"name\": \"ping\"}}]}",
+      "function_schema_json": "{\"strict\": false, \"name\": \"ping\", \"description\": null, \"parameters\": null}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"strict\": false, \"name\": \"ping\", \"description\": null, \"parameters\": null}}"
+    },
+    {
+      "name": "null_flags",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"defer_loading\": null, \"strict\": null, \"parameters\": null, \"name\": \"ping\", \"description\": null}}]}",
+      "function_schema_json": "{\"parameters\": null, \"name\": \"ping\", \"description\": null}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"parameters\": null, \"name\": \"ping\", \"description\": null}}"
+    },
+    {
+      "name": "propagated_defer",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"name\": \"ping\"}, \"defer_loading\": true}]}",
+      "function_schema_json": "{\"name\": \"ping\", \"description\": null, \"parameters\": null, \"defer_loading\": true}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"name\": \"ping\", \"description\": null, \"parameters\": null, \"defer_loading\": true}, \"defer_loading\": true}"
+    },
+    {
+      "name": "function_defer_wins",
+      "raw_request": "{\"tools\": [{\"type\": \"function\", \"function\": {\"defer_loading\": false, \"name\": \"ping\", \"ignored\": \"drop\"}, \"defer_loading\": true}]}",
+      "function_schema_json": "{\"defer_loading\": false, \"name\": \"ping\", \"description\": null, \"parameters\": null}",
+      "serialized_json": "{\"type\": \"function\", \"function\": {\"defer_loading\": false, \"name\": \"ping\", \"description\": null, \"parameters\": null}, \"defer_loading\": true}"
+    }
+  ]
+}

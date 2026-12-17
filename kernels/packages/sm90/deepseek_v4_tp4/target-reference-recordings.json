@@ -1,0 +1,25 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "preparation_only": true,
+  "cells": [
+    {
+      "cell": "recordings-run21-deepseek_v4-tp4",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "1ec93d24f4470b3f8bc95ca0dcdbf22ca6f5ac2894d7f9bf0e7c21febd695f70",
+      "receipt_sha256": "463141083d499e2e1d309776dae60778f2c638cdd42c15f364a018e4618e25d5",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "33fc6861a5c2e69b6a6223778881a368ffc50a16bfc150f4a6568ade188bbfb8"
+        }
+      ],
+      "tuning": {
+        "triton": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/common/jinja/runtime.cpp
++++ b/common/jinja/runtime.cpp
+@@ -799,7 +799,7 @@
+     value object = this->object->execute(ctx);
+ 
+     value property;
+-    if (this->computed) {
++    if (this->computed || is_stmt<integer_literal>(this->property)) {
+         // syntax: obj[expr]
+         JJ_DEBUG("Member expression, computing property type %s", this->property->type().c_str());
+ 

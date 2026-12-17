@@ -1,0 +1,220 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "preparation_only": true,
+  "cells": {
+    "scaling-qwen": {
+      "source": {
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+        "files": 12540
+      },
+      "stamp": {
+        "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/srt/sampling/penaltylib/repetition_penalty.py",
+        "source_sha256": "f9b08e60ebfa9b315f762ddfd71fd955b455f7f9da6dd334c77e1445781e626e",
+        "function": "apply_scaling_penalties",
+        "shapes": {
+          "rows": [
+            3,
+            5
+          ],
+          "vocab": 248320
+        },
+        "versions": {
+          "torch": "2.14.1",
+          "triton": "3.8.0",
+          "flashinfer-python": "0.7.4",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cudnn-cu13": "9.24.0.43",
+          "nvidia-cublas": "13.1.1.3",
+          "sgl-deep-gemm": "0.2.8"
+        },
+        "cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "capability": [
+          9,
+          0
+        ],
+        "driver": [
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08"
+        ]
+      },
+      "command_sha256": "791eb57d18e7fb17a253cfbf9479037596d4573a34a2df4f1df577c659091d1a",
+      "reference_sha256": "768ad8e913ff3ae0f379a5c9dd7b4c9c284b380c38d107e990efc8ab24db6aff",
+      "outputs": [
+        {
+          "file": "qb/33d056b608c8645aa7d0bd87377ee2c2ac513a9690470418acd0b10f3dbb9693.best_config",
+          "sha256": "4ac46a81b48f87980ad5a3b4c7f4b399237be6a67cecfc9bb08e13b6aea00488",
+          "bytes": 258
+        },
+        {
+          "file": "qb/cqba4kqopbr6irsjsxfrq72jglvh4njtm2u73t63tfpdezelvpcq.py",
+          "sha256": "454e46a1e9619e9e2859737bbd0798f5607f37ad29d5a056d1906fe35c9654eb",
+          "bytes": 2507
+        },
+        {
+          "file": "td/ctdzijmtggieosbozim6u3s4c7w4afdm4finu7xrlkmte5h7yqog.py",
+          "sha256": "f43585f9362ea08bdd2b0ed3e2583dea5f2cf413bb6932065008f511928c9e9f",
+          "bytes": 7734
+        },
+        {
+          "file": "triton/6YGC6AHFMRR4TFKBURGRSFWPQEDIZO4HYNKCJKKSF7JHL4TLHDOQ/triton_poi_fused_copy__div_lt_mul_where_0.cubin",
+          "sha256": "0a25f82b1cddb9a35464fcbc571c1cce1ace93f4d528daf7c74f33705679ca99",
+          "bytes": 12568
+        },
+        {
+          "file": "triton/PA72ULM64ZOBPUWDHDIC5FQYDNXCGJEPRP4BLF7GLHKDQX45MBFQ/triton_poi_fused_copy__div_lt_mul_where_0.cubin",
+          "sha256": "1e2c089350b34e558fd33f4d0cbef4fa36508eb4fecfd01311ddda54d6af8298",
+          "bytes": 7704
+        }
+      ]
+    },
+    "hc-mix": {
+      "source": {
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+        "files": 12540
+      },
+      "stamp": {
+        "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/srt/layers/hyperconnection.py",
+        "source_sha256": "45c5631cd347dfc47316b91d5dbc3a67825633a9cd11f674d8883fffe1ac7976",
+        "function": "_mix_compute",
+        "shapes": {
+          "rows": [
+            32,
+            24,
+            20
+          ],
+          "hc": 4,
+          "hidden": 2560,
+          "lowrank": 320
+        },
+        "versions": {
+          "torch": "2.14.1",
+          "triton": "3.8.0",
+          "flashinfer-python": "0.7.4",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cudnn-cu13": "9.24.0.43",
+          "nvidia-cublas": "13.1.1.3",
+          "sgl-deep-gemm": "0.2.8"
+        },
+        "cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "capability": [
+          9,
+          0
+        ],
+        "driver": [
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08"
+        ]
+      },
+      "command_sha256": "db672d56e7ec49fc9316f50779694271520cbdfed3cecfe148325980dad85424",
+      "reference_sha256": "a3dd7ee98ff8537f69c2dd1faa98c44709daef1e298716ec700e2027259021b4",
+      "outputs": [
+        {
+          "file": "a2/ca2nvhsdbsff4ksjx2uj3ap4x7sgcjecqzpokatmy2ec7rbcbowv.py",
+          "sha256": "6b66326fa6106f8d9a15abc9bd54b532c12c12c2b6297d3500fcb2dba2f2af8b",
+          "bytes": 2474
+        },
+        {
+          "file": "a2/fd2b6a5a1c009e4bf171a01e86cca82c0b5dc654e8b46af93e7c7a9db6e3c302.best_config",
+          "sha256": "e33f352abf5a2cd2ba0400fd4cb9e47e0a9bc69df17c25348adb1142d6d70ea5",
+          "bytes": 258
+        },
+        {
+          "file": "de/cde6kgo65g6omuhikvwv5un6d6gu7qwlmnagczc2elmjbuis3jlg.py",
+          "sha256": "a7482e52091b92e01300c27c8399132c5698f77e5cb50ffa7a4fd1b266e839bc",
+          "bytes": 14158
+        },
+        {
+          "file": "ke/3b690bf7937a5bb3b7b1560adb3f1874844229597c3363b0bcfca9155f272b9e.best_config",
+          "sha256": "0bf2ed80490eefcb8a46e10ec7425fc1ef0947c83252b4429124cb5066fffed6",
+          "bytes": 258
+        },
+        {
+          "file": "ke/ckeaeulbllapvbd5o2ixfoh7qih6clj2t2vr5pk2ivmlba7hzd4i.py",
+          "sha256": "af951886ddab0eb2aa44f18f03b7ffb48bcefee9767575cff35817001b6bc532",
+          "bytes": 3441
+        },
+        {
+          "file": "q6/1c140c6cf6a552f19ef2bb0af824a117f38760e3d0559485655fcecf097551f0.best_config",
+          "sha256": "b84d73ef4073ff2a78a3131a0657d031f6ccd63ea8dedaccf6bc574953477038",
+          "bytes": 258
+        },
+        {
+          "file": "q6/cq6tnsovxir52ov2mux4frdtvgz72qexeriypdlhxlybwagrnj7p.py",
+          "sha256": "5007da759b1bc0abe62fac8b40edddd6f0d4c9e20e5b788c653976d47b90f173",
+          "bytes": 2494
+        },
+        {
+          "file": "q7/cq7577xd4sematnokmaslavcvorobmoe3ig63gn5ezc7tbmquu32.py",
+          "sha256": "a4cd700e1662d54a2ddd371ddb4ced0d028bce49f5505626a2ebc762b12205cf",
+          "bytes": 14381
+        },
+        {
+          "file": "triton/6D53THFVGE2AJ6FZBOVEPH5WOHZZ3BVVSLQCEW37C6NRV6YWGKYQ/triton_poi_fused_div_silu_0.cubin",
+          "sha256": "a413fe1317e333e6d6261f21814273f5e464f82c88e38db513617b945db2292c",
+          "bytes": 8208
+        },
+        {
+          "file": "triton/GMT7N6DWO2PKAYRORBCKE62HQYTJERSV7XNKJ45VGDCT4ORZFUEA/triton_poi_fused_mean_mul_sigmoid_view_1.cubin",
+          "sha256": "6b1d57628ab6a04169fc870e8979b4646c57e9a1ac4d4fc28ed5cef95ef09932",
+          "bytes": 13272
+        },
+        {
+          "file": "triton/IWWWI7DDDTOTTGQQJMRZ2ZNYLB3B7WX2JD2OW6KX7JKKOW4ZIAOA/triton_poi_fused_mean_mul_sigmoid_view_1.cubin",
+          "sha256": "29182e4bcc4f5ad1d34cfe0df85961b0082abb380ef9d88aefdf93663dce4f23",
+          "bytes": 29528
+        },
+        {
+          "file": "triton/QWRWO6D7MRE6J2ZEIROLFHWKZDBYAH5Y2WQ4SZYP4BOSMEJEDYAQ/triton_poi_fused_div_silu_0.cubin",
+          "sha256": "b58953a238894dc9b785f526b7caa9c6166bcf9f64dbbba67ea36fb1f3e917b0",
+          "bytes": 7312
+        },
+        {
+          "file": "triton/SM3MTX7IPTSFQIQQ7YDGCEFQJS7GAKXMUUZ3Y6MLJTTSIMHACGTQ/triton_poi_fused_div_silu_0.cubin",
+          "sha256": "85a0aadb0ac3ffa4537b54d3f7038666ad5686ffea77b9aecf1eb0b8e8ca7f48",
+          "bytes": 7312
+        },
+        {
+          "file": "triton/TBXFLGF6O6CDB2T27SWJOOIZVTPWH6DSYH5O2E7EU5G3PB53D6YA/triton_poi_fused_mean_mul_sigmoid_view_1.cubin",
+          "sha256": "04a8a3d7b942da115110da6369cfc1e9afdcb8f2f4c1c2659325d4d497850c3f",
+          "bytes": 13656
+        },
+        {
+          "file": "triton/TKQEZGLOTJNPDBX5ANWK5X5Q53BPZCNXNMRZYZ7AE72RHTWM3ADA/triton_poi_fused_div_silu_0.cubin",
+          "sha256": "3fb7270e2154cc032b29f5de6223fdcd8a90a1706f931e8be2d79de74df5badd",
+          "bytes": 8208
+        },
+        {
+          "file": "triton/XMXBKB6IAAGSG35JVQ7XQBQ6ANDPRBSF3LML6HOFJGGSLOWK6KWQ/triton_poi_fused_mean_mul_sigmoid_view_1.cubin",
+          "sha256": "0a84b7b7b9f43becfb15cbbeeaf131d2796bf64ace63c3fa012963e4bc5c08a4",
+          "bytes": 19032
+        },
+        {
+          "file": "wr/9da23e306c7932ff9595eb918b982f550d4d89b30306353d04c0a019150872f9.best_config",
+          "sha256": "34643d9b63136d1e6ac26a5f3291fd5672024466212dd4c2bf47862f50547ce9",
+          "bytes": 258
+        },
+        {
+          "file": "wr/cwrxupuap5jzxyy545t3kcuzphwuys2mczxn7tzo3u6mr7fedvwr.py",
+          "sha256": "d470df47742086f59883ceceb76832660dccf2c27c8cb4988918a69e36533470",
+          "bytes": 3472
+        }
+      ]
+    }
+  }
+}

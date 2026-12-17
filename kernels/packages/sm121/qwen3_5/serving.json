@@ -1,0 +1,26 @@
+{
+ "note": "Prefill limits and reference arguments from pinned SGLang serving nvidia/Qwen3.8-27B-NVFP4 on DGX Spark (GB10).",
+ "chunked_prefill_size": 8192,
+ "max_prefill_tokens": 16384,
+ "reference_runs": {
+  "tp1": [
+   "--tp",
+   "1",
+   "--kv-cache-dtype",
+   "fp8_e4m3",
+   "--mem-fraction-static",
+   ".60",
+   "--max-running-requests",
+   "4",
+   "--disable-radix-cache",
+   "--speculative-algorithm",
+   "NEXTN",
+   "--speculative-num-steps",
+   "3",
+   "--speculative-eagle-topk",
+   "1",
+   "--speculative-num-draft-tokens",
+   "4"
+  ]
+ }
+}

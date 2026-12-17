@@ -1,0 +1,1 @@
+{"backend": "dspark_separate_qkv", "capture_max_rows": 128, "format_version": 1, "source": "python/sglang/srt/models/deepseek_v4_dspark.py", "source_sha256": "31a70c79221c416cf597ca6f0de5591838bf805a070a46a1742d9a16dfa7a05d", "upstream_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"}

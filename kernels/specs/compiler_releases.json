@@ -1,0 +1,6 @@
+{
+  "description": "Releases the compile sidecar compiles kernels with at run time, for the families whose kernels are derived from the call and the device and need no recipe spec. Each version matches docker/requirements-build.txt. The sidecar refuses another installed release, and the version is part of every cache key of its family. sgl_deep_gemm_version: the sgl-deep-gemm release whose headers and DeepJIT command line tools/aot/deep_gemm_kernels.py compiles DeepGEMM instantiations with. triton_version: the Triton release tools/aot/triton_kernels.py compiles each specialization the server requests with. tilelang_version: the TileLang release tools/aot/tilelang_kernels.py traces and compiles each kernel the server requests with, for the parameters the server derives.",
+  "sgl_deep_gemm_version": "0.2.8",
+  "triton_version": "3.8.0",
+  "tilelang_version": "0.1.12"
+}

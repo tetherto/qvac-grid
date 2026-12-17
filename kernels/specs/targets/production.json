@@ -1,0 +1,595 @@
+{
+  "package_data": {"deepseek_v41_tp4": {"mhc_projection_policy": {"note": "adds the SM100 (not SM107) bf16x3 decode grid (64 slices, BLOCK_M 64) up to 256 rows and the fused combine + RMSNorm at every row count", "replace": {"format_version": 1, "function": "_mix_stats_impl", "fused_combine_all_rows": true, "plain_fused_sinkhorn": true, "ranges": [{"backend": "hc_mix_stats_bf16x3", "block_m": 64, "slices": 64, "min_rows": 32, "max_rows": 256}, {"backend": "deepgemm_tf32_hc_prenorm", "min_rows": 257, "max_rows": 4095}, {"backend": "hc_mix_stats_bf16x3", "block_m": 128, "min_rows": 4096, "max_rows": 65536}, {"backend": "deepgemm_tf32_hc_prenorm", "min_rows": 65537}], "source": "python/sglang/srt/models/deepseek_v4_mhc.py", "source_sha256": "452514802bfb0f296f64fa0677c2f302eb9a3634dfdff5b674b96d57290435c7", "upstream_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"}}}, "deepseek_v41_tp8": {"mhc_projection_policy": {"note": "adds the SM100 (not SM107) bf16x3 decode grid (64 slices, BLOCK_M 64) up to 256 rows and the fused combine + RMSNorm at every row count", "replace": {"format_version": 1, "function": "_mix_stats_impl", "fused_combine_all_rows": true, "plain_fused_sinkhorn": true, "ranges": [{"backend": "hc_mix_stats_bf16x3", "block_m": 64, "slices": 64, "min_rows": 32, "max_rows": 256}, {"backend": "deepgemm_tf32_hc_prenorm", "min_rows": 257, "max_rows": 4095}, {"backend": "hc_mix_stats_bf16x3", "block_m": 128, "min_rows": 4096, "max_rows": 65536}, {"backend": "deepgemm_tf32_hc_prenorm", "min_rows": 65537}], "source": "python/sglang/srt/models/deepseek_v4_mhc.py", "source_sha256": "452514802bfb0f296f64fa0677c2f302eb9a3634dfdff5b674b96d57290435c7", "upstream_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"}}}},
+  "triton_call_abis": {"dsa_kpool_metadata": "bounded_scan_v1", "fused_qkv_split_gdn_prefill_kernel": "gating_v1", "chunk_fwd_kernel_o": "output_indices_v1", "_engram_gather_kernel": "rows_mxfp4_v1", "_engram_gather_peer_kernel": "mxfp4_v1", "_hc_head_kernel": "eps_outside_sqrt_v1", "_scatter_compact_to_strided_kernel": "point_mass_v1", "qwen4_varlen_conv": "state_writeback_v1", "fused_sigmoid_gating_delta_rule_update_kernel": "tuple_ring_v1", "set_mla_kv_buffer_kernel_norope": "reserved_skip_index_v1"},
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "preparation_only": true,
+  "dependencies": {
+    "flashinfer-python": "0.7.4",
+    "sgl-deep-gemm": "0.2.8",
+    "sgl-flash-mla": "1.0.5",
+    "sglang-kernel": "0.4.11",
+    "sgl-fa3": "0.1.0",
+    "humming-kernels": "0.1.18"
+  },
+  "c10_libraries": {
+    "sgl_kernel_flash_ops": {
+      "id": "sgl_fa3",
+      "output": "libsgl_fa3_{arch_tag}.so",
+      "entrypoints": [
+        "sgl_fa3::fwd",
+        "sgl_fa3::get_scheduler_metadata"
+      ],
+      "note": "Separate sgl-fa3 wheel; B6 migrates callers from sgl_kernel."
+    }
+  },
+  "abi_handoffs": {
+    "sgl_kernel::fwd": "sgl_fa3::fwd",
+    "sgl_kernel::get_scheduler_metadata": "sgl_fa3::get_scheduler_metadata"
+  },
+  "python_modules": {
+    "sglang.kernels.ops.speculative.eagle": [
+      "_verify_commit_outputs_kernel", "_prepare_draft_extend_lengths_kernel"
+    ],
+    "sglang.kernels.ops.mamba.qwen4_short_conv": [
+      "_qwen4_verify_conv_prepare_kernel", "_qwen4_verify_conv_finish_kernel",
+      "_qwen4_varlen_conv_kernel", "_qwen4_varlen_state_writeback_kernel"
+    ],
+    "sglang.kernels.ops.speculative.row_argmax": [
+      "_medium_argmax_partial_kernel",
+      "_medium_argmax_final_kernel"
+    ],
+    "sglang.kernels.ops.embeddings.engram_gather": [
+      "_engram_gather_kernel",
+      "_engram_rows_to_token_major_kernel"
+    ]
+  },
+  "additional_python_modules": [
+    {"module": "sglang.kernels.ops.communication.engram_gather_peer", "kernels": ["_engram_gather_peer_kernel"]},
+    {"module": "sglang.kernels.ops.attention.dsa.kpool_metadata.decode", "kernels": ["_fused_dsa_decode_metadata_kpool_kernel"]},
+    {"module": "sglang.kernels.ops.attention.dsa.kpool_metadata.verify", "kernels": ["_fused_dsa_target_verify_metadata_kpool_kernel"]},
+    {"module": "sglang.kernels.ops.attention.dsa.kpool_metadata.draft_extend", "kernels": ["_fused_dsa_draft_extend_metadata_kpool_kernel"]}
+  ],
+  "removed_entrypoints": {
+    "_argmax_partial_kernel": "B6: use T sampling argmax policy",
+    "_argmax_final_kernel": "B6: use T sampling argmax policy"
+  },
+  "deferred_tvm_modules": {
+    "tiny_n_gemm_256_4096_16_2_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "tiny_n_gemm_288_4096_16_3_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "tiny_n_gemm_288_4096_16_2_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "tiny_n_gemm_8_512_16_1_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "tiny_n_gemm_384_5120_16_3_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "small_gemm_bf16_n128k512": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "small_gemm_bf16_n32k5120": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "tiny_n_gemm_128_5120_16_1_fp32_t_true_bf16_t": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "moe_finalize_fuse_shared": "B6: T replaces this entrypoint; no P implementation is built into T packages",
+    "small_gemm_bf16_N128K512Trait_true": "B300: replaced by the T tiny_gemm module of the same shape; no P implementation is built into T packages",
+    "small_gemm_bf16_N32K5120Trait_true": "B300: replaced by the T tiny_gemm module of the same shape; no P implementation is built into T packages"
+  },
+  "moe_finalize": {"max_top_k": 32, "targets": ["sm90", "sm103"], "packages": ["glm5_next"]},
+  "route_warp_shapes": [
+    {"experts": 128, "routed_top_k": 3, "scoring": "sqrtsoftplus", "token_bias": true, "targets": ["sm90", "sm103"], "packages": ["deepseek_v41_tp8", "deepseek_v41_tp4"]},
+    {"experts": 256, "routed_top_k": 6, "scoring": "sqrtsoftplus", "token_bias": true, "targets": ["sm90"], "packages": ["deepseek_v4_tp4", "deepseek_v41_tp8"]},
+    {"experts": 384, "routed_top_k": 6, "scoring": "sqrtsoftplus", "token_bias": true, "targets": ["sm90", "sm103"], "packages": ["deepseek_v4_tp4", "deepseek_v41_tp8", "deepseek_v41_tp4"]},
+    {"experts": 512, "routed_top_k": 10, "scoring": "softmax", "targets": ["sm90"], "packages": ["qwen4_exp"]},
+    {"experts": 288, "routed_top_k": 8, "scoring": "sigmoid", "targets": ["sm90", "sm103"], "packages": ["glm5_next"]},
+    {"experts": 256, "routed_top_k": 8, "scoring": "sigmoid", "targets": ["sm103"], "packages": ["glm_moe_dsa"]}
+  ],
+  "tiny_gemm_shapes": [
+    {"n": 256, "k": 4096, "out_dtype": "fp32_t", "targets": ["sm90"], "packages": ["deepseek_v4_tp4", "deepseek_v41_tp8"]},
+    {"n": 288, "k": 4096, "out_dtype": "fp32_t", "targets": ["sm90"], "packages": ["glm5_next"]},
+    {"n": 288, "k": 4096, "out_dtype": "fp32_t", "variant": "m32", "consumer_max_m": 32, "targets": ["sm103"], "packages": ["glm5_next"]},
+    {"n": 256, "k": 6144, "out_dtype": "fp32_t", "consumer_max_m": 32, "targets": ["sm103"], "packages": ["glm_moe_dsa"]},
+    {"n": 384, "k": 5120, "out_dtype": "fp32_t", "targets": ["sm90", "sm103"], "packages": ["deepseek_v41_tp8", "deepseek_v41_tp4"]},
+    {"n": 128, "k": 512, "out_dtype": "bf16_t", "consumer_max_m": 32, "simt_schedule": [4, 4, 1], "mma_min_m": 1073741824, "targets": ["sm90", "sm103"], "packages": ["deepseek_v41_tp8", "deepseek_v41_tp4"]},
+    {"n": 32, "k": 5120, "out_dtype": "bf16_t", "consumer_max_m": 32, "targets": ["sm90", "sm103"], "packages": ["deepseek_v41_tp8", "deepseek_v41_tp4"]},
+    {"n": 128, "k": 5120, "out_dtype": "fp32_t", "targets": ["sm90", "sm103"], "packages": ["deepseek_v41_tp8", "deepseek_v41_tp4"]}
+  ],
+  "schema_changes": {
+    "flash_mla_legacy::sparse_decode_fwd": "B6: appended int heads_per_group=0; boxed caller must supply the argument"
+  },
+  "runtime_abi_handoffs": {
+    "deep_gemm::sm90_fp8_gemm_1d2d_impl": "B6: removed epilogue_op_t template argument before SF_GRAN",
+    "deep_gemm::sm90_fp8_mqa_logits": "B6/B11: removed compressed/clean template flags and max_seqlen_k runtime argument",
+    "deep_gemm::sm100_mqa_logits": "B6/B11: changed dense/paged MQA template and runtime arguments",
+    "python_kernel_modules": "B6/B11: regenerate binders for changed signatures; source census records each argument list",
+    "triton_and_deep_gemm_recordings": "B12: captures retain reference_revision P; they are not T ABI/launch records"
+  },
+  "flashinfer_modules": {
+    "fused_moe_mxfp4": {"selectors": {"run_moe_abi": "nvfp4_4over6_v1"}},
+    "sampling": {
+      "selectors": {"rng_offset": "pre_increment"}
+    }
+  },
+  "tvm_modules": {
+    "moe_topk_sum_256_256_true": {"selectors": {"topk_sum_abi": "scale_v1"}},
+    "per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat": {
+      "wrappers": [
+        [
+          "per_token_group_quant",
+          "PerTokenGroupQuantFlatKernel<bf16_t, fp8_e4m3_t, 128, false, false, false, true, false, true>::run"
+        ]
+      ]
+    },
+    "per_token_group_quant_bf16_t_fp8_e4m3_t_32_false_false_true_false_true_flat": {
+      "wrappers": [
+        [
+          "per_token_group_quant",
+          "PerTokenGroupQuantFlatKernel<bf16_t, fp8_e4m3_t, 32, false, false, false, true, false, true>::run"
+        ]
+      ]
+    },
+    "per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_true_true_false_true_flat": {
+      "wrappers": [
+        [
+          "per_token_group_quant",
+          "PerTokenGroupQuantFlatKernel<bf16_t, fp8_e4m3_t, 128, false, false, true, true, false, true>::run"
+        ]
+      ]
+    },
+    "activation_bf16_t_true": {
+      "wrappers": [
+        [
+          "run_activation",
+          "ActivationKernel<bf16_t, true, true>::run_activation"
+        ],
+        [
+          "run_activation_with_rounding",
+          "ActivationKernel<bf16_t, true, true>::run_activation_with_rounding"
+        ],
+        [
+          "run_activation_with_rounding_input_inplace",
+          "ActivationKernel<bf16_t, true, true>::run_activation_with_rounding_input_inplace"
+        ],
+        [
+          "run_activation_filtered",
+          "ActivationKernel<bf16_t, true, true>::run_activation_filtered"
+        ],
+        [
+          "run_activation_sorted_filtered",
+          "ActivationKernel<bf16_t, true, true>::run_activation_sorted_filtered"
+        ],
+        [
+          "run_unary_activation",
+          "ActivationKernel<bf16_t, true, true>::run_unary_activation"
+        ]
+      ]
+    },
+    "rounded_activation_bf16_t_true": {
+      "wrappers": [
+        [
+          "run_activation",
+          "ActivationKernel<bf16_t, true, false>::run_activation"
+        ],
+        [
+          "run_activation_with_rounding",
+          "ActivationKernel<bf16_t, true, false>::run_activation_with_rounding"
+        ],
+        [
+          "run_activation_with_rounding_input_inplace",
+          "ActivationKernel<bf16_t, true, false>::run_activation_with_rounding_input_inplace"
+        ],
+        [
+          "run_activation_filtered",
+          "ActivationKernel<bf16_t, true, false>::run_activation_filtered"
+        ],
+        [
+          "run_activation_sorted_filtered",
+          "ActivationKernel<bf16_t, true, false>::run_activation_sorted_filtered"
+        ],
+        [
+          "run_unary_activation",
+          "ActivationKernel<bf16_t, true, false>::run_unary_activation"
+        ]
+      ]
+    },
+    "dpsk_v4_hash_topk_act_sqrt_softplus_true": {
+      "wrappers": [
+        [
+          "hash_topk",
+          "HashTopKKernel<true>::run"
+        ]
+      ]
+    },
+    "dpsk_v4_topk_v2_true": {
+      "extra_cuda_cflags": [
+        "-DSGL_TOPK_MODE=1"
+      ]
+    }
+  },
+  "additional_tvm_modules": [
+    {
+      "id": "dsv4_compress_c1_512_64_p256_v4",
+      "output": "libqvac_grid_jit_dsv4_compress_c1_512_64_p256_v4",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "deepseek_v4/c1.cuh"
+      ],
+      "wrappers": [
+        [
+          "decode_fusion",
+          "FlashCompress1Kernel<512, 64, 256, V4, true>::run_decode_fusion"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "dsv4_low_ratio_compress",
+        "ratio": "1",
+        "head_dim": "512",
+        "rope_dim": "64",
+        "page_size": "256",
+        "layout": "V4"
+      }
+    },
+    {
+      "id": "dsv4_index_k_128_64_p64_c1",
+      "output": "libqvac_grid_jit_dsv4_index_k_128_64_p64_c1",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "deepseek_v4/fp4_indexer_rope.cuh"
+      ],
+      "wrappers": [
+        [
+          "index_k",
+          "IndexKKernel<128, 64, 64, 1, true>::run_index_k"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "dsv4_index_k_store",
+        "ratio": "1",
+        "head_dim": "128",
+        "rope_dim": "64",
+        "page_size": "64"
+      }
+    },
+    {
+      "id": "dsv4_compress_c2_512_64_p128_v4",
+      "output": "libqvac_grid_jit_dsv4_compress_c2_512_64_p128_v4",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "deepseek_v4/c2.cuh"
+      ],
+      "wrappers": [
+        [
+          "decode_fusion",
+          "FlashCompress2Kernel<512, 64, 128, V4, true>::run_decode_fusion"
+        ],
+        [
+          "prefill_fusion",
+          "FlashCompress2Kernel<512, 64, 128, V4, true>::run_prefill_fusion"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "dsv4_low_ratio_compress",
+        "ratio": "2",
+        "head_dim": "512",
+        "rope_dim": "64",
+        "page_size": "128",
+        "layout": "V4"
+      }
+    },
+    {
+      "id": "dsv4_index_k_128_64_p64_c2",
+      "output": "libqvac_grid_jit_dsv4_index_k_128_64_p64_c2",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "deepseek_v4/fp4_indexer_rope.cuh"
+      ],
+      "wrappers": [
+        [
+          "index_k",
+          "IndexKKernel<128, 64, 64, 2, true>::run_index_k"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "dsv4_index_k_store",
+        "ratio": "2",
+        "head_dim": "128",
+        "rope_dim": "64",
+        "page_size": "64"
+      }
+    },
+    {
+      "id": "sampling_argmax_fp32_t_16",
+      "output": "libqvac_grid_jit_sampling_argmax_fp32_t_16",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<fp32_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Float",
+        "alignment_bytes": "16"
+      }
+    },
+    {
+      "id": "sampling_argmax_fp16_t_16",
+      "output": "libqvac_grid_jit_sampling_argmax_fp16_t_16",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<fp16_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Half",
+        "alignment_bytes": "16"
+      }
+    },
+    {
+      "id": "sampling_argmax_bf16_t_16",
+      "output": "libqvac_grid_jit_sampling_argmax_bf16_t_16",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<bf16_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "BFloat16",
+        "alignment_bytes": "16"
+      }
+    },
+    {
+      "id": "sampling_argmax_fp32_t_32",
+      "output": "libqvac_grid_jit_sampling_argmax_fp32_t_32",
+      "targets": [
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<fp32_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Float",
+        "alignment_bytes": "32"
+      }
+    },
+    {
+      "id": "sampling_argmax_fp16_t_32",
+      "output": "libqvac_grid_jit_sampling_argmax_fp16_t_32",
+      "targets": [
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<fp16_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Half",
+        "alignment_bytes": "32"
+      }
+    },
+    {
+      "id": "sampling_argmax_bf16_t_32",
+      "output": "libqvac_grid_jit_sampling_argmax_bf16_t_32",
+      "targets": [
+        "sm103",
+        "sm120",
+        "sm121"
+      ],
+      "packages": [
+        "qwen3_5",
+        "qwen4_exp",
+        "glm5_next",
+        "deepseek_v4_tp4",
+        "deepseek_v41_tp8",
+        "deepseek_v41_tp4",
+        "glm_moe_dsa"
+      ],
+      "cuda_files": [
+        "sampling/argmax.cuh"
+      ],
+      "wrappers": [
+        [
+          "argmax",
+          "ArgmaxKernel<bf16_t, true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "BFloat16",
+        "alignment_bytes": "32"
+      }
+    },
+    {
+      "id": "kda_fused_decode_true_sm90",
+      "output": "libqvac_grid_jit_kda_fused_decode_true_sm90",
+      "targets": [
+        "sm90"
+      ],
+      "packages": [
+        "glm5_next"
+      ],
+      "cuda_files": [
+        "attention/kda_fused_decode.cuh"
+      ],
+      "wrappers": [
+        [
+          "run",
+          "KdaFusedDecodeKernel<true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3",
+        "--use_fast_math"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "kda_fused_decode",
+        "heads": "[3,6,8,12,16]",
+        "head_dim": "128",
+        "conv_width": "4",
+        "max_blocks": "2048"
+      }
+    },
+    {
+      "id": "kda_fused_decode_true_sm103",
+      "output": "libqvac_grid_jit_kda_fused_decode_true_sm103",
+      "targets": [
+        "sm103"
+      ],
+      "packages": [
+        "glm5_next"
+      ],
+      "cuda_files": [
+        "attention/kda_fused_decode.cuh"
+      ],
+      "wrappers": [
+        [
+          "run",
+          "KdaFusedDecodeKernel<true>::run"
+        ]
+      ],
+      "extra_cuda_cflags": [
+        "-O3",
+        "--use_fast_math"
+      ],
+      "legacy_files": [],
+      "tp_independent": true,
+      "selectors": {
+        "operation_family": "kda_fused_decode",
+        "heads": "[3,6,8,12,16]",
+        "head_dim": "128",
+        "conv_width": "4",
+        "max_blocks": "0"
+      }
+    }
+  ]
+}

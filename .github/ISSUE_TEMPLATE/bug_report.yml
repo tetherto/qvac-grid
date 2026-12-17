@@ -1,0 +1,155 @@
+name: "🐛 Bug Report"
+description: "Report a bug or unexpected behavior in QVAC Grid"
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Before submitting
+
+        - Search existing issues to avoid duplicates
+        - Check the [supported models](https://github.com/tetherto/qvac-grid#supported-models) in the README
+        - Report security issues privately, as described in [SECURITY.md](https://github.com/tetherto/qvac-grid/blob/main/SECURITY.md)
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "🐛 Bug Description"
+      description: "A clear and concise description of what the bug is."
+      placeholder: "Describe what happened vs. what you expected to happen."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: "🔄 Steps to Reproduce"
+      description: "The server command line and the request that triggers the bug."
+      placeholder: |
+        ./build-release-sm90/qvac_grid_server \
+          --model /model --artifacts ./build-release-sm90/artifacts ...
+
+        curl http://127.0.0.1:30000/v1/chat/completions -d '{...}'
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "✅ Expected Behavior"
+      description: "What did you expect to happen? If upstream SGLang behaves differently, say so."
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: "❌ Actual Behavior"
+      description: "What actually happened?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "📜 Logs / Error Output"
+      description: "Server log and error output (auto-formatted as code)."
+      render: shell
+    validations:
+      required: false
+
+  - type: input
+    id: model
+    attributes:
+      label: "🧠 Model"
+      description: "Model and checkpoint precision"
+      placeholder: "Qwen3.8-27B, BF16"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gpu
+    attributes:
+      label: "🖥️ GPU"
+      options:
+        - "H100"
+        - "B300"
+        - "RTX 5090"
+        - "DGX Spark"
+        - "Other (specify in additional context)"
+    validations:
+      required: true
+
+  - type: input
+    id: gpu-count
+    attributes:
+      label: "🔢 GPUs / Parallelism"
+      description: "Number of GPUs and tensor/expert/data-parallel sizes"
+      placeholder: "2 GPUs, TP2"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: preset
+    attributes:
+      label: "⚙️ Build Preset"
+      options:
+        - "release-sm90"
+        - "release-sm103"
+        - "release-sm120"
+        - "release-sm121"
+        - "Other (specify in additional context)"
+    validations:
+      required: true
+
+  - type: input
+    id: commit
+    attributes:
+      label: "🏷️ QVAC Grid Commit"
+      description: "Output of `git rev-parse --short HEAD`"
+      placeholder: "4a51185"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "📦 Environment"
+      description: "OS, NVIDIA driver and CUDA versions, and whether you used docker/build.Dockerfile"
+      placeholder: "Ubuntu 24.04, driver 580.xx, CUDA 13.0, build image"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: "🔁 Frequency"
+      description: "How often does this bug occur?"
+      options:
+        - "Always (100%)"
+        - "Often (>50%)"
+        - "Sometimes (<50%)"
+        - "Rarely (<10%)"
+        - "Once (unable to reproduce)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: "📎 Additional Context"
+      description: "Workarounds, launch flags, request concurrency, or anything else that helps."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: "✅ Checklist"
+      options:
+        - label: "I have searched existing issues for duplicates"
+          required: true
+        - label: "I have included the command line and a request that reproduces the bug"
+          required: true

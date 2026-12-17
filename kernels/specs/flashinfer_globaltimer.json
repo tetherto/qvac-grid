@@ -1,0 +1,16 @@
+{
+  "id": "flashinfer_globaltimer",
+  "flashinfer_version": "0.7.4",
+  "source": "flashinfer/utils.py",
+  "source_function": "get_globaltimer_kernel",
+  "source_variable": "_GLOBALTIMER_KERNEL_CU",
+  "kernel": "_get_globaltimer_timestamp",
+  "abi_kind": "native_cuda_driver",
+  "argument_layout": [
+    "uint64_t*"
+  ],
+  "threads_per_block": 1,
+  "note": "Unmodified upstream globaltimer device function; build-only extraction removes the Python/Torch host binding. Diagnostic timestamps work in confidential-computing modes where CUDA event timing is unreliable.",
+  "recipe_source_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "reference_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+}

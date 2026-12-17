@@ -1,0 +1,630 @@
+{
+  "description": "CuTe DSL artifacts and the tools/aot/cute_dsl_kernels.py recipe that builds each. Nothing is built ahead of time: the server's compile sidecar runs each recipe at run time, and requires_gpu entries compile by launching the kernel on the requesting GPU.",
+  "kernels": [
+    {
+      "id": "vision_fa4_varlen",
+      "package": "glm5_next",
+      "packages": [
+        "glm5_next"
+      ],
+      "targets": [
+        "sm100",
+        "sm103"
+      ],
+      "recipe": "sglang_fa4_varlen",
+      "output": "libvision_fa4_varlen_{arch_tag}.so",
+      "source": "python/sglang/kernels/ops/attention/flash_attn/cute/interface.py",
+      "upstream_source_globs": [
+        "python/sglang/kernels/ops/attention/flash_attn/**/*.py",
+        "python/sglang/kernels/ops/attention/fa4_sm120/**/*.py",
+        "python/sglang/kernels/jit/cute_aot_cache.py",
+        "python/sglang/kernels/jit/utils/**/*.py"
+      ],
+      "dependencies": {
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11",
+        "quack-kernels": "0.6.5"
+      },
+      "parameters": {},
+      "symbols": [
+        "__tvm_ffi_func"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "VisionAttention selects fa4 on SM10x at SGLang 390acf84e. Parameters are FA4's SM10x compile key for the call: dtype, Q/KV heads, head dims and q_stage (with tile_m), derived by the caller as interface._flash_attn_fwd does and checked against FA4's choice; Q/K/V layouts and sequence lengths are dynamic. Use the pin's vendored FA4 dispatch, including SM103 TMEM row-max selection; no external flash-attn-4 substitution. Runtime compile only."
+    },
+    {
+      "id": "sglang_bf16_gemm",
+      "recipe": "sglang_bf16_gemm",
+      "source": "python/sglang/kernels/ops/gemm/cutedsl_bf16_gemm.py",
+      "sglang_source_files": [
+        "python/sglang/srt/layers/quantization/unquant.py"
+      ],
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "M": "runtime",
+        "N": "runtime",
+        "K": "runtime",
+        "bias": "runtime"
+      },
+      "symbols": [],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/gemm/kernels/dense_bf16_gemm_direct.py",
+          "flashinfer/gemm/kernels/dense_bf16_gemm_sm100_splitk.py",
+          "flashinfer/gemm/kernels/dense_bf16_gemm_warp_splitk.py"
+        ]
+      }
+    },
+    {
+      "id": "sglang_kda_mtp_verify",
+      "recipe": "sglang_kda_mtp_verify",
+      "source": "python/sglang/kernels/ops/attention/kda_decode_mtp.py",
+      "sglang_source_files": [
+        "python/sglang/srt/layers/attention/linear/kda_backend.py"
+      ],
+      "dependencies": {
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "H": "runtime",
+        "N": "runtime",
+        "num_spec": "runtime",
+        "scale": "runtime",
+        "lower_bound": "runtime",
+        "tensors": "runtime: dtype, shape and stride of the 29 call arguments"
+      },
+      "symbols": [
+        "__tvm_ffi_kda_mtp_verify"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "--linear-attn-verify-backend nv_cutedsl (GLM-5-Next speculative default on SM10x at 999a6fa3d). Static layouts per call, as fused_kda_decode_mtp_dspark keys its cache; contract misses take the Triton verify kernel. Runtime compile only."
+    },
+    {
+      "id": "flashinfer_kda_prefill",
+      "recipe": "flashinfer_kda_prefill",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "lower_bound": "runtime",
+        "checkpoints": "runtime"
+      },
+      "symbols": [
+        "__tvm_ffi_kda_prefill"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/kda.py",
+          "flashinfer/kda_prefill*.py",
+          "flashinfer/kda_kernels/*.py",
+          "flashinfer/cute_dsl/*.py"
+        ]
+      }
+    },
+    {
+      "id": "flashinfer_nvfp4_quantize",
+      "recipe": "flashinfer_nvfp4_quantize",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "K": "runtime",
+        "sf_layout": "128x4 or linear"
+      },
+      "symbols": [
+        "__tvm_ffi_nvfp4_quantize"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/quantization/kernels/*.py",
+          "flashinfer/quantization/fp4_quantization.py",
+          "flashinfer/jit/cute_dsl_core.py",
+          "flashinfer/cute_dsl/*.py"
+        ]
+      }
+    },
+    {
+      "id": "flashinfer_mm_fp4",
+      "recipe": "flashinfer_mm_fp4",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "M": "runtime",
+        "N": "runtime",
+        "K": "runtime"
+      },
+      "symbols": [
+        "__tvm_ffi_mm_fp4"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/gemm/*.py",
+          "flashinfer/gemm/kernels/*.py",
+          "flashinfer/cute_dsl/*.py",
+          "flashinfer/jit/cute_dsl_core.py"
+        ]
+      }
+    },
+    {
+      "id": "flashinfer_mxfp8_quantize",
+      "packages": ["deepseek_v41_tp4"],
+      "targets": ["sm100", "sm103"],
+      "recipe": "flashinfer_mxfp8_quantize",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {"K": "runtime", "sf_layout": "128x4 or linear", "use_2t": "runtime"},
+      "symbols": ["__tvm_ffi_mxfp8_quantize"],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/quantization/kernels/*.py",
+          "flashinfer/quantization/quantization_cute_dsl_utils.py",
+          "flashinfer/quantization/fp8_quantization.py",
+          "flashinfer/cute_dsl/*.py"
+        ]
+      }
+    },
+    {
+      "id": "flashinfer_mm_mxfp8",
+      "packages": ["deepseek_v41_tp4"],
+      "targets": ["sm100", "sm103"],
+      "recipe": "flashinfer_mm_mxfp8",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {"M": "runtime", "N": "runtime", "K": "runtime", "tactic": "package tuning"},
+      "symbols": ["__tvm_ffi_mm_mxfp8"],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/gemm/*.py",
+          "flashinfer/gemm/kernels/*.py",
+          "flashinfer/cute_dsl/*.py",
+          "flashinfer/jit/cute_dsl_core.py"
+        ]
+      }
+    },
+    {
+      "id": "cute_dsl_runtime",
+      "package": "qwen4_exp",
+      "recipe": "cute_dsl_runtime",
+      "output": "libcute_dsl_runtime.so",
+      "dependencies": {
+        "nvidia-cutlass-dsl": "4.8.0"
+      },
+      "parameters": {
+        "cuda_major": "cu13"
+      },
+      "legacy_files": [],
+      "external_dependency": true,
+      "sha256": {
+        "x86_64": "e1fd67130827e49253c43c0a9997712eff78c82f1a066d80d583c439424fefd5",
+        "aarch64": "2f6c8d91e03166aecf6bcb778be78469671ba55a22c8edce69017788a75d1eab"
+      },
+      "note": "Link-time input only. NVIDIA's license does not allow redistributing it; deployments install it themselves (QVAC_GRID_CUTE_DSL_RUNTIME, checked against sha256 by include/qvac_grid/kernels/cute_dsl_runtime.h).",
+      "targets": [
+        "sm90",
+        "sm121",
+        "sm120",
+        "sm100",
+        "sm103"
+      ],
+      "packages": [
+        "qwen4_exp",
+        "qwen3_5",
+        "glm5_next",
+        "deepseek_v41_tp4"
+      ]
+    },
+    {
+      "id": "qsa_fa4_decode",
+      "package": "qwen4_exp",
+      "recipe": "fa4_varlen_decode",
+      "output": "libqsa_fa4_decode_sm90a.so",
+      "dependencies": {
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11",
+        "flash-attn-4": "4.0.0b37",
+        "quack-kernels": "0.6.5"
+      },
+      "parameters": {
+        "batch": 10,
+        "query_heads": 12,
+        "kv_heads": 1,
+        "head_dim": 256,
+        "max_seqlen_k": 2051,
+        "causal": true,
+        "tile_m": 128,
+        "pack_gqa": true,
+        "max_batch_without_tile_cumsum": 256
+      },
+      "symbols": [
+        "__tvm_ffi_func",
+        "__tvm_ffi_func_tile_cumsum",
+        "__tvm_ffi_tile_cumsum"
+      ],
+      "legacy_files": [
+        "libqsa_fa4_decode_sm90a.so"
+      ],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_gdn_cp_tp2",
+      "package": "qwen4_exp",
+      "recipe": "flashinfer_gdn_cp",
+      "output": "libflashinfer_gdn_cp_tp2_sm90a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "source": "flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_cp_sm90.py",
+        "dtype": "BF16",
+        "H": 8,
+        "HV": 24,
+        "D": 128,
+        "cp_chunk_len": 512
+      },
+      "symbols": [
+        "__tvm_ffi_gdn_cp_t_precompute",
+        "__tvm_ffi_gdn_cp_mn_precompute",
+        "__tvm_ffi_gdn_cp_fixup",
+        "__tvm_ffi_gdn_cp_prefill",
+        "__tvm_ffi_gdn_cp_prefill_checkpoints"
+      ],
+      "legacy_files": [
+        "libflashinfer_gdn_cp_tp2_sm90a.so"
+      ],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_gdn_prefill_tp2",
+      "package": "qwen4_exp",
+      "recipe": "flashinfer_gdn_prefill",
+      "output": "libflashinfer_gdn_prefill_tp2_sm90a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "source": "flashinfer/gdn_kernels/delta_rule_dsl/delta_rule_sm90.py",
+        "dtype": "BF16",
+        "H": 8,
+        "HV": 24,
+        "D": 128
+      },
+      "symbols": [
+        "__tvm_ffi_gdn_prefill",
+        "__tvm_ffi_gdn_prefill_checkpoints"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_cute_rmsnorm_strided_bf16_1024",
+      "package": "deepseek_v4_tp4",
+      "recipe": "flashinfer_rmsnorm",
+      "output": "libflashinfer_cute_rmsnorm_strided_bf16_1024_sm90a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0"
+      },
+      "parameters": {
+        "dtype": "bfloat16",
+        "hidden": 1024,
+        "weight_bias": 0.0,
+        "enable_pdl": true,
+        "sm": 90,
+        "contiguous": false,
+        "function_name": "flashinfer_rmsnorm_strided_1024"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_rmsnorm_strided_1024"
+      ],
+      "legacy_files": [
+        "flashinfer__flashinfer_cute_rmsnorm_strided_bf16_1024__*.so"
+      ],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_cute_rmsnorm_contiguous_bf16_4096",
+      "package": "deepseek_v4_tp4",
+      "recipe": "flashinfer_rmsnorm",
+      "output": "libflashinfer_cute_rmsnorm_contiguous_bf16_4096_sm90a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0"
+      },
+      "parameters": {
+        "dtype": "bfloat16",
+        "hidden": 4096,
+        "weight_bias": 0.0,
+        "enable_pdl": true,
+        "sm": 90,
+        "contiguous": true,
+        "function_name": "flashinfer_rmsnorm_contiguous_4096"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_rmsnorm_contiguous_4096"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_gemma_rmsnorm_bf16_5120",
+      "package": "qwen3_5",
+      "targets": [
+        "sm121"
+      ],
+      "recipe": "flashinfer_norm",
+      "output": "libflashinfer_gemma_rmsnorm_bf16_5120_sm121a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "kind": "rmsnorm",
+        "dtype": "bfloat16",
+        "hidden": 5120,
+        "weight_bias": 1.0,
+        "enable_pdl": true,
+        "sm": 121,
+        "contiguous": true,
+        "function_name": "flashinfer_gemma_rmsnorm_bf16_5120"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_gemma_rmsnorm_bf16_5120"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "GemmaRMSNorm on GB10: sgl_kernel.gemma_(fused_add_)rmsnorm -> flashinfer.norm CuTe DSL path with weight_bias=1.0, enable_pdl=device_support_pdl()=True, sm_version=121"
+    },
+    {
+      "id": "flashinfer_gemma_rmsnorm_bf16_5120",
+      "package": "qwen3_5",
+      "targets": [
+        "sm120"
+      ],
+      "recipe": "flashinfer_norm",
+      "output": "libflashinfer_gemma_rmsnorm_bf16_5120_sm120a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "kind": "rmsnorm",
+        "dtype": "bfloat16",
+        "hidden": 5120,
+        "weight_bias": 1.0,
+        "enable_pdl": true,
+        "sm": 120,
+        "contiguous": true,
+        "function_name": "flashinfer_gemma_rmsnorm_bf16_5120"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_gemma_rmsnorm_bf16_5120"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "GemmaRMSNorm on RTX 5090: sgl_kernel.gemma_(fused_add_)rmsnorm -> flashinfer.norm CuTe DSL path with weight_bias=1.0, enable_pdl=device_support_pdl()=True, sm_version=120"
+    },
+    {
+      "id": "flashinfer_gemma_fused_add_rmsnorm_bf16_5120",
+      "package": "qwen3_5",
+      "targets": [
+        "sm121"
+      ],
+      "recipe": "flashinfer_norm",
+      "output": "libflashinfer_gemma_fused_add_rmsnorm_bf16_5120_sm121a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "kind": "fused_add_rmsnorm",
+        "dtype": "bfloat16",
+        "hidden": 5120,
+        "weight_bias": 1.0,
+        "enable_pdl": true,
+        "sm": 121,
+        "contiguous": true,
+        "function_name": "flashinfer_gemma_fused_add_rmsnorm_bf16_5120"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_gemma_fused_add_rmsnorm_bf16_5120"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "GemmaRMSNorm on GB10: sgl_kernel.gemma_(fused_add_)rmsnorm -> flashinfer.norm CuTe DSL path with weight_bias=1.0, enable_pdl=device_support_pdl()=True, sm_version=121"
+    },
+    {
+      "id": "flashinfer_gemma_fused_add_rmsnorm_bf16_5120",
+      "package": "qwen3_5",
+      "targets": [
+        "sm120"
+      ],
+      "recipe": "flashinfer_norm",
+      "output": "libflashinfer_gemma_fused_add_rmsnorm_bf16_5120_sm120a.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "kind": "fused_add_rmsnorm",
+        "dtype": "bfloat16",
+        "hidden": 5120,
+        "weight_bias": 1.0,
+        "enable_pdl": true,
+        "sm": 120,
+        "contiguous": true,
+        "function_name": "flashinfer_gemma_fused_add_rmsnorm_bf16_5120"
+      },
+      "symbols": [
+        "__tvm_ffi_flashinfer_gemma_fused_add_rmsnorm_bf16_5120"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "GemmaRMSNorm on RTX 5090: sgl_kernel.gemma_(fused_add_)rmsnorm -> flashinfer.norm CuTe DSL path with weight_bias=1.0, enable_pdl=device_support_pdl()=True, sm_version=120"
+    },
+    {
+      "id": "kda_qwen3x_nvfp4_gemm_m9_k17408_n5120",
+      "package": "qwen3_5",
+      "targets": [
+        "sm120"
+      ],
+      "recipe": "kda_qwen3x_nvfp4_gemm",
+      "source": "python/sglang/kernels/kda_kernels/qwen3x_nvfp4_gemm_sm120.py",
+      "output": "libqvac_grid_kda_qwen3x_nvfp4_gemm_m9_k17408_n5120_sm120a.so",
+      "dependencies": {
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "sf_m": 1,
+        "sf_n": 40,
+        "sf_k": 68,
+        "direct_scheduler": true,
+        "m1_epilogue": false,
+        "cache_policy": true,
+        "function_name": "kda_qwen3x_nvfp4_gemm_m9_k17408_n5120"
+      },
+      "symbols": [
+        "__tvm_ffi_kda_qwen3x_nvfp4_gemm_m9_k17408_n5120"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "note": "modelopt_quant.fp4_gemm -> try_qwen3x_nvfp4_gemm on compute capability 12.0: of its _SUPPORTED_SHAPES only (M=9, K=17408, N=5120), the dense MLP down_proj, occurs in Qwen3.8-27B (sf_m=ceil(9/128), sf_n=ceil(5120/128), sf_k=ceil(17408/16/4); direct_scheduler: N < K; cache_policy: M in (1, 9))"
+    },
+    {
+      "id": "flashinfer_gdn_mtp",
+      "package": "qwen4_exp",
+      "recipe": "flashinfer_gdn_mtp",
+      "output": "libflashinfer_gdn_mtp.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "source": "flashinfer/gdn_kernels/gdn_decode_mtp.py",
+        "B": 1,
+        "T": 4,
+        "H": 8,
+        "HV": 24,
+        "K": 128,
+        "V": 128,
+        "cache_steps": 4,
+        "disable_state_update": true
+      },
+      "symbols": [
+        "__tvm_ffi_gdn_mtp"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true
+    },
+    {
+      "id": "flashinfer_gdn_decode",
+      "package": "qwen4_exp",
+      "recipe": "flashinfer_gdn_decode",
+      "output": "libflashinfer_gdn_decode.so",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "source": "flashinfer/gdn_kernels/gdn_decode_pretranspose.py",
+        "B": 1,
+        "H": 8,
+        "HV": 24,
+        "K": 128,
+        "V": 128,
+        "state_pool": false
+      },
+      "symbols": [
+        "__tvm_ffi_gdn_decode"
+      ],
+      "legacy_files": [],
+      "requires_gpu": true,
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/gdn_decode.py",
+          "flashinfer/gdn_kernels/*.py",
+          "flashinfer/jit/cute_dsl_core.py"
+        ]
+      },
+      "supported_head_dimensions": {
+        "K": [
+          128
+        ],
+        "V": [
+          128
+        ]
+      }
+    },
+    {
+      "id": "flashinfer_layernorm_bf16_fp32",
+      "package": "glm5_next",
+      "recipe": "flashinfer_layernorm",
+      "dependencies": {
+        "flashinfer-python": "0.7.4",
+        "nvidia-cutlass-dsl": "4.8.0",
+        "apache-tvm-ffi": "0.1.11"
+      },
+      "parameters": {
+        "dtype": "bfloat16",
+        "gamma_dtype": "float32",
+        "hidden": "runtime",
+        "enable_pdl": false
+      },
+      "source_files": {
+        "flashinfer-python": [
+          "flashinfer/norm/kernels/layernorm.py",
+          "flashinfer/norm/utils.py",
+          "flashinfer/jit/cute_dsl_core.py"
+        ]
+      },
+      "symbols": [],
+      "legacy_files": [],
+      "requires_gpu": false
+    }
+  ],
+  "recipe_source_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "preparation_only": true
+}

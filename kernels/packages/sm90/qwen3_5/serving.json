@@ -1,0 +1,36 @@
+{
+ "note": "Serving values for this package's reference runs on H100 80GB. BF16 Qwen/Qwen3.8-27B: the defaults on this GPU architecture are listed in upstream_defaults (FlashAttention 3 full attention and FlashInfer's SM90 GDN prefill; unset backend flags resolve to these), and the reference runs pass server_args, which select FlashInfer full attention and the Triton GDN prefill. nvidia/Qwen3.8-27B-NVFP4: reference_runs lists the arguments of the run whose FlashInfer cache is the H100 table in tuning.json; it ran the upstream defaults (Marlin W4A16 NVFP4 linears, FlashInfer bmm_fp8 FP8 linears, FlashAttention 3 with FP8 KV), with prefill limits chunked_prefill_size and max_prefill_tokens. The recurrent pool and max_running_requests are sized at startup from free memory; the Triton kernels are compiled at run time (no cubins ship).",
+ "server_args": [
+  "--attention-backend",
+  "flashinfer",
+  "--linear-attn-prefill-backend",
+  "triton"
+ ],
+ "upstream_defaults": {
+  "attention_backend": "fa3",
+  "linear_attn_prefill_backend": "flashinfer"
+ },
+ "chunked_prefill_size": 8192,
+ "max_prefill_tokens": 16384,
+ "reference_runs": {
+  "nvfp4_tp1": [
+   "--tp",
+   "1",
+   "--kv-cache-dtype",
+   "fp8_e4m3",
+   "--mem-fraction-static",
+   ".60",
+   "--max-running-requests",
+   "4",
+   "--disable-radix-cache",
+   "--speculative-algorithm",
+   "NEXTN",
+   "--speculative-num-steps",
+   "3",
+   "--speculative-eagle-topk",
+   "1",
+   "--speculative-num-draft-tokens",
+   "4"
+  ]
+ }
+}

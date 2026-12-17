@@ -1,0 +1,5 @@
+{
+  "1": {"candidate_steps": [5]},
+  "16": {"candidate_steps": [2, 3, 5]},
+  "32": {"candidate_steps": [2, 3]}
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "deepseek-v4-flash-h100-80gb-tp4-dspark",
+      "architecture": "DeepseekV4ForCausalLM",
+      "model_type": "deepseek_v4",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          128,
+          128
+        ]
+      },
+      "tp_size": 4,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--speculative-algorithm": "DSPARK",
+        "--max-running-requests": 64,
+        "--mem-fraction-static": 0.82,
+        "--moe-runner-backend": "marlin",
+        "--enable-exact-chunk-fill": true,
+        "--cuda-graph-backend-prefill": "breakable",
+        "--cuda-graph-max-bs-prefill": 2048,
+        "--disable-overlap-after-prefill": true
+      },
+      "reason": "DSpark speculative decoding from the checkpoint's draft head raises output throughput 1.2-2.1x. 64 running requests at fraction .82 fit in memory, where automatic request capacity runs out of memory at startup. Marlin MXFP4 MoE is 6-16% faster than the FlashInfer MXFP4 path. Exact chunk fill, the early prefill result and breakable prefill CUDA graphs up to 2048 tokens cut median TTFT by 15-46%."
+    }
+  ]
+}

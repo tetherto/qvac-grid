@@ -1,0 +1,3 @@
+# Fuzz corpus inputs contain control bytes and HTTP CRLF framing.
+# Preserve their exact bytes in checkouts and patches.
+tests/fuzz/corpus/** binary

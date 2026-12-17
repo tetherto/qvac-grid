@@ -1,0 +1,137 @@
+{
+  "h100-node-a": {
+    "host": null,
+    "server_cpu_range": [
+      64,
+      128
+    ],
+    "build_cpus": "0-63",
+    "models": {
+      "qwen3_5": "~/models/Qwen/Qwen3.8-27B",
+      "qwen4_exp": "~/models/Qwen/Qwen3.8-Flash-Next-FP8",
+      "deepseek_v4": "~/models/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "deepseek_v41": "~/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "glm5_next": "~/models/GLM-5.3-Flash-NVFP4"
+    },
+    "allowed_gpus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "b300": {
+    "host": null,
+    "cuda_home": "/usr/local/cuda-13.2",
+    "build_preset": "release-sm103",
+    "allowed_gpus": [
+      0,
+      1
+    ],
+    "server_cpu_range": [
+      0,
+      32
+    ],
+    "build_cpus": "32-63",
+    "claims": "~/gpu-claims.txt",
+    "priority_dir": "~/gate/priority",
+    "models": {
+      "glm5_next": "~/models/GLM-5.3-Flash-NVFP4"
+    },
+    "profiles": {
+      "glm5_next": {
+        "tp": [
+          2,
+          4
+        ],
+        "common": [
+          "--reasoning-parser",
+          "glm45"
+        ],
+        "upstream_launches": 2,
+        "candidate_repeats": 1,
+        "parity_pass_rate": false
+      }
+    },
+    "work_root": "~/qvac-grid-glmb",
+    "image_profiles": {
+      "glm5_next": {
+        "tp": 2,
+        "upstream_launches": 2,
+        "common": [
+          "--context-length",
+          "8192",
+          "--max-total-tokens",
+          "16384",
+          "--max-running-requests",
+          "8",
+          "--max-mamba-cache-size",
+          "48",
+          "--chunked-prefill-size",
+          "2048",
+          "--mem-fraction-static",
+          "0.80",
+          "--random-seed",
+          "1234",
+          "--reasoning-parser",
+          "glm45",
+          "--prefill-decode-interval",
+          "2",
+          "--cuda-graph-max-bs-decode",
+          "8",
+          "--cuda-graph-bs-decode",
+          "1",
+          "2",
+          "4",
+          "8"
+        ],
+        "upstream": [
+          "--trust-remote-code"
+        ],
+        "native": [],
+        "concurrency": [
+          1,
+          4,
+          8
+        ],
+        "cases": [
+          "square",
+          "multiple",
+          "large",
+          "cross_chunk"
+        ],
+        "requests": 24,
+        "output_tokens": 32,
+        "warmup_rounds": 1,
+        "tokens_informational": true
+      }
+    }
+  },
+  "h100-node-b": {
+    "host": null,
+    "server_cpu_range": [
+      0,
+      64
+    ],
+    "build_cpus": "64-127",
+    "models": {
+      "qwen3_5": "~/models/Qwen/Qwen3.8-27B",
+      "qwen4_exp": "~/models/Qwen/Qwen3.8-Flash-Next-FP8",
+      "deepseek_v4": "~/models/deepseek-ai/DeepSeek-V4-Flash-0731",
+      "deepseek_v41": "~/models/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "glm5_next": "~/models/GLM-5.3-Flash-NVFP4"
+    },
+    "allowed_gpus": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+}

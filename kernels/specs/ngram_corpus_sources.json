@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "source_dir": "python/sglang/kernels/jit/csrc/ngram_corpus",
+  "sha256": {
+    "ngram.cpp": "b7300b2911647871022f10a49cdd37736f84778bf96736234bec51a307c1a8f0",
+    "ngram.h": "6f0d5387ad103989b306029a9471b205b5f8ef198c68686afa430d5c22f93f4a",
+    "param.h": "659ba17b9f053a8aac36d8d3ffe30e87e781cebffe6ff9554adad8681913b112",
+    "queue.h": "682d35035db7c33fd84d576b8a5d352abeb24ed422b04de5aae180d8d7586b53",
+    "result.cpp": "9964b88c15f50bd3fc27fffa94d097858a5b63b3cdda2076b66bc6c85aec7fcb",
+    "result.h": "31c1ea27a2f569853351176ff340879b26dac89dd05b26e1e0548f6ac5992eee",
+    "suffix_automaton.cpp": "368f4ea6dcd5500324097171cd1b9e0cb7a0879bee227c7cc5236c7ab525fcdb",
+    "suffix_automaton.h": "acc2a2f5c9b3f89546062f283910b56cd59c3be6c0cf29c35f53da38d82f76ca",
+    "trie.cpp": "371ac7f5fdf9d6c55ff894a5ae668d7168257257fb484bf661f4bf0cb65ddb68",
+    "trie.h": "4e72052b2c6070a923b8124f4a4d61d4424e20aad5d7190ad10c83ef564847de"
+  },
+  "python_sha256": {
+    "python/sglang/srt/speculative/cpp_ngram/ngram_corpus.py": "bb3fef5b318f74bb8bde9eb8917ea01c222739c017bd2509bf2ecb7621cff605",
+    "python/sglang/kernels/ops/speculative/ngram_corpus.py": "61848bb43c31193f8911dcf9cfda9e8e4871c63283d1edd96cbd0a219fd4f112"
+  }
+}

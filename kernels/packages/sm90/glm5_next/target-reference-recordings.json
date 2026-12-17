@@ -1,0 +1,210 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "preparation_only": true,
+  "cells": [
+    {
+      "cell": "recordings-run21-glm5_next-tp4",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "7e2dd651438920e519782f103a68a1a72ced841fec94898c471f9d2ddaa4405f",
+      "receipt_sha256": "3c287e51b1f5a179461232bbf03d1156fb70668083ccc3a87e410a93e73ffbe4",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "d9d3e8b7bb46eb29bb4995a51f0b4dbedbd6a29188867c9b0e4e449472dab8c8"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+            "key": [
+              16,
+              128,
+              16,
+              128,
+              true,
+              true,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 32,
+              "BV": 64,
+              "num_warps": 4,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          },
+          {
+            "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+            "key": [
+              16,
+              128,
+              16,
+              0,
+              false,
+              false,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 32,
+              "BV": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          },
+          {
+            "kernel": "chunk_kda_fwd_kernel_intra_sub_chunk",
+            "key": [
+              64,
+              16,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cell": "recordings-run21-glm5_next_nextn-tp4",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "7e2dd651438920e519782f103a68a1a72ced841fec94898c471f9d2ddaa4405f",
+      "receipt_sha256": "64e7d7df68097a26f745483842b80c46c405b929d224ef0af25ce609a811ae47",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "d9d3e8b7bb46eb29bb4995a51f0b4dbedbd6a29188867c9b0e4e449472dab8c8"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+            "key": [
+              16,
+              128,
+              16,
+              128,
+              true,
+              true,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 32,
+              "BV": 64,
+              "num_warps": 4,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          },
+          {
+            "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+            "key": [
+              16,
+              128,
+              16,
+              0,
+              false,
+              false,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 32,
+              "BV": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          },
+          {
+            "kernel": "chunk_kda_fwd_kernel_intra_sub_chunk",
+            "key": [
+              64,
+              16,
+              "torch.bfloat16",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

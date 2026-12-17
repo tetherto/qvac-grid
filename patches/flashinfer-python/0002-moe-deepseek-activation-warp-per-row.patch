@@ -1,0 +1,189 @@
+FlashInfer 0.7.4 TRT-LLM MoE DeepSeek FP8 activation: one warp per permuted row.
+
+activationDeepSeekKernel walks every (token, top-k slot) pair of the routed
+batch with one element per thread and a block reduction per 128-wide scale
+block, also for slots routed to other expert ranks. Under expert parallelism
+most slots are not local, so a GLM-5.3 EP8 prefill spends as long in it as in
+the first expert GEMM. activationDeepSeekWarpKernel gives each warp one
+permuted row per step, vectorized loads and warp-shuffle block maxima, and
+skips non-local slots without synchronizing; outputs and scale factors are
+bit-identical. It is selected where it measured faster on B300: expert-
+parallel shards (inner dim >= 2048) from 1024 tokens and any shard from 8192
+tokens; smaller batches keep the original kernel.
+FLASHINFER_DS_ACTIVATION_LEGACY=1 forces the original kernel.
+
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_dev_kernel.cu
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_dev_kernel.cu
+@@ -375,6 +375,144 @@
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
++// qvac: expert-parallel friendly DeepSeek FP8 activation. activationDeepSeekKernel walks every
++// (token, k) expanded slot with a block-wide reduction per slot, so under EP, where most slots have
++// no local expert (permutedIdx == -1), nearly all of its work is skipped slots. Here each warp reads
++// 32 consecutive expanded slots once, compacts the local ones, and then handles one 128-wide scale
++// block of one permuted row per step: each lane converts DS_ACT_WARP_ELTS adjacent elements and the
++// block's absolute maximum is a warp shuffle reduction. The per-element arithmetic, the scale
++// factors (fmaxf(amax / 448, FLT_MIN)) and the [2 * numBlocks][totalNumPaddedTokens] input /
++// [numBlocks][totalNumPaddedTokens] output scale layouts are those of activationDeepSeekKernel, and
++// a maximum does not depend on reduction order, so the outputs are bit-identical. As before, only
++// permuted rows that some expanded slot maps to are written; padding rows are left untouched.
++// blockIdx.y splits a row's scale blocks across warps when there are too few slots to fill the GPU.
++constexpr int DS_ACT_WARP_THREADS_PER_CTA = 128;
++constexpr int DS_ACT_WARP_ELTS = 4;
++constexpr int DS_ACT_WARP_UNROLL = 4;
++constexpr int DS_ACT_WARP_TARGET_WARPS_PER_SM = 32;
++
++template <typename KernelParams>
++__global__ void __launch_bounds__(DS_ACT_WARP_THREADS_PER_CTA)
++    activationDeepSeekWarpKernel(KernelParams params) {
++  using Type = typename KernelParams::Type;
++  using VecType = cutlass::AlignedArray<Type, DS_ACT_WARP_ELTS>;
++  constexpr int WarpsPerCta = DS_ACT_WARP_THREADS_PER_CTA / 32;
++  constexpr unsigned FullMask = 0xffffffffu;
++  // The largest (finite) value that can be represented using E4m3.
++  float constexpr E4m3MaxVal{448.f};
++
++  __shared__ int s_permutedIdx[WarpsPerCta][32];
++
++#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900)
++  // immediately trigger the secondary kernel when using PDL, then wait on primary
++  if constexpr (KernelParams::UsePdl) {
++    cudaTriggerProgrammaticLaunchCompletion();
++    cudaGridDependencySynchronize();
++  }
++#endif
++
++  int const lane = threadIdx.x % 32;
++  int const warp = threadIdx.x / 32;
++  int64_t const numSlots = static_cast<int64_t>(params.numTokens) * params.topK;
++  int64_t const slotBase = (static_cast<int64_t>(blockIdx.x) * WarpsPerCta + warp) * 32;
++  if (slotBase >= numSlots) {
++    return;
++  }
++  int64_t const slot = slotBase + lane;
++  int const myPermutedIdx = slot < numSlots ? params.expandedIdxToPermutedIdx[slot] : -1;
++  unsigned const validMask = __ballot_sync(FullMask, myPermutedIdx != -1);
++  if (validMask == 0) {
++    return;
++  }
++  if (myPermutedIdx != -1) {
++    s_permutedIdx[warp][__popc(validMask & ((1u << lane) - 1u))] = myPermutedIdx;
++  }
++  __syncwarp();
++
++  int const numValid = __popc(validMask);
++  int const outputDim = params.innerDim / 2;
++  int const numBlocks = outputDim / 128;
++  int const numMyBlocks =
++      (numBlocks - static_cast<int>(blockIdx.y) + static_cast<int>(gridDim.y) - 1) /
++      static_cast<int>(gridDim.y);
++  int const numItems = numValid * numMyBlocks;
++  int64_t const totalNumPaddedTokens = params.totalNumPaddedTokens[0];
++
++  for (int itemBase = 0; itemBase < numItems; itemBase += DS_ACT_WARP_UNROLL) {
++    int permutedIdxArr[DS_ACT_WARP_UNROLL];
++    int blockArr[DS_ACT_WARP_UNROLL];
++    float scale1Arr[DS_ACT_WARP_UNROLL];
++    float scale2Arr[DS_ACT_WARP_UNROLL];
++    VecType x1Arr[DS_ACT_WARP_UNROLL];
++    VecType x2Arr[DS_ACT_WARP_UNROLL];
++
++#pragma unroll
++    for (int u = 0; u < DS_ACT_WARP_UNROLL; u++) {
++      int const item = itemBase + u;
++      if (item < numItems) {
++        int const rowInWarp = item / numMyBlocks;
++        int const blk = blockIdx.y + (item - rowInWarp * numMyBlocks) * gridDim.y;
++        int const permutedIdx = s_permutedIdx[warp][rowInWarp];
++        permutedIdxArr[u] = permutedIdx;
++        blockArr[u] = blk;
++        // Use int64_t to avoid overflow when permutedIdx * innerDim > INT32_MAX
++        int64_t const baseIdx =
++            static_cast<int64_t>(permutedIdx) * params.innerDim + blk * 128 + lane * DS_ACT_WARP_ELTS;
++        scale1Arr[u] = params.inDqSfsPtr[permutedIdx + totalNumPaddedTokens * blk];
++        scale2Arr[u] = params.inDqSfsPtr[permutedIdx + totalNumPaddedTokens * (blk + numBlocks)];
++        x1Arr[u] = *reinterpret_cast<VecType const*>(params.inPtr + baseIdx);
++        x2Arr[u] = *reinterpret_cast<VecType const*>(params.inPtr + baseIdx + outputDim);
++      }
++    }
++
++#pragma unroll
++    for (int u = 0; u < DS_ACT_WARP_UNROLL; u++) {
++      if (itemBase + u >= numItems) {
++        break;
++      }
++      int const permutedIdx = permutedIdxArr[u];
++      int const blk = blockArr[u];
++      float outArr[DS_ACT_WARP_ELTS];
++      float aMax = 0.f;
++#pragma unroll
++      for (int e = 0; e < DS_ACT_WARP_ELTS; e++) {
++        float const x1 = scale1Arr[u] * static_cast<float>(x1Arr[u][e]);
++        float const x2 = scale2Arr[u] * static_cast<float>(x2Arr[u][e]);
++        outArr[e] = gatedSilu(params, permutedIdx, x1, x2);
++        aMax = fmaxf(aMax, fabsf(outArr[e]));
++      }
++#pragma unroll
++      for (int offset = 16; offset > 0; offset /= 2) {
++        aMax = fmaxf(aMax, __shfl_xor_sync(FullMask, aMax, offset));
++      }
++      // Make sure the scale is strictly positive to avoid division by zero in case the
++      // maximum is zero.
++      float const scaleOut = fmaxf(aMax / E4m3MaxVal, std::numeric_limits<float>::min());
++      if (lane == 0) {
++        params.outDqSfsPtr[permutedIdx + totalNumPaddedTokens * blk] = scaleOut;
++      }
++      VecType outVec;
++#pragma unroll
++      for (int e = 0; e < DS_ACT_WARP_ELTS; e++) {
++        outVec[e] = static_cast<Type>(outArr[e] / scaleOut);
++      }
++      *reinterpret_cast<VecType*>(params.outPtr + static_cast<int64_t>(permutedIdx) * outputDim +
++                                  blk * 128 + lane * DS_ACT_WARP_ELTS) = outVec;
++    }
++  }
++}
++
++// FLASHINFER_DS_ACTIVATION_LEGACY=1 selects activationDeepSeekKernel, for A/B runs.
++inline bool useLegacyDeepSeekActivation() {
++  static bool const legacy = [] {
++    char const* env = std::getenv("FLASHINFER_DS_ACTIVATION_LEGACY");
++    return env != nullptr && env[0] != '\0' && env[0] != '0';
++  }();
++  return legacy;
++}
++
++////////////////////////////////////////////////////////////////////////////////////////////////////
++
+ void run(Data const& data, void* stream) {
+   if (data.mDtypeElt == tg::Dtype::E2m1) {
+     // Note: this should be unreachable because the options are checked beforehand.
+@@ -395,6 +533,27 @@
+     // Output dimension is innerDim / 2, and each scale block is 128 elements
+     int const outputDim = data.innerDim / 2;
+     int const numScaleBlocks = (outputDim + NUM_ELTS_PER_SF - 1) / NUM_ELTS_PER_SF;
++
++    int64_t const numSlots = static_cast<int64_t>(data.numTokens) * data.topK;
++    bool const warpKernelOk =
++        outputDim % NUM_ELTS_PER_SF == 0 && numSlots > 0 &&
++        reinterpret_cast<uintptr_t>(data.inPtr) % 16 == 0 &&
++        reinterpret_cast<uintptr_t>(data.outPtr) % 16 == 0;
++    // Warp-per-row kernel where it measured faster on B300: expert-parallel shards (innerDim >= 2048)
++    // from 1024 tokens, any shard from 8192 tokens. Smaller batches keep the token-loop kernel.
++    bool const warpKernelFaster =
++        data.numTokens >= 8192 || (data.innerDim >= 2048 && data.numTokens >= 1024);
++    if (warpKernelOk && warpKernelFaster && !useLegacyDeepSeekActivation()) {
++      int64_t const numWarps = (numSlots + 31) / 32;
++      int const warpsPerCta = DS_ACT_WARP_THREADS_PER_CTA / 32;
++      int64_t const targetWarps = static_cast<int64_t>(numSms) * DS_ACT_WARP_TARGET_WARPS_PER_SM;
++      int const numSplits = static_cast<int>(std::max<int64_t>(
++          1, std::min<int64_t>(numScaleBlocks, (targetWarps + numWarps - 1) / numWarps)));
++      const dim3 grid(static_cast<unsigned>((numWarps + warpsPerCta - 1) / warpsPerCta), numSplits);
++      LAUNCH_ACTIVATION(data, activationDeepSeekWarpKernel, 1, grid, DS_ACT_WARP_THREADS_PER_CTA, 0,
++                        stream);
++      return;
++    }
+     int const gridSizeX = (numScaleBlocks + NUM_ELTS_PER_LOAD - 1) / NUM_ELTS_PER_LOAD;
+ 
+     auto numCtas = gridSizeX * data.numTokens * data.topK;

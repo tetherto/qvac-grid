@@ -1,0 +1,174 @@
+--- a/common/jinja/parser.cpp
++++ b/common/jinja/parser.cpp
+@@ -471,11 +471,28 @@
+         statements args;
+         while (!is(token::close_paren)) {
+             statement_ptr arg;
+-            // unpacking: *expr
++            // unpacking: *expr, or **expr for a mapping of keyword arguments
+             if (peek().t == token::multiplicative_binary_operator && peek().value == "*") {
+                 size_t start_pos = current;
+                 ++current; // consume *
+-                arg = mk_stmt<spread_expression>(start_pos, parse_expression());
++                const bool keywords = peek().t == token::multiplicative_binary_operator && peek().value == "*";
++                if (keywords) {
++                    ++current; // consume the second *
++                }
++                auto spread = mk_stmt<spread_expression>(start_pos, parse_expression());
++                spread->keywords = keywords;
++                arg = std::move(spread);
++                if (keywords) {
++                    // **expr is the last argument
++                    args.push_back(std::move(arg));
++                    if (is(token::comma)) {
++                        ++current; // consume comma
++                    }
++                    if (!is(token::close_paren)) {
++                        throw parser_exception("Parser Error: invalid syntax for function call expression (** is the last argument)", source, peek().pos);
++                    }
++                    break;
++                }
+             } else {
+                 arg = parse_expression();
+                 if (is(token::equals)) {
+--- a/common/jinja/runtime.cpp
++++ b/common/jinja/runtime.cpp
+@@ -295,6 +295,39 @@
+     throw std::runtime_error("Unknown operator \"" + op.value + "\" between " + left_val->type() + " and " + right_val->type());
+ }
+ 
++// Evaluates one call argument into args. A **mapping argument adds one keyword
++// argument per item; like Python, its keys must be strings and a keyword may
++// be given only once.
++static void push_call_argument(context & ctx, const statement_ptr & arg_stmt, func_args & args) {
++    const auto * spread = cast_stmt<spread_expression>(arg_stmt);
++    if (!spread || !spread->keywords) {
++        value arg_val = arg_stmt->execute(ctx);
++        JJ_DEBUG("  Argument type: %s", arg_val->type().c_str());
++        args.push_back(arg_val);
++        return;
++    }
++    value mapping = spread->argument->execute(ctx);
++    if (!is_val<value_object>(mapping)) {
++        throw std::runtime_error("argument after ** must be a mapping, not " + mapping->type());
++    }
++    std::vector<value> keywords;
++    for (const auto & pair : mapping->as_ordered_object()) {
++        if (!is_val<value_string>(pair.first)) {
++            throw std::runtime_error("keywords must be strings");
++        }
++        const std::string name = pair.first->as_string().str();
++        for (const auto & arg : args.get_args()) {
++            if (is_val<value_kwarg>(arg) && cast_val<value_kwarg>(arg)->key == name) {
++                throw std::runtime_error("got multiple values for keyword argument '" + name + "'");
++            }
++        }
++        keywords.push_back(mk_val<value_kwarg>(name, pair.second));
++    }
++    for (const auto & keyword : keywords) {
++        args.push_back(keyword);
++    }
++}
++
+ static value try_builtin_func(context & ctx, const std::string & name, value & input, bool undef_on_missing = false) {
+     JJ_DEBUG("Trying built-in function '%s' for type %s", name.c_str(), input->type().c_str());
+     if (ctx.is_get_stats) {
+@@ -361,7 +394,7 @@
+         JJ_DEBUG("Applying filter '%s' with arguments to %s", filter_id.c_str(), input->type().c_str());
+         func_args args(ctx);
+         for (const auto & arg_expr : call->args) {
+-            args.push_back(arg_expr->execute(ctx));
++            push_call_argument(ctx, arg_expr, args);
+         }
+ 
+         return try_builtin_func(ctx, filter_id, input)->invoke(args);
+@@ -407,7 +440,7 @@
+ 
+         JJ_DEBUG("Applying test '%s' with arguments to %s", test_id.c_str(), input->type().c_str());
+         for (const auto & arg_expr : call->args) {
+-            args.push_back(arg_expr->execute(ctx));
++            push_call_argument(ctx, arg_expr, args);
+         }
+ 
+     } else {
+@@ -788,9 +821,7 @@
+     func_args args(call_ctx);
+ 
+     for (const auto & arg_expr : call_expr->args) {
+-        auto arg_val = arg_expr->execute(ctx);
+-        JJ_DEBUG("  Argument type: %s", arg_val->type().c_str());
+-        args.push_back(arg_val);
++        push_call_argument(ctx, arg_expr, args);
+     }
+ 
+     JJ_DEBUG("Calling macro '%s' with %zu arguments", callee_func->name.c_str(), args.count());
+@@ -928,9 +959,7 @@
+     // gather arguments
+     func_args args(ctx);
+     for (auto & arg_stmt : this->args) {
+-        auto arg_val = arg_stmt->execute(ctx);
+-        JJ_DEBUG("  Argument type: %s", arg_val->type().c_str());
+-        args.push_back(arg_val);
++        push_call_argument(ctx, arg_stmt, args);
+     }
+     // execute callee
+     value callee_val = callee->execute(ctx);
+--- a/common/jinja/runtime.h
++++ b/common/jinja/runtime.h
+@@ -641,10 +641,11 @@
+ 
+ struct spread_expression : public expression {
+     statement_ptr argument;
++    bool keywords = false; // **expr: a mapping whose items become keyword arguments
+     explicit spread_expression(statement_ptr && argument) : argument(std::move(argument)) {
+         chk_type<expression>(this->argument);
+     }
+-    std::string type() const override { return "SpreadExpression"; }
++    std::string type() const override { return keywords ? "KeywordSpreadExpression" : "SpreadExpression"; }
+     void visit(context & ctx) override {
+         ctx.visitor(false, this, {
+             {"argument", {argument.get()}}
+--- a/common/jinja/value.cpp
++++ b/common/jinja/value.cpp
+@@ -355,6 +355,41 @@
+             std::string msg = args.get_pos(0)->as_string().str();
+             throw raised_exception(msg);
+         }},
++        {"dict", [](const func_args & args) -> value {
++            // dict(), dict(mapping) or dict(pairs), then keyword arguments
++            auto out = mk_val<value_object>();
++            bool positional = false;
++            for (const auto & arg : args.get_args()) {
++                if (is_val<value_kwarg>(arg)) {
++                    continue;
++                }
++                if (positional) {
++                    throw std::runtime_error("dict expected at most 1 positional argument");
++                }
++                positional = true;
++                if (is_val<value_object>(arg)) {
++                    for (const auto & pair : arg->as_ordered_object()) {
++                        out->insert(pair.first, pair.second);
++                    }
++                } else if (is_val<value_array>(arg) || is_val<value_tuple>(arg)) {
++                    for (const auto & item : arg->as_array()) {
++                        if ((!is_val<value_array>(item) && !is_val<value_tuple>(item)) || item->as_array().size() != 2) {
++                            throw std::runtime_error("dict update sequence elements must be key/value pairs");
++                        }
++                        out->insert(item->as_array().at(0), item->as_array().at(1));
++                    }
++                } else {
++                    throw std::runtime_error("dict argument must be a mapping or a sequence of pairs, not " + arg->type());
++                }
++            }
++            for (const auto & arg : args.get_args()) {
++                if (is_val<value_kwarg>(arg)) {
++                    auto kwarg = cast_val<value_kwarg>(arg);
++                    out->insert(kwarg->key, kwarg->val);
++                }
++            }
++            return out;
++        }},
+         {"namespace", [](const func_args & args) -> value {
+             auto out = mk_val<value_object>();
+             for (const auto & arg : args.get_args()) {

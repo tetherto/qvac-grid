@@ -1,0 +1,60 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "source": {
+    "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/kernels/ops/attention/fla/chunk_fwd.py",
+    "source_sha256": "2cbb787b5f88e480a5cbd0ec87f0c6f2ad8ff0072ead5a78f6a227ee6beb78af",
+    "function": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+    "shapes": {
+      "model_config_sha256": "191e0af232104ed8b65258cf3fb2b842e288008baca7633c11b82a1ac7203aab"
+    },
+    "versions": {
+      "torch": "2.14.1",
+      "triton": "3.8.0",
+      "flashinfer-python": "0.7.4",
+      "nvidia-cutlass-dsl": "4.8.0",
+      "nvidia-cudnn-cu13": "9.24.0.43",
+      "nvidia-cublas": "13.1.1.3",
+      "sgl-deep-gemm": "0.2.8"
+    },
+    "cuda": "13.0",
+    "gpu": "NVIDIA H100 80GB HBM3",
+    "capability": [
+      9,
+      0
+    ],
+    "driver": [
+      "580.105.08",
+      "580.105.08",
+      "580.105.08",
+      "580.105.08",
+      "580.105.08",
+      "580.105.08",
+      "580.105.08"
+    ]
+  },
+  "base_manifest_sha256": "b4941b164b3189a94c5a3e9f1d4de9285c28c46d9e9f4eaf6edf886cbb58d80b",
+  "inputs": [
+    {
+      "path": "<work>/bump-backend/b12a/tuning-run22-qwen3_5/capture.jsonl",
+      "sha256": "1afb89485df20ab7420563b6cf326dace77f31fcd168f3cadf91cb705b15daf7"
+    },
+    {
+      "path": "<work>/bump-backend/b12a/tuning-run22-qwen3_5/command.json",
+      "sha256": "ed2a2f13fd10fedb00e6fdddb6a051bb4cc8e9573c43e4d7e97bd1d19401d898"
+    },
+    {
+      "path": "<work>/bump-backend/b12a/tuning-run22-qwen3_5/reference.json",
+      "sha256": "bf9cad2837d0f3e2f813e197b421a5634be3febf5549aa1c3b039e4f545dea10"
+    },
+    {
+      "path": "<work>/bump-backend/b12a/tuning-run22-qwen3_5/tuning.json",
+      "sha256": "f84c7fb79aa593d36ac810ade7c90ef4c1700cc931ac9509dfc2cad5dcea90bc"
+    }
+  ],
+  "sections": {
+    "flashinfer": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+    "triton": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+    "triton_attention": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+    "vision_triton_attention": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+  }
+}

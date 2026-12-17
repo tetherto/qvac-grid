@@ -1,0 +1,234 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "release-sm90",
+      "displayName": "H100 release (SM90a), kernels built from pinned source archives",
+      "description": "No GPU needed: AOT kernels compile for SM90a; FlashInfer, DeepGEMM, Triton, TileLang and CuTe DSL kernels compile at run time. Paths come from the environment; docker/build.Dockerfile sets all of them.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-release-sm90",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{QVAC_GRID_LIBTORCH_ROOT}/share/cmake",
+        "QVAC_GRID_CUDA_ARCH": "90a",
+        "QVAC_GRID_CUDA_ROOT": "$env{QVAC_GRID_CUDA_ROOT}",
+        "QVAC_GRID_NCCL_ROOT": "$env{QVAC_GRID_NCCL_ROOT}",
+        "QVAC_GRID_TVM_FFI_ROOT": "$env{QVAC_GRID_TVM_FFI_ROOT}",
+        "QVAC_GRID_XGRAMMAR_ROOT": "$env{QVAC_GRID_XGRAMMAR_ROOT}",
+        "QVAC_GRID_BUILD_AOT_KERNELS": "ON",
+        "QVAC_GRID_FLASHINFER_ROOT": "$env{QVAC_GRID_FLASHINFER_ROOT}",
+        "QVAC_GRID_DEEP_GEMM_ROOT": "$env{QVAC_GRID_DEEP_GEMM_ROOT}"
+      }
+    },
+    {
+      "name": "release-sm103",
+      "displayName": "B300 release (SM103a), kernels built from pinned source archives",
+      "description": "No GPU needed: AOT kernels compile for SM103a; FlashInfer, DeepGEMM, Triton, TileLang and CuTe DSL kernels compile at run time. Paths come from the environment; docker/build.Dockerfile sets all of them.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-release-sm103",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{QVAC_GRID_LIBTORCH_ROOT}/share/cmake",
+        "QVAC_GRID_CUDA_ARCH": "103a",
+        "QVAC_GRID_CUDA_ROOT": "$env{QVAC_GRID_CUDA_ROOT}",
+        "QVAC_GRID_NCCL_ROOT": "$env{QVAC_GRID_NCCL_ROOT}",
+        "QVAC_GRID_TVM_FFI_ROOT": "$env{QVAC_GRID_TVM_FFI_ROOT}",
+        "QVAC_GRID_XGRAMMAR_ROOT": "$env{QVAC_GRID_XGRAMMAR_ROOT}",
+        "QVAC_GRID_BUILD_AOT_KERNELS": "ON",
+        "QVAC_GRID_FLASHINFER_ROOT": "$env{QVAC_GRID_FLASHINFER_ROOT}",
+        "QVAC_GRID_DEEP_GEMM_ROOT": "$env{QVAC_GRID_DEEP_GEMM_ROOT}"
+      }
+    },
+    {
+      "name": "release-sm120",
+      "displayName": "RTX 5090 release (SM120a), kernels built from pinned source archives",
+      "description": "No GPU needed: AOT kernels compile for SM120a; FlashInfer, DeepGEMM, Triton, TileLang and CuTe DSL kernels compile at run time. Paths come from the environment; docker/build.Dockerfile sets all of them.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-release-sm120",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{QVAC_GRID_LIBTORCH_ROOT}/share/cmake",
+        "QVAC_GRID_CUDA_ARCH": "120a",
+        "QVAC_GRID_CUDA_ROOT": "$env{QVAC_GRID_CUDA_ROOT}",
+        "QVAC_GRID_NCCL_ROOT": "$env{QVAC_GRID_NCCL_ROOT}",
+        "QVAC_GRID_TVM_FFI_ROOT": "$env{QVAC_GRID_TVM_FFI_ROOT}",
+        "QVAC_GRID_XGRAMMAR_ROOT": "$env{QVAC_GRID_XGRAMMAR_ROOT}",
+        "QVAC_GRID_BUILD_AOT_KERNELS": "ON",
+        "QVAC_GRID_FLASHINFER_ROOT": "$env{QVAC_GRID_FLASHINFER_ROOT}",
+        "QVAC_GRID_DEEP_GEMM_ROOT": "$env{QVAC_GRID_DEEP_GEMM_ROOT}"
+      }
+    },
+    {
+      "name": "release-sm121",
+      "displayName": "DGX Spark (GB10) release (SM121a), kernels built from pinned source archives",
+      "description": "No GPU needed: AOT kernels compile for SM121a; FlashInfer, DeepGEMM, Triton, TileLang and CuTe DSL kernels compile at run time. Paths come from the environment of the native setup: docker/build.Dockerfile is x86_64 only and DGX Spark is ARM64.",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-release-sm121",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "CMAKE_PREFIX_PATH": "$env{QVAC_GRID_LIBTORCH_ROOT}/share/cmake",
+        "QVAC_GRID_CUDA_ARCH": "121a",
+        "QVAC_GRID_CUDA_ROOT": "$env{QVAC_GRID_CUDA_ROOT}",
+        "QVAC_GRID_NCCL_ROOT": "$env{QVAC_GRID_NCCL_ROOT}",
+        "QVAC_GRID_TVM_FFI_ROOT": "$env{QVAC_GRID_TVM_FFI_ROOT}",
+        "QVAC_GRID_XGRAMMAR_ROOT": "$env{QVAC_GRID_XGRAMMAR_ROOT}",
+        "QVAC_GRID_BUILD_AOT_KERNELS": "ON",
+        "QVAC_GRID_FLASHINFER_ROOT": "$env{QVAC_GRID_FLASHINFER_ROOT}",
+        "QVAC_GRID_DEEP_GEMM_ROOT": "$env{QVAC_GRID_DEEP_GEMM_ROOT}"
+      }
+    },
+    {
+      "name": "ci-cpu",
+      "displayName": "Model-free CPU CI subset",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build-ci-cpu",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "QVAC_GRID_CPU_TESTS_ONLY": "ON"
+      }
+    },
+    {
+      "name": "ci-safety",
+      "displayName": "CPU ASan/UBSan and parser fuzzing",
+      "inherits": "ci-cpu",
+      "binaryDir": "${sourceDir}/build-ci-safety",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_BUILD_TYPE": "Debug",
+        "QVAC_GRID_SANITIZERS": "ON",
+        "QVAC_GRID_FUZZING": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release-sm90",
+      "configurePreset": "release-sm90"
+    },
+    {
+      "name": "artifacts-sm90",
+      "displayName": "Build every AOT kernel from source",
+      "configurePreset": "release-sm90",
+      "targets": [
+        "artifacts"
+      ]
+    },
+    {
+      "name": "release-sm103",
+      "configurePreset": "release-sm103"
+    },
+    {
+      "name": "artifacts-sm103",
+      "displayName": "Build SM103 AOT kernels from source",
+      "configurePreset": "release-sm103",
+      "targets": [
+        "artifacts"
+      ]
+    },
+    {
+      "name": "release-sm120",
+      "configurePreset": "release-sm120"
+    },
+    {
+      "name": "artifacts-sm120",
+      "displayName": "Build SM120 AOT kernels from source",
+      "configurePreset": "release-sm120",
+      "targets": [
+        "artifacts"
+      ]
+    },
+    {
+      "name": "release-sm121",
+      "configurePreset": "release-sm121"
+    },
+    {
+      "name": "artifacts-sm121",
+      "displayName": "Build SM121 AOT kernels from source",
+      "configurePreset": "release-sm121",
+      "targets": [
+        "artifacts"
+      ]
+    },
+    {
+      "name": "ci-cpu",
+      "configurePreset": "ci-cpu",
+      "jobs": 4
+    },
+    {
+      "name": "ci-safety",
+      "configurePreset": "ci-safety",
+      "jobs": 4
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "ci-fast",
+      "configurePreset": "ci-cpu",
+      "filter": {
+        "include": {
+          "label": "^ci_fast$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "jobs": 4
+      }
+    },
+    {
+      "name": "ci-cpu",
+      "configurePreset": "ci-cpu",
+      "filter": {
+        "include": {
+          "label": "^ci_cpu$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "jobs": 4
+      }
+    },
+    {
+      "name": "ci-safety",
+      "configurePreset": "ci-safety",
+      "filter": {
+        "include": {
+          "label": "^ci_safety$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "jobs": 4
+      }
+    },
+    {
+      "name": "ci-fuzz",
+      "configurePreset": "ci-safety",
+      "filter": {
+        "include": {
+          "label": "^ci_fuzz$"
+        }
+      },
+      "output": {
+        "outputOnFailure": true
+      },
+      "execution": {
+        "noTestsAction": "error",
+        "jobs": 1
+      }
+    }
+  ]
+}

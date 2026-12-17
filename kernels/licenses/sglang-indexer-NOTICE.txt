@@ -1,0 +1,11 @@
+Fused dense indexer prefill scoring
+
+kernels/build/python_kernels/qvac_grid/fused_indexer_prefill.py adapts
+_candidate_matmul in candidate_scores.py and _reduce_32_heads in
+index_score_reduce.py, under python/sglang/kernels/ops/attention/dsv4/
+in SGLang 999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d.
+Upstream authors: SGLang contributors. License: Apache-2.0 (sglang.txt).
+The two upstream files carry no separate file-level copyright notice.
+
+QVAC Grid changes, Copyright 2026 Tether Data, S.A. de C.V.:
+dense grouped query tiles, in-register reduction and direct final score store.

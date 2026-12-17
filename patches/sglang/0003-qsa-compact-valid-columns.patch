@@ -1,0 +1,84 @@
+--- a/python/sglang/srt/layers/attention/qsa/sparse_attn.py
++++ b/python/sglang/srt/layers/attention/qsa/sparse_attn.py
+@@ -674,6 +674,7 @@
+     BLOCK_TOPK: tl.constexpr,
+     BLOCK_D: tl.constexpr,
+     ZERO_FILL: tl.constexpr,
++    BLOCK_INDICES: tl.constexpr,
+ ):
+     batch, head, block = tl.program_id(0), tl.program_id(1), tl.program_id(2)
+     cols = block * BLOCK_TOPK + tl.arange(0, BLOCK_TOPK)
+@@ -681,9 +682,17 @@
+     length = tl.load(seq_lens + batch)
+     req = tl.load(req_indices + batch)
+     pack_start = tl.load(cu_k + batch)
+-    valid_count = tl.load(cu_k + batch + 1) - pack_start
+     positions = tl.load(indices + batch * idx_stride + cols, mask=cols < topk, other=-1)
+-    valid = (cols < valid_count) & (positions >= 0) & (positions < length)
++    valid = (cols < topk) & (positions >= 0) & (positions < length)
++    # MTP appends draft positions after padded selection columns. Pack every
++    # valid column, including those beyond the valid-count prefix.
++    all_cols = tl.arange(0, BLOCK_INDICES)
++    all_positions = tl.load(
++        indices + batch * idx_stride + all_cols, mask=all_cols < topk, other=-1
++    )
++    all_valid = (all_cols < topk) & (all_positions >= 0) & (all_positions < length)
++    before = tl.sum((all_valid & (all_cols < block * BLOCK_TOPK)).to(tl.int32))
++    packed_cols = before + tl.cumsum(valid.to(tl.int32)) - 1
+     slots = tl.load(
+         req_to_token + req * req_stride + tl.where(valid, positions, 0),
+         mask=valid,
+@@ -694,19 +703,25 @@
+     # on one GPU does reach.
+     src = slots.to(tl.int64)[:, None] * heads * dim + head * dim + dims[None, :]
+     dst = (
+-        (pack_start + cols).to(tl.int64)[:, None] * heads * dim
++        (pack_start + packed_cols).to(tl.int64)[:, None] * heads * dim
+         + head * dim
+         + dims[None, :]
+     )
+     load_mask = valid[:, None] & (dims[None, :] < dim)
+     if ZERO_FILL:
+-        # Strided (page-aligned) packing: the paged decode kernel reads whole pages,
+-        # so every slot in [valid_count, pad_cols) must hold zeros, never stale bytes.
+-        # `valid_count` here is the row's page-aligned stride, not its valid count, so
+-        # the store covers the full region while the load stays limited to valid rows.
+-        store_mask = (cols < pad_cols)[:, None] & (dims[None, :] < dim)
+-    else:
+-        store_mask = load_mask
++        # Paged readers consume the full stride; zero only the packed tail.
++        valid_count = tl.sum(all_valid.to(tl.int32))
++        tail_dst = (
++            (pack_start + cols).to(tl.int64)[:, None] * heads * dim
++            + head * dim
++            + dims[None, :]
++        )
++        tail_mask = ((cols >= valid_count) & (cols < pad_cols))[:, None] & (
++            dims[None, :] < dim
++        )
++        tl.store(out_k + tail_dst, 0.0, mask=tail_mask)
++        tl.store(out_v + tail_dst, 0.0, mask=tail_mask)
++    store_mask = load_mask
+     # Dequantize while gathering: the scratch is allocated in the query dtype, so an
+     # FP8 pool is read as fp8 and stored as bf16. The QSA backend writes the pool
+     # without per-tensor k/v scales (see set_kv_buffer calls in
+@@ -763,9 +778,8 @@
+     ``out_k``/``out_v`` may use a wider dtype than the pool (bf16 scratch for an FP8
+     pool); rows are converted while gathering.
+ 
+-    Both layouts assume the valid entries of each ``indices`` row are contiguous at
+-    the front (``expand_qsa_block_indices`` sorts them that way): ``valid_count`` is a
+-    count, not a mask, so a ``-1`` in the middle of a row would shift the packing.
++    Both layouts pack valid entries in column order, including MTP draft positions
++    appended after padded selection columns.
+     """
+     _, heads, dim = k.shape
+     block_topk = 16
+@@ -790,6 +804,7 @@
+         BLOCK_TOPK=block_topk,
+         BLOCK_D=triton.next_power_of_2(dim),
+         ZERO_FILL=zero_fill,
++        BLOCK_INDICES=triton.next_power_of_2(topk),
+         num_warps=8,
+     )
+ 

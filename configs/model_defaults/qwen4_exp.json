@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {
+      "id": "qwen38-flash-next-fp8-h100-80gb-tp2",
+      "architecture": "Qwen4ExpForConditionalGeneration",
+      "model_type": "qwen4_exp",
+      "quantization": {
+        "quant_method": "fp8",
+        "weight_block_size": [
+          128,
+          128
+        ]
+      },
+      "tp_size": 2,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--context-length": 131072,
+        "--mem-fraction-static": 0.88,
+        "--mamba-full-memory-ratio": 2.0,
+        "--enable-fused-hc-up-mix": true,
+        "--enable-fused-hc-combine-gate": true
+      },
+      "reason": "Context 131,072, the native QSA limit (the checkpoint declares 262,144). The fused hyperconnection up projection and gate mix and the fused combine, norm and next gate are bit-identical and shorten prefill. The automatic fraction leaves no KV memory at this context; fraction .88 with Mamba/KV ratio 2.0 serves 14 requests. The PLE n-gram table stays in pinned host memory."
+    },
+    {
+      "id": "qwen38-flash-next-nvfp4-h100-80gb-tp2",
+      "architecture": "Qwen4ExpForConditionalGeneration",
+      "model_type": "qwen4_exp",
+      "quantization": {
+        "quant_method": "modelopt",
+        "quant_algo": "MIXED_PRECISION"
+      },
+      "tp_size": 2,
+      "gpu": {
+        "compute_capability": [
+          9,
+          0
+        ],
+        "device_name": "NVIDIA H100 80GB HBM3",
+        "memory_min_bytes": 79000000000,
+        "memory_max_bytes": 87000000000
+      },
+      "values": {
+        "--context-length": 131072,
+        "--mem-fraction-static": 0.82,
+        "--mamba-full-memory-ratio": 2.0,
+        "--enable-fused-hc-up-mix": true,
+        "--enable-fused-hc-combine-gate": true,
+        "--moe-runner-backend": "humming",
+        "--speculative-moe-runner-backend": "triton",
+        "--enable-split-k-qsa-decode": true
+      },
+      "reason": "Context 131,072, the native QSA limit (the checkpoint declares 262,144). The fused hyperconnection up projection and gate mix and the fused combine, norm and next gate are bit-identical and shorten prefill. Humming W4A16 for the NVFP4 routed experts (the block-FP8 MTP draft experts keep the Triton MoE) with split-K QSA decode, against Marlin with compacted FlashAttention-4 QSA decode, both with NEXTN 3/1/4 at a 640,000-token pool: prompt +13-14%, eight-user decode +6-7%, one-user decode -1%, peak 62,622 MiB per GPU against 63,122, GSM8K 196 of 200 against 194. Fraction .82 with Mamba/KV ratio 2.0 boots and serves image requests and a wave that fills the KV pool, with and without NEXTN 3/1/4 and with the prefix cache on or off: the resident vision tower, eager image prefills and the image processor on the base GPU need the room, and at .84 image traffic runs out of memory. It serves 61 requests (685,376 KV tokens), 48 with NEXTN (792,064, or 1,578,240 with the prefix cache off). The PLE n-gram table stays in pinned host memory."
+    }
+  ]
+}

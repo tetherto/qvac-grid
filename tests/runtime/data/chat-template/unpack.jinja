@@ -1,0 +1,4 @@
+{%- set schema = namespace(d={}) -%}
+{%- for k, v in fn.items() if k != "namespace" -%}{%- set schema.d = dict(schema.d, **{k: v}) -%}{%- endfor -%}
+{%- macro pair(x, y=2) -%}{{ x }}-{{ y }}{%- endmacro -%}
+{{ schema.d | tojson }}|{{ dict({'a': 1, 'b': 2}, **{'a': 9, 'c': 3}) | tojson }}|{{ pair(**{'x': 1, 'y': 5}) }}|{{ dict(x=1, **extra) | tojson }}

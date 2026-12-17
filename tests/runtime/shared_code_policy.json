@@ -1,0 +1,9 @@
+{
+  "description": "Shared source files that still name a model family, with the shared-engine phase that removes the names. tests/runtime/shared_code_policy_test.py requires each count to match exactly.",
+  "pending": {},
+  "registries": {
+    "src/function_call/function_call_parser.cpp": "FunctionCallParser.ToolCallParserEnum: tool-call parser names to their detectors",
+    "src/parser/reasoning_parser.cpp": "ReasoningParser.DetectorMap: reasoning-parser names to their detector tokens",
+    "src/parser/template_detection.cpp": "Parser auto-detection rules: chat-template, vocabulary and architecture signatures to parser names"
+  }
+}

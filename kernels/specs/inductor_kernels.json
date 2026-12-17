@@ -1,0 +1,14 @@
+{
+  "operations": {
+    "speculative_retained_mass": {
+      "source": "python/sglang/srt/speculative/dflash_utils.py",
+      "sha256": "296c47d4ba6a769535767ba2aad94c558419583aa8be0f3c85db88457816c3fb",
+      "function": "_adjust_top_p_for_top_k",
+      "source_files": {
+        "torch": ["torch/_inductor/*", "torch/_dynamo/*", "torch/_functorch/*", "torch/_prims/*", "torch/_decomp/*", "torch/fx/*"],
+        "triton": ["triton/*"]
+      },
+      "note": "Target 999a6fa3d only; unchanged torch.compile(dynamic=True), shape-only launch plan."
+    }
+  }
+}

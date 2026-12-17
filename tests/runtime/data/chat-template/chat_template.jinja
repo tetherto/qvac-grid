@@ -1,0 +1,10 @@
+{{- bos_token -}}
+{%- if fail is defined -%}{{ raise_exception(fail) }}{%- endif -%}
+{%- set ns = namespace(count=0) -%}
+{%- macro content(value) -%}{{ value|trim }}{%- endmacro -%}
+{{ greeting }}:
+{%- for message in messages -%}
+{%- set ns.count = ns.count + 1 -%}
+{{ message.role }}={{ content(message.content) }}
+{%- endfor -%}
+{{ suffix }}{{ eos_token -}}

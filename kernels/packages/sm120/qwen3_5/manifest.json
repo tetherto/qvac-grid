@@ -1,0 +1,1414 @@
+{
+  "format_version": 4,
+  "manifest_id": "qwen3-5-nvfp4-sm120-tp1-tp2-v1",
+  "target": "sm120",
+  "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "architectures": [
+    "Qwen3_5ForConditionalGeneration",
+    "Qwen3_5ForCausalLM"
+  ],
+  "kernels": [
+    {
+      "file": "libqvac_grid_bf16_sequential_k_gemm_s6_kb512_sm120a.so",
+      "sha256": "ef7440b0cdb9e6eb15ed08a32dab6ab1ee1a07650900ab515e64f0ad10c4ea55",
+      "bytes": 131024,
+      "semantic_operation": "bf16_sequential_k_gemm_6_512",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "281f8c1033e18d86c236f1af9c5a56da719aa6a8826fc1487b405fa5308f2a52",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module bf16_sequential_k_gemm_6_512 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "281f8c1033e18d86c236f1af9c5a56da719aa6a8826fc1487b405fa5308f2a52"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "417092f886a503074aefa8b618a7e4d36e5d8d59f305f7a3d1723cf2d9bdae88",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_activation_bf16_t_true_sm120a.so",
+      "sha256": "24fa486007efd5d0ed04e20af4d21552e1af42c54a726b54b5d9a04ab7e00eba",
+      "bytes": 452528,
+      "semantic_operation": "activation_bf16_t_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run_activation,run_activation_with_rounding,run_activation_with_rounding_input_inplace,run_activation_filtered,run_activation_sorted_filtered,run_unary_activation",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "cd62bd20ced3e5acd2cfec8d5d556dad373e911892a71c7a820ec4a96e96e396",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module activation_bf16_t_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "cd62bd20ced3e5acd2cfec8d5d556dad373e911892a71c7a820ec4a96e96e396"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_activation",
+      "entrypoints": [
+        "__tvm_ffi_run_activation",
+        "__tvm_ffi_run_activation_filtered",
+        "__tvm_ffi_run_activation_sorted_filtered",
+        "__tvm_ffi_run_activation_with_rounding",
+        "__tvm_ffi_run_activation_with_rounding_input_inplace",
+        "__tvm_ffi_run_unary_activation"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "500a88df9fdbb23774c1d6c6b4be4f0a35f07146a4d0cb153544cd0966a806f6",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_false_128_bf16_sm120a.so",
+      "sha256": "d758fb867ef86126511364d2309aa1bb7b7a46d95f4436d5c73d8e3d8b6c80d4",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_false_128_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "128",
+        "is_neox": "false",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "420d237ed93ee46fce639d1779ce3e61c52bca9814a10e96139ffae395e14d02",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_false_128_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "420d237ed93ee46fce639d1779ce3e61c52bca9814a10e96139ffae395e14d02"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "84d5b79ffe1f13e00282e9f21cda7b384f90608e8be1de2d7c5852e4d80ea672",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_false_256_bf16_sm120a.so",
+      "sha256": "4acc6721cbade49d1a2de1e81ecbf71442f7ee53584ae683f4e99439303f1954",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_false_256_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "256",
+        "is_neox": "false",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "07acc0a9a498c9d79cae83535239d82637213774a4356646d4313b2322ed308a",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_false_256_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "07acc0a9a498c9d79cae83535239d82637213774a4356646d4313b2322ed308a"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "afc1222e3985b3ebe7d8847083d6988860d5f93cea137dd4b26498880994cc86",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_false_32_bf16_sm120a.so",
+      "sha256": "f2a6aa2e81af34e7fcb0be36906c1ac19843a248b06048bc6f2f36c6c9fa1718",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_false_32_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "32",
+        "is_neox": "false",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "b71415d78f4627ec4dc62c1ee32175acd641af9b2ba835e8b959bdd3a30a445d",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_false_32_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "b71415d78f4627ec4dc62c1ee32175acd641af9b2ba835e8b959bdd3a30a445d"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "c637e79ef40303d349168e06dd1bfa18d89f70fd8e880ae5b7d7b7e7e1cd8c12",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_false_512_bf16_sm120a.so",
+      "sha256": "cc46fa050c8a641bcfda0257ccf18f83fd80ad113b24cade4b2a1699e5049ca7",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_false_512_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "512",
+        "is_neox": "false",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "85dc89b5090620321a527872203df9fe8e432fa471edaf0b11efd59960380003",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_false_512_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "85dc89b5090620321a527872203df9fe8e432fa471edaf0b11efd59960380003"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "4c890f2c12d48e89b241822036ca3f922c1a54e8585867d99e066c5136234ce5",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_false_64_bf16_sm120a.so",
+      "sha256": "174b5b08ef2924c6590cb088c28930e3348539d0bac04c755f5a3e8f12faa6a3",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_false_64_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "64",
+        "is_neox": "false",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "74f6b1468e5df77b152f6bdb83d4c27fe89cdd4c3a2e114b8c6c795f24dc7add",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_false_64_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "74f6b1468e5df77b152f6bdb83d4c27fe89cdd4c3a2e114b8c6c795f24dc7add"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "59232d8cded606c6691398ac7f19aab2bae2f718f9276bd96db5cd1f7168bf1f",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_true_128_bf16_sm120a.so",
+      "sha256": "8ff17e752b03c944bfcd452966ba1f5bed49837d0c83786fbee4d3f5127e5fbc",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_true_128_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "128",
+        "is_neox": "true",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "a766c3d9f552c1c3e8800df3bb4fcbed697f9c62d33b073b02e9df64292849e2",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_true_128_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "a766c3d9f552c1c3e8800df3bb4fcbed697f9c62d33b073b02e9df64292849e2"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "38f2b418efcb33cb62b8fa056b7b342bd925a8ee93c0ad89eda9490bb3933577",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_true_256_bf16_sm120a.so",
+      "sha256": "57afe8c299b5fec6a09883ad48da5d626543989058e95763d79f260832fadd69",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_true_256_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "256",
+        "is_neox": "true",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "d0863465c43d72a02c8beebfe09303f2960ef1f618792d4e3f3d3b0309f98213",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_true_256_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "d0863465c43d72a02c8beebfe09303f2960ef1f618792d4e3f3d3b0309f98213"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "1c0e46da5f86510111bddb4d00c6d9c76498f3b0e7c54418cd1ad37655ba32b9",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_true_32_bf16_sm120a.so",
+      "sha256": "eb2c9a360f319414cfc1b3fb1086f17029d8af9884a0e669d457e7e8e3f03da2",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_true_32_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "32",
+        "is_neox": "true",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "02eb68828936c58c16f1f5c36b8916715cd2ccccf17d0e0db6446d449a19f369",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_true_32_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "02eb68828936c58c16f1f5c36b8916715cd2ccccf17d0e0db6446d449a19f369"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "e49bbc3f86a445d2e5bf05c9d0691dc8cba4adde84524ec8111fac51cf78cb21",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_true_512_bf16_sm120a.so",
+      "sha256": "6f755d121ff7f56828214ca656d3ef4d15668114642ed8a1c21deb933dc3be21",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_true_512_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "512",
+        "is_neox": "true",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "1480629dec824088b73133a217f7e8755d24450a066c1d19a0b578790b50d485",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_true_512_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "1480629dec824088b73133a217f7e8755d24450a066c1d19a0b578790b50d485"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "23e124b12836129092ee62ff51dbb668dfb13abd4b0d52572aa24a48d0a6bbe4",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_fused_rope_true_64_bf16_sm120a.so",
+      "sha256": "5ece1ac784389fc43a443a74119080d9372e4c08eb64aac7d3cc5cc50c54af73",
+      "bytes": 122896,
+      "semantic_operation": "fused_rope_true_64_bf16",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "table_rope_inplace",
+        "rotary_dim": "64",
+        "is_neox": "true",
+        "dtype": "BFloat16",
+        "q_dtype": "BFloat16",
+        "wrappers": "run_rope",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "77b70dd5851e00a499054b7eba4ef6a81e12e0c57c6ff2021939718daa19de11",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module fused_rope_true_64_bf16 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "77b70dd5851e00a499054b7eba4ef6a81e12e0c57c6ff2021939718daa19de11"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_rope",
+      "entrypoints": [
+        "__tvm_ffi_run_rope"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "8df10309d32b7aa261cc3a917d2a49d30c9f3d5104bdd53a9b99a6358ce83d7c",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_kda_sm120_fp8_skinny_gemm_sm120a.so",
+      "sha256": "9e39e7da6aa0a9ebe54a095471465e5584ddd5f18b4b8d0c91ad6de46c74ebe2",
+      "bytes": 209200,
+      "semantic_operation": "kda_sm120_fp8_skinny_gemm",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run_quantized",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "88b03c5bf3ebef9e72d04fc1eef45eaba21711ebaa6d17447c32900debe0d05f",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module kda_sm120_fp8_skinny_gemm (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "88b03c5bf3ebef9e72d04fc1eef45eaba21711ebaa6d17447c32900debe0d05f"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run_quantized",
+      "entrypoints": [
+        "__tvm_ffi_run_quantized"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "73118d9273e8167abe0eb3ecbfe22193277393d8a902fa8eb3229c9a9e40ca09",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_kvcache_1024_1024_64_true_sm120a.so",
+      "sha256": "ec656dbdaad7d8156274ffdb6c40da00f1a6ed9a5668af47c1bb11b942c0bd28",
+      "bytes": 135152,
+      "semantic_operation": "kvcache_1024_1024_64_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "store_cache",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "c3d31adaa258b505466598264884d446aeea28338437bc8c3fbcd9396e895b3d",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module kvcache_1024_1024_64_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "c3d31adaa258b505466598264884d446aeea28338437bc8c3fbcd9396e895b3d"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_store_cache",
+      "entrypoints": [
+        "__tvm_ffi_store_cache"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "3665189d061153619ee0512c1ab1d8f14563d9549b7fc18beaa8bb5a4a6520db",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_per_tensor_quant_fp8_true_fp16_t_sm120a.so",
+      "sha256": "9fcb4fc309c3b7a28180939a2366151e4cb8b1ef521d02414aa10bff8869a675",
+      "bytes": 106128,
+      "semantic_operation": "per_tensor_quant_fp8_true_fp16_t",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "per_tensor_quant_fp8",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "4b98f8494a8625c31463c6f16608726ce339cc9712a6128bd04e0fd70dcc2698",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module per_tensor_quant_fp8_true_fp16_t (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "4b98f8494a8625c31463c6f16608726ce339cc9712a6128bd04e0fd70dcc2698"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_per_tensor_quant_fp8",
+      "entrypoints": [
+        "__tvm_ffi_per_tensor_quant_fp8"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "8109b9ee65505d19298302c9468f2ec78874c29ec2782474b78f6f055c82726a",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sampling_argmax_bf16_t_32_sm120a.so",
+      "sha256": "fe0783ce6f323ffdea12f17e89b5f92965fb59b8eaf197e65f7040797bdecdcc",
+      "bytes": 143536,
+      "semantic_operation": "sampling_argmax_bf16_t_32",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "BFloat16",
+        "alignment_bytes": "32",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_argmax",
+      "entrypoints": [
+        "__tvm_ffi_argmax"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1,
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sampling_argmax_bf16_t_32 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "b97ac09a11837e6eaf649998963b566be8e714f30323b3c63192f829c13d0c57"
+      },
+      "source_sha256": "b97ac09a11837e6eaf649998963b566be8e714f30323b3c63192f829c13d0c57",
+      "instantiation_sha256": "f36a32048116ab58935fe6b3dfcd8e51d179cd244a69c92af35ce5f39c707ee9"
+    },
+    {
+      "file": "libqvac_grid_jit_sampling_argmax_fp16_t_32_sm120a.so",
+      "sha256": "e0e2dffe40298c2af3b4b37ae2238e94174b4f733641df6243138bacfda17d92",
+      "bytes": 139440,
+      "semantic_operation": "sampling_argmax_fp16_t_32",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Half",
+        "alignment_bytes": "32",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_argmax",
+      "entrypoints": [
+        "__tvm_ffi_argmax"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1,
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sampling_argmax_fp16_t_32 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "3706239b5ca15686d8208e008edef25d9da9d0bae525f3f690e27febae9b34a9"
+      },
+      "source_sha256": "3706239b5ca15686d8208e008edef25d9da9d0bae525f3f690e27febae9b34a9",
+      "instantiation_sha256": "fe2f40a2d54c369fa66e64bfe9c9c51c6be2eb8fecb6e5ee817e304d152d9f23"
+    },
+    {
+      "file": "libqvac_grid_jit_sampling_argmax_fp32_t_32_sm120a.so",
+      "sha256": "9967d280c301ce8c04d250c465804943ae9f6ac6f381f3d1d22774aef2d6fba4",
+      "bytes": 139440,
+      "semantic_operation": "sampling_argmax_fp32_t_32",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "operation": "sampling_argmax",
+        "dtype": "Float",
+        "alignment_bytes": "32",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_argmax",
+      "entrypoints": [
+        "__tvm_ffi_argmax"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1,
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sampling_argmax_fp32_t_32 (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "e797538645b9ea9eba6cd801b52aa982f35bf71d335974ec47653571cdbd482a"
+      },
+      "source_sha256": "e797538645b9ea9eba6cd801b52aa982f35bf71d335974ec47653571cdbd482a",
+      "instantiation_sha256": "31bbc0101ef995613e863ebf832c94f74227fdeccb3aace218f1a5aca536744a"
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_14336_5120_4_1_8_true_sm120a.so",
+      "sha256": "7cd99c17593ffdcd5285a69c66e05c6baab7ad79dbcb4eab01eb44f05bf97b0d",
+      "bytes": 110256,
+      "semantic_operation": "sm120_fp8_gemv_14336_5120_4_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "40769fbfd28012d103aec38919e545a2f684e94a7b2c5189bc9a816a7775353d",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_14336_5120_4_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "40769fbfd28012d103aec38919e545a2f684e94a7b2c5189bc9a816a7775353d"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "d16aabcbbbda73ab7e7371ef8015e6194c831ab1744cfa9f10e509055cc64e35",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_16384_5120_4_1_8_true_sm120a.so",
+      "sha256": "73e3e317eb043667bc0812e6fcf900d4ad7ed8363b6ac23bdb978f9715c1c85a",
+      "bytes": 110256,
+      "semantic_operation": "sm120_fp8_gemv_16384_5120_4_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "75c64a1529b3ebbf13f6e8f534b08e50b236b43551d3b5683157d0543e0af43b",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_16384_5120_4_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "75c64a1529b3ebbf13f6e8f534b08e50b236b43551d3b5683157d0543e0af43b"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "1d5651e2b41357cb1e87a51ffee2410e4a7c0ee9f06cb602319e6220b2f6e189",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_5120_3072_1_1_8_true_sm120a.so",
+      "sha256": "dbbe102b0b55094249910a87609d5cd9b9c7a8a48654cf998ac3bb58a64c6f5a",
+      "bytes": 106160,
+      "semantic_operation": "sm120_fp8_gemv_5120_3072_1_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "9b1d5f6a4cb81c166e0f0e97f48608337b1bcdcfe01fb05858900f3183f304f9",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_5120_3072_1_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "9b1d5f6a4cb81c166e0f0e97f48608337b1bcdcfe01fb05858900f3183f304f9"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "96ef5e4e38eeda81547dd83b9621e32cc2df394884dd4369413fe9140dbc488a",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_5120_6144_1_1_8_true_sm120a.so",
+      "sha256": "dc7ededcd13dd2043eb151109ec7fd3c6fcaaece38a9771d8b25cc4bf5f5a81f",
+      "bytes": 106160,
+      "semantic_operation": "sm120_fp8_gemv_5120_6144_1_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "abi_family": "tvm_ffi",
+        "tp_independent": "true"
+      },
+      "source_sha256": "bf411b4f7ab1b9570b87b97206a2b47c95879dda54693a18e5e7d383711c68e4",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_5120_6144_1_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "bf411b4f7ab1b9570b87b97206a2b47c95879dda54693a18e5e7d383711c68e4"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "89766e1bbb8c7d4c16e57c9eb2118b45907a6bcbd28af901b7d5ae052db0715e",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_7168_5120_1_1_8_true_sm120a.so",
+      "sha256": "e0207db917135df2a3e95553ac65d71fc31998c900076a665bdc27d40c2c599d",
+      "bytes": 106160,
+      "semantic_operation": "sm120_fp8_gemv_7168_5120_1_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "8520d50333d8af4ef23d57e394111eb93843e70cf321f0da29ca8250d2ab901f",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_7168_5120_1_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "8520d50333d8af4ef23d57e394111eb93843e70cf321f0da29ca8250d2ab901f"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "377f14daf5aea30c62b4a7e2f9e521720306a3cad0bd4fc25c1524dbcab06fb9",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_sm120_fp8_gemv_8192_5120_2_1_8_true_sm120a.so",
+      "sha256": "1790994875ece639eb5184ebcc1cbcf8b3d6d0a4034726df69c1034afbdc8aa8",
+      "bytes": 106160,
+      "semantic_operation": "sm120_fp8_gemv_8192_5120_2_1_8_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "run",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "e576dae1ca3f2f53ccf62077d810addad87585ef22c137ae84659201bf90d9c6",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module sm120_fp8_gemv_8192_5120_2_1_8_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "e576dae1ca3f2f53ccf62077d810addad87585ef22c137ae84659201bf90d9c6"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_run",
+      "entrypoints": [
+        "__tvm_ffi_run"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "f65dbd349f335c50ffeedbaffd45153aa1f17014d12a98d2b19dbaf606ddcc92",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_speculative_sampling_4_True_sm120a.so",
+      "sha256": "43e8b7593f653cf7172130b20b1d429b6e5712f3ff3887aca8ea5403d070d49b",
+      "bytes": 452288,
+      "semantic_operation": "speculative_sampling_4_True",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "sample",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "ff40a519cf306ef66062889a441c4ae2d1dd9195e0cc8e5fd7975ccd988a7abd",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module speculative_sampling_4_True (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "ff40a519cf306ef66062889a441c4ae2d1dd9195e0cc8e5fd7975ccd988a7abd"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_sample",
+      "entrypoints": [
+        "__tvm_ffi_sample"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "f0328b4ad29425d91f4ef4da56b3e1f62c444d1d194b9de6de48d7c416ecb878",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_jit_speculative_tree_sm120a.so",
+      "sha256": "61bd8ed3deaf9d67c86c2bb39b2399d280aaa387b4ca208de4d0de503075b440",
+      "bytes": 250912,
+      "semantic_operation": "speculative_tree",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "build_tree_kernel_efficient,verify_tree_greedy,reconstruct_indices_from_tree_mask",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "47ec94603b9c9922da18d177f9ffb8ee075051caf2e7379c3deb87acb24188bf",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module speculative_tree (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "47ec94603b9c9922da18d177f9ffb8ee075051caf2e7379c3deb87acb24188bf"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_build_tree_kernel_efficient",
+      "entrypoints": [
+        "__tvm_ffi_build_tree_kernel_efficient",
+        "__tvm_ffi_reconstruct_indices_from_tree_mask",
+        "__tvm_ffi_verify_tree_greedy"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "45ecef253ec2f997ee7230d8a6f9c0473aa361a05176882d04889de6bf03c926",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    },
+    {
+      "file": "libqvac_grid_store_kvcache_bf16_row512_sm120a.so",
+      "sha256": "3bfcc3f70cfea90d64244a40675612c02f67fd541f27ea68f07fe6bf6cf4d385",
+      "bytes": 135152,
+      "semantic_operation": "kvcache_512_512_32_true",
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "sm_target": "sm120",
+      "dtype": "any",
+      "tensor_parallel_size": 1,
+      "forward_mode": "any",
+      "selectors": {
+        "wrappers": "store_cache",
+        "tp_independent": "true",
+        "abi_family": "tvm_ffi"
+      },
+      "source_sha256": "eb5d899ecdb98660f7f89fe304583c524f57245b9c350595782e9ce385a68862",
+      "provenance": {
+        "producer": "cmake/QvacGridTvmFfiModules.cmake",
+        "component": "tvm-ffi module kvcache_512_512_32_true (sm120a)",
+        "cuda_compiler": "NVIDIA release 13.3, V13.3.73",
+        "cxx_compiler": "GNU 15.2.0",
+        "dependencies": {
+          "apache_tvm_ffi": "0.1.11",
+          "sglang": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+        },
+        "kernel_sources_sha256": "eb5d899ecdb98660f7f89fe304583c524f57245b9c350595782e9ce385a68862"
+      },
+      "abi_kind": "tvm_ffi_safe_call",
+      "symbol": "__tvm_ffi_store_cache",
+      "entrypoints": [
+        "__tvm_ffi_store_cache"
+      ],
+      "argument_layout": [
+        "tvm_ffi_packed"
+      ],
+      "grid_rule": "module",
+      "block_rule": "module",
+      "workspace_rule": "caller",
+      "instantiation_sha256": "e72a8f1b866f1a232c91909dc693b68d62a8313de5e13e00e1dffd055fa18125",
+      "instantiation_arguments": [],
+      "threads_per_block": 0,
+      "cluster_size": 1
+    }
+  ],
+  "data_files": [
+    {
+      "name": "fp4_gemm_policy",
+      "file": "fp4_gemm_policy.json",
+      "sha256": "8b9b0fe01be9eaf5c845ad217548f1430c9c794d3af2a4c6a42feb595f2e308b",
+      "bytes": 8513
+    },
+    {
+      "name": "serving",
+      "file": "serving.json",
+      "sha256": "85b8267b9a8bd5c36dd8d23c2c81fb52fd3936dfd6254aaf64e40ac9770aeac1",
+      "bytes": 1241
+    },
+    {
+      "name": "tuning",
+      "file": "tuning.json",
+      "sha256": "35bdfaf8de670377f050dc5ce7242a9e92f59abd3e51a9412fba68f1ecd03be7",
+      "bytes": 25032
+    },
+    {
+      "name": "triton_call_abis",
+      "file": "triton_call_abis.json",
+      "sha256": "315a76e445b7c265cc59dc53c00f57a3926e0b71c06f9b8f51f49e2d3ed26b9b",
+      "bytes": 487
+    }
+  ],
+  "triton_runtime_compile": true,
+  "flashinfer_modules": [
+    {
+      "operation": "batch_prefill_bf16_e4m3_hd256",
+      "recipe_sha256": "61c242a3065e399fe45c203894be69d8a3f68e1334b62dbbe2520a8861698315",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run",
+        "__tvm_ffi_workspace_size"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "batch_prefill_bf16_bf16_hd256",
+      "recipe_sha256": "57517e7b68ca52d71362b65a9726162d3aa8b03b593c415eada3fef51b6cf079",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_paged_run",
+        "__tvm_ffi_plan",
+        "__tvm_ffi_ragged_run",
+        "__tvm_ffi_workspace_size"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "fp4_gemm_cutlass_sm120",
+      "recipe_sha256": "82bdc869d19809ef1cd84c8647ea57a48619365ee96462397bfade222f6c4347",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_fp4_gemm",
+        "__tvm_ffi_fp4_gemm_tactic_num"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "fp4_quantization_120f",
+      "recipe_sha256": "77931d9982e67259929568894449dfe84d5fad895accc8cd8af3189d7311e9c2",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_block_scale_interleave_reverse_sm100",
+        "__tvm_ffi_block_scale_interleave_sm100",
+        "__tvm_ffi_e2m1_and_ufp8sf_scale_to_float_sm100",
+        "__tvm_ffi_fp4_batched_quantize",
+        "__tvm_ffi_fp4_quantize",
+        "__tvm_ffi_mxfp4_dequantize_host",
+        "__tvm_ffi_nvfp4_quant_and_per_token_scale",
+        "__tvm_ffi_silu_and_mul_scaled_nvfp4_experts_quantize"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "gemm",
+      "recipe_sha256": "c777ee35863e62c37e3741ead3eca3a2ec59f278fecf15a08d8e039b3ed447bc",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_bmm_fp8",
+        "__tvm_ffi_bmm_fp8_get_algos",
+        "__tvm_ffi_bmm_fp8_run_with_algo",
+        "__tvm_ffi_cutlass_segment_gemm"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "sampling",
+      "recipe_sha256": "4ffacaa50daceff4cb2731cd27ea17c7fd0aa04c10c17abf2780da3bfa4a62bb",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_chain_speculative_sampling",
+        "__tvm_ffi_min_p_sampling_from_probs",
+        "__tvm_ffi_sampling_from_logits",
+        "__tvm_ffi_sampling_from_probs",
+        "__tvm_ffi_softmax",
+        "__tvm_ffi_top_k_mask_logits",
+        "__tvm_ffi_top_k_renorm_probs",
+        "__tvm_ffi_top_k_sampling_from_probs",
+        "__tvm_ffi_top_k_top_p_sampling_from_probs",
+        "__tvm_ffi_top_p_renorm_probs",
+        "__tvm_ffi_top_p_sampling_from_probs"
+      ],
+      "selectors": {
+        "rng_offset": "pre_increment"
+      }
+    },
+    {
+      "operation": "quantization",
+      "recipe_sha256": "03268d49138fd6ea4d6619d8369546542ecfb0d9557e3728bcf7e13fbb6ecac0",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_packbits",
+        "__tvm_ffi_segment_packbits"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "trtllm_comm",
+      "recipe_sha256": "531c875be1debcc4418f895cc8bd7906fd1611a7b0ee8101f6ee4c155bbdf263",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_trtllm_allreduce_fusion",
+        "__tvm_ffi_trtllm_custom_all_reduce",
+        "__tvm_ffi_trtllm_lamport_initialize",
+        "__tvm_ffi_trtllm_lamport_initialize_all",
+        "__tvm_ffi_trtllm_moe_allreduce_fusion",
+        "__tvm_ffi_trtllm_moe_finalize_allreduce_fusion"
+      ],
+      "selectors": {
+        "world_sizes": "2,4,6,8,16",
+        "element_alignment": "8"
+      }
+    },
+    {
+      "operation": "flashinfer_globaltimer",
+      "recipe_sha256": "1dda85e6d3ce324d0fee90efa83b1348f23c30e4795b862eb7cd5468c0637c4b",
+      "abi_kind": "cuda_driver",
+      "entrypoints": [
+        "_get_globaltimer_timestamp"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "topk",
+      "recipe_sha256": "e3efddfb56d1eef251e03b73915c38c5b64950e1cc6ac58158bd1ac98512348b",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_radix_topk_ragged_transform",
+        "__tvm_ffi_can_implement_filtered_topk",
+        "__tvm_ffi_radix_topk"
+      ],
+      "selectors": {}
+    },
+    {
+      "operation": "cascade",
+      "recipe_sha256": "f869f8ee1888b17a3de3cda8ecfe5a404eea030fbdb256c5a8cf714b6bcba855",
+      "abi_kind": "tvm_ffi_safe_call",
+      "entrypoints": [
+        "__tvm_ffi_merge_state"
+      ],
+      "selectors": {}
+    }
+  ],
+  "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "preparation_only": false,
+  "reference_data_revisions": {
+    "tuning.json": {
+      "flashinfer": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+      "triton": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+    },
+    "fp4_gemm_policy.json": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+  },
+  "qualification_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+}

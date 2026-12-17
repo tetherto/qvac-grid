@@ -1,0 +1,39 @@
+# Python environment of the build and of the server's compile sidecar.
+#
+# torch, apache-tvm-ffi, nvidia-nccl-cu13 and xgrammar supply the headers and
+# shared libraries the server links. Triton, TileLang, CuTe DSL (with
+# flash-attn-4), flashinfer_python and sgl-deep-gemm are what the compile
+# sidecar compiles kernels with at run time, in its own process; the server
+# never imports any Python package.
+#
+# Every entry is a released package version and can be bumped on its own.
+# Versions match python/pyproject.toml of the SGLang commit pinned in
+# cmake/QvacGridDependencies.cmake, as resolved in its reference environment.
+# The kernel sources come from that commit, not from a Python package.
+#
+# The image installs docker/requirements-build.lock, which pins every
+# transitive dependency with its SHA-256 (pip --require-hashes). After changing
+# this file, regenerate the lock for the image's platform (Python 3.12, x86_64,
+# glibc 2.39); unsafe-best-match makes uv choose across both indexes as pip does:
+#   uv pip compile --generate-hashes --no-header --emit-index-url \
+#     --python-version 3.12 --python-platform x86_64-manylinux_2_39 \
+#     --index-url https://download.pytorch.org/whl/cu130 \
+#     --extra-index-url https://pypi.org/simple \
+#     --index-strategy unsafe-best-match \
+#     docker/requirements-build.txt -o docker/requirements-build.lock
+torch==2.14.1
+triton==3.8.0
+tilelang==0.1.12
+nvidia-cutlass-dsl[cu13]==4.8.0
+flash-attn-4==4.0.0b37
+quack-kernels==0.6.5
+apache-tvm-ffi==0.1.11
+flashinfer_python[cu13]==0.7.4
+sgl-deep-gemm==0.2.8
+nvidia-mathdx==25.6.0
+nvidia-nccl-cu13==2.30.7
+xgrammar==0.2.7
+sgl-flash-mla==1.0.5
+sglang-kernel==0.4.11
+sgl-fa3==0.1.0 ; sys_platform == "linux" and platform_machine == "x86_64"
+humming-kernels[cu13]==0.1.18

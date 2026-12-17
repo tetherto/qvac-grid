@@ -1,0 +1,447 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "base_manifest_sha256": "d5b4ef89d915aae4fe93fcded85ce82d8383fa052b446bf80234218a698205b6",
+  "sections": {
+    "triton": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+    "provenance": "390acf84e31d3b63dac64e021911d94770e55a8c",
+    "unquantized_moe": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d"
+  },
+  "inputs": [
+    {
+      "name": "tuning-run26-glm-kda",
+      "identity": {
+        "upstream": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "source": {
+          "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+          "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+          "files": 12540
+        },
+        "conv_width": 4,
+        "large_batches": false,
+        "single_token_batches": false,
+        "shapes": [
+          [
+            2,
+            64,
+            64
+          ],
+          [
+            4,
+            128,
+            128
+          ],
+          [
+            16,
+            128,
+            128
+          ],
+          [
+            2,
+            256,
+            64
+          ],
+          [
+            8,
+            128,
+            128
+          ]
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "source_sha256": {
+          "python/sglang/kernels/ops/attention/fla/kda.py": "559c56d23c66b3ac6a6a0442fa2f77399356b95c990859a35457a6c6da3605a3",
+          "python/sglang/srt/layers/attention/linear/kernels/kda_triton.py": "d50876fd946d0098d14f2c3e926f87fa529a2f9b2fa56cb1ff65576359e4d1d7"
+        },
+        "fixture_sha256": "23385fbbf3fd279212f5ad43a6244996c0feda1be6163686d3b71f7e87597163"
+      },
+      "stamp": {
+        "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/kernels/ops/attention/fla/kda.py",
+        "source_sha256": "559c56d23c66b3ac6a6a0442fa2f77399356b95c990859a35457a6c6da3605a3",
+        "function": "chunk_kda",
+        "shapes": {
+          "shapes": [
+            [
+              2,
+              64,
+              64
+            ],
+            [
+              4,
+              128,
+              128
+            ],
+            [
+              16,
+              128,
+              128
+            ],
+            [
+              2,
+              256,
+              64
+            ],
+            [
+              8,
+              128,
+              128
+            ]
+          ]
+        },
+        "versions": {
+          "torch": "2.14.1",
+          "triton": "3.8.0",
+          "flashinfer-python": "0.7.4",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cudnn-cu13": "9.24.0.43",
+          "nvidia-cublas": "13.1.1.3",
+          "sgl-deep-gemm": "0.2.8"
+        },
+        "cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "capability": [
+          9,
+          0
+        ],
+        "driver": [
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08"
+        ]
+      },
+      "files": [
+        {
+          "file": "capture.jsonl",
+          "sha256": "2ee58b887764e2918e35e9674c836cf8eb287664f9983ba65e305ab541d5b6ab",
+          "bytes": 720006
+        },
+        {
+          "file": "cases.json",
+          "sha256": "28147a0e6319a0358bdce2b085447c0770c8b02678deb473b3346a38841a6f5d",
+          "bytes": 134739
+        },
+        {
+          "file": "command.json",
+          "sha256": "ad9fa8ac1685da7706eeaa8780ffda0656e0016d8f7d20413658f85df7053180",
+          "bytes": 1090
+        },
+        {
+          "file": "identity.json",
+          "sha256": "a9ce432ce319cc7a39fea2687e5185df57d1d36e615835ecb617a96c346f4644",
+          "bytes": 990
+        },
+        {
+          "file": "reference.json",
+          "sha256": "b1e6d9722d8df96b1ccef0725c0eccdc9e680e71f2b8ed19d72e304381e1af0d",
+          "bytes": 1028
+        }
+      ]
+    },
+    {
+      "name": "tuning-run26-large-glm-kda",
+      "identity": {
+        "upstream": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "source": {
+          "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+          "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca",
+          "files": 12540
+        },
+        "conv_width": 4,
+        "large_batches": true,
+        "single_token_batches": false,
+        "shapes": [
+          [
+            16,
+            128,
+            128
+          ],
+          [
+            8,
+            128,
+            128
+          ]
+        ],
+        "torch": "2.14.1+cu130",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "source_sha256": {
+          "python/sglang/kernels/ops/attention/fla/kda.py": "559c56d23c66b3ac6a6a0442fa2f77399356b95c990859a35457a6c6da3605a3",
+          "python/sglang/srt/layers/attention/linear/kernels/kda_triton.py": "d50876fd946d0098d14f2c3e926f87fa529a2f9b2fa56cb1ff65576359e4d1d7"
+        },
+        "fixture_sha256": "354fc2fd82378fb080b7473d444bb4a47075a2c53bddc49cc2844bf4da8b2078"
+      },
+      "stamp": {
+        "source_file": "<work>/bumpprep/sglang-999a6fa3d/python/sglang/kernels/ops/attention/fla/kda.py",
+        "source_sha256": "559c56d23c66b3ac6a6a0442fa2f77399356b95c990859a35457a6c6da3605a3",
+        "function": "chunk_kda",
+        "shapes": {
+          "shapes": [
+            [
+              16,
+              128,
+              128
+            ],
+            [
+              8,
+              128,
+              128
+            ]
+          ]
+        },
+        "versions": {
+          "torch": "2.14.1",
+          "triton": "3.8.0",
+          "flashinfer-python": "0.7.4",
+          "nvidia-cutlass-dsl": "4.8.0",
+          "nvidia-cudnn-cu13": "9.24.0.43",
+          "nvidia-cublas": "13.1.1.3",
+          "sgl-deep-gemm": "0.2.8"
+        },
+        "cuda": "13.0",
+        "gpu": "NVIDIA H100 80GB HBM3",
+        "capability": [
+          9,
+          0
+        ],
+        "driver": [
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08",
+          "580.105.08"
+        ]
+      },
+      "files": [
+        {
+          "file": "capture.jsonl",
+          "sha256": "a9ac28217683910745d01a50dd5be9b8ca58b6d424122c16e90f3d6ef998e619",
+          "bytes": 342479
+        },
+        {
+          "file": "cases.json",
+          "sha256": "b6bba319ad6fb8b49dd24151e24dcfaa4a8f9d90714fbab0c0a12d8821dfc14c",
+          "bytes": 47225
+        },
+        {
+          "file": "command.json",
+          "sha256": "3451a04fe6e9de1dff7feb00ab76565f131ac0b069db60a661a0ac2a2fba9592",
+          "bytes": 1042
+        },
+        {
+          "file": "identity.json",
+          "sha256": "7caba7263377c909fe5eb9fa0bc9fbb428ba4b008cfa95cc699570b878c2a55f",
+          "bytes": 863
+        },
+        {
+          "file": "reference.json",
+          "sha256": "e7b662532040b7abb9c933edfe6f0fe4c8043846ada45a42c4c7a73bce321cdc",
+          "bytes": 872
+        }
+      ]
+    }
+  ],
+  "selected": [
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        4,
+        128,
+        128,
+        64,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        8,
+        128,
+        128,
+        64,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "_recompute_w_u_fwd_kernel",
+      "key": [
+        16,
+        128,
+        128,
+        64,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_gla_fwd_kernel_o",
+      "key": [
+        64,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        2,
+        64,
+        16,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        2,
+        256,
+        16,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        4,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        8,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        8,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        16,
+        128,
+        16,
+        0,
+        0,
+        0
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+      "key": [
+        16,
+        128,
+        16,
+        128,
+        1,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_sub_chunk",
+      "key": [
+        64,
+        16
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+      "key": [
+        128,
+        16
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        2,
+        64,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        2,
+        256,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        4,
+        128,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-glm-kda"
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        8,
+        128,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    },
+    {
+      "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+      "key": [
+        16,
+        128,
+        64,
+        1,
+        1
+      ],
+      "source": "tuning-run26-large-glm-kda"
+    }
+  ]
+}

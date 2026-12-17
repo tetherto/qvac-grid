@@ -1,0 +1,170 @@
+{
+  "upstream_revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "preparation_only": true,
+  "cells": [
+    {
+      "cell": "recordings-run21-qwen3_5-tp1",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "1690ab97d3436e3bf25327b13ecf0b27a3f62bd2dc0785a798f433607e7b2e21",
+      "receipt_sha256": "9d5fdc9771a7ed1a3b3d34f3ec32102693999304a57c71ecc58f688a5fb72b6a",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "7ad1ba7ede7d13cd360efe303fd92ac9cf429b4f204539669abb4bba2f78a95f"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+            "key": [
+              48,
+              16,
+              128,
+              16,
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cell": "recordings-run21-qwen3_5-tp2",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "c7a3610511cdb0e2ed530ba3129da3e363c114403a67d6ce5a3500aa26a98d5d",
+      "receipt_sha256": "7bd1ea6b18e634aee3bd58e371e73bfeec75a0fc3f8e35b72a9f5201edede162",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "5ab1b58a6db57b1551fd1b8f3f8880fcbe44665610518b18bb4d5cb9cb644336"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+            "key": [
+              24,
+              8,
+              128,
+              16,
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cell": "recordings-run21-qwen3_5_nextn-tp1",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "8931620a8e50837ad84cbc57c1dee348f8deb32277cbeb83664c546db57d47d1",
+      "receipt_sha256": "238987d52c5c629989af8d2c9b52619ad7e9c2058dbe90b6e58282db5aea2a7a",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "7ad1ba7ede7d13cd360efe303fd92ac9cf429b4f204539669abb4bba2f78a95f"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+            "key": [
+              48,
+              16,
+              128,
+              16,
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cell": "recordings-run21-qwen3_5_nextn-tp2",
+      "source": {
+        "files": 12540,
+        "revision": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+        "tree_sha256": "26198edc3649974dfa36b11a2df38b02f264a8ee4bd542e11422a2f753eb77ca"
+      },
+      "identity_sha256": "7f02b3a0c5bb4445729911a8c982cec7edc3f124a485483b5f308173b6417445",
+      "receipt_sha256": "b1c8268a0932bd78aec9a549bccbf0ba5f57bc3858d89837a1a17fcf2a62d0e5",
+      "inputs": [
+        {
+          "file": "triton_tuning.json",
+          "sha256": "5ab1b58a6db57b1551fd1b8f3f8880fcbe44665610518b18bb4d5cb9cb644336"
+        }
+      ],
+      "tuning": {
+        "triton": [
+          {
+            "kernel": "chunk_gated_delta_rule_fwd_kkt_solve_kernel",
+            "key": [
+              24,
+              8,
+              128,
+              16,
+              "torch.bfloat16",
+              "torch.float32",
+              "torch.float32",
+              "torch.bfloat16",
+              "torch.int32",
+              "torch.int32"
+            ],
+            "config": {
+              "BK": 64,
+              "num_warps": 1,
+              "num_stages": 3,
+              "num_ctas": 1
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

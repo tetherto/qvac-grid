@@ -1,0 +1,2366 @@
+{
+  "entries": [
+    {
+      "aot_manifest_id": "",
+      "architecture": "AfmoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "79387c6e7448bc70ea61086ecbd0226c11f6cd7c669495b800a233047b8edcfe",
+      "upstream_module": "sglang.srt.models.afmoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ApertusForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "8e9cd0b5f99e704007dffd47facb0cf3861fa0d624378a270815735539c03841",
+      "upstream_module": "sglang.srt.models.apertus"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ArceeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "274bae56df28ba46271084a323ebe2fb5b0908cf293aef9b7e6a4cfce770770c",
+      "upstream_module": "sglang.srt.models.arcee"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BaichuanForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "bc44ad2dda70fd630d6d03e3ca28150cb9c9ec173f3820e46aa7345e19085ffb",
+      "upstream_module": "sglang.srt.models.baichuan"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMM2NativeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e17ee27384601f1b666cee40c95bba6355e578b47b36ea792af8d4ca8d309d9f",
+      "upstream_module": "sglang.srt.models.bailing_mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMMNativeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e17ee27384601f1b666cee40c95bba6355e578b47b36ea792af8d4ca8d309d9f",
+      "upstream_module": "sglang.srt.models.bailing_mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0c6e92481c6f8e4d281db3fc6184495fce135a71dbd45b48c1e05726ead55003",
+      "upstream_module": "sglang.srt.models.bailing_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0c6e92481c6f8e4d281db3fc6184495fce135a71dbd45b48c1e05726ead55003",
+      "upstream_module": "sglang.srt.models.bailing_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "14c73d77752baf13c8b42ec9e17dedb3e25ba3283488ee69090c7f1d450725e0",
+      "upstream_module": "sglang.srt.models.bailing_moe_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeV2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0c6e92481c6f8e4d281db3fc6184495fce135a71dbd45b48c1e05726ead55003",
+      "upstream_module": "sglang.srt.models.bailing_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeV2_5ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0b847ed6d25a897130cae4fb94479e57e4cb23d5b6d6497692992d2ff1fe6cb6",
+      "upstream_module": "sglang.srt.models.bailing_moe_linear"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeV3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a4b84e3e6980cd69d59b21b9fdcbb53076a484aaccd703ee5f36cc33be549caa",
+      "upstream_module": "sglang.srt.models.bailing_moe_v3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BailingMoeV3VLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "12df9c6047b0a74b1ca4e8e4cae5d6e02ba1d6a5fef59d58ee3f766cfe9b530f",
+      "upstream_module": "sglang.srt.models.bailing_mm_v3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BeamForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "de61f961d6e91e60cdbac67724677d258fbd40956d2b1b57ae3d0cda303d51b1",
+      "upstream_module": "sglang.srt.models.beam"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BertForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "dd30d17991df526dee4640eb0b1afd1167d8db9ea4aada217e8103bb2451be80",
+      "upstream_module": "sglang.srt.models.bert"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "BertModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "dd30d17991df526dee4640eb0b1afd1167d8db9ea4aada217e8103bb2451be80",
+      "upstream_module": "sglang.srt.models.bert"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "CLIPModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "6e80790717b61d669d9d080e5d0f35562bb6b64612f44d48a0c1c61385401593",
+      "upstream_module": "sglang.srt.models.clip"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ChatGLMModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "2cf9c954647d1ced705b351b43532f0d4abe0ac93417152798b16b8746f51de6",
+      "upstream_module": "sglang.srt.models.chatglm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Cohere2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "60c9e52d94d0f0476fd8b4ffd3c6e1858ef1a6586df1a9be03ba10fa37e37a45",
+      "upstream_module": "sglang.srt.models.commandr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Cohere2MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f32225c6936ab858c8f259bb4f932707d3dfd66452918648470f3e32b589bddc",
+      "upstream_module": "sglang.srt.models.cohere2_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Cohere2VisionForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "13c4c456735fcaa149b8c1c29d87483c56f2691d7e48bbaaed5589e0eae72540",
+      "upstream_module": "sglang.srt.models.cohere2_vision"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "CohereForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "60c9e52d94d0f0476fd8b4ffd3c6e1858ef1a6586df1a9be03ba10fa37e37a45",
+      "upstream_module": "sglang.srt.models.commandr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Contriever",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "dd30d17991df526dee4640eb0b1afd1167d8db9ea4aada217e8103bb2451be80",
+      "upstream_module": "sglang.srt.models.bert"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Cosmos3EdgeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "602d95d3120803449a01a6439ac9d90588bec9b5260a1d483acafd052702fb59",
+      "upstream_module": "sglang.srt.models.cosmos3_edge"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Cosmos3ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f2a20509700c9db858ced7c3dc69ed34da586f64bd3f3e319ae5b3eea3d45dbc",
+      "upstream_module": "sglang.srt.models.cosmos3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DFlash2BeamDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DFlash2DraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DFlashDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DFlashLagunaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DSparkDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7b865b571c645b047cd95dcb2666fe3da5e6e416dd78890645af681fee7d252f",
+      "upstream_module": "sglang.srt.models.dspark"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DSparkMiniMaxDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e5466c6da9c297d942492280a1215851e7dfefd72982118e791f487c954b4ac8",
+      "upstream_module": "sglang.srt.models.dspark_minimax"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DbrxForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a365b3a1daa4c372c1b2a328f1699b9a4ccb841e0a519a35be4cb5923702174e",
+      "upstream_module": "sglang.srt.models.dbrx"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeciLMForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "958584113d76fae87f4090f55dd61a589539eb6832178fa7fc95b2ef55a35527",
+      "upstream_module": "sglang.srt.models.nemotron_nas"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5fb25ab76a301b774f67e6d15a807dc3a1d9f514c927699dfe89abbd0d6028c4",
+      "upstream_module": "sglang.srt.models.deepseek"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekOCRForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e2bb93c113a8ca3fcf103cde9661adb3dc7f0e7f33bbd70ab64af16b1a6a8876",
+      "upstream_module": "sglang.srt.models.deepseek_ocr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekV2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3a97bafc50028c2a20dd34334862405fa1b775a48c34526c2cdec9950ba4f182",
+      "upstream_module": "sglang.srt.models.deepseek_v2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekV32ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3a97bafc50028c2a20dd34334862405fa1b775a48c34526c2cdec9950ba4f182",
+      "upstream_module": "sglang.srt.models.deepseek_v2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekV3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3a97bafc50028c2a20dd34334862405fa1b775a48c34526c2cdec9950ba4f182",
+      "upstream_module": "sglang.srt.models.deepseek_v2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekV3ForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "67b0ec8b8f43818428253601c4c0b90a3e9e4002b96d81961541737e222c85f6",
+      "upstream_module": "sglang.srt.models.deepseek_nextn"
+    },
+    {
+      "aot_manifest_id": "deepseek-v41-sm90-tp8-999a6fa3d",
+      "aot_manifest_ids": [
+        "deepseek-v41-sm103-tp4-390acf84e",
+        "deepseek-v41-sm103-tp8-390acf84e"
+      ],
+      "architecture": "DeepseekV41ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "complete",
+      "source_sha256": "e0c2cd7a41a494bb7761aa8d6a3d711d9524eea73121c443a90972543826b04f",
+      "upstream_module": "sglang.srt.models.deepseek_v4"
+    },
+    {
+      "aot_manifest_id": "deepseek-v4-flash-sm90-tp4-upstream-cache-v4",
+      "architecture": "DeepseekV4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "complete",
+      "source_sha256": "e0c2cd7a41a494bb7761aa8d6a3d711d9524eea73121c443a90972543826b04f",
+      "upstream_module": "sglang.srt.models.deepseek_v4"
+    },
+    {
+      "aot_manifest_id": "deepseek-v4-flash-sm90-tp4-upstream-cache-v4",
+      "architecture": "DeepseekV4ForCausalLMDSpark",
+      "capability": "text_generation",
+      "native_status": "complete",
+      "source_sha256": "31a70c79221c416cf597ca6f0de5591838bf805a070a46a1742d9a16dfa7a05d",
+      "upstream_module": "sglang.srt.models.deepseek_v4_dspark"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekV4ForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b4db90fa1067841d67d29843b3e609e60c9d3665f3eed6d44f117b9b32acd8f7",
+      "upstream_module": "sglang.srt.models.deepseek_v4_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DeepseekVL2ForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c25625c2b56a6add244c26dc652641ccf5a02f0ad014d41bf1e9bacb55c577ce",
+      "upstream_module": "sglang.srt.models.deepseek_vl2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DiffusionGemmaForBlockDiffusion",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e412b49079f0b440251032a84373407eb21a1a2e01ff9f1ed8892dc5f72559fd",
+      "upstream_module": "sglang.srt.models.gemma4_diffusion"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Dots3NoteForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "29ea533ebff8c22e4e712ecf46fda7835c6015627f5bf90f32b59c13f59346ac",
+      "upstream_module": "sglang.srt.models.dots3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Dots3NoteForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b1c65a2b788c0451c89259991778765b59174653fb7ca923ee5e630546053b1c",
+      "upstream_module": "sglang.srt.models.dots3_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DotsOCRForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "9c109003ae7812e8d9100dccf40d325597ac45909ccad6d1d4233fa4099d22a8",
+      "upstream_module": "sglang.srt.models.dots_ocr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "DotsVLMForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "083ba246cbe5a766b01ac76993e96777afcdad214d970fd2173af7c74f81e10a",
+      "upstream_module": "sglang.srt.models.dots_vlm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Eagle3DeepseekV2ForCausalLM",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1dfab78fdcbf5509560af9782a659b9e0d2d036ae9bc668282a47f12e4ee5ba6",
+      "upstream_module": "sglang.srt.models.kimi_k25_eagle3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "EmbeddingGemma2Model",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "479023ab8b3fece66db9c045bf6d57217e703276f64021566a419ada2d54d314",
+      "upstream_module": "sglang.srt.models.embedding_gemma2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "EmbeddingGemmaModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "970c30da643df746210f91d2c9117a4e739691e242c1637f060851233370cc17",
+      "upstream_module": "sglang.srt.models.gemma3_causal"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Ernie4_5_ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7a34cc581468f463672b3727f79757119c13eeac7b82555e929a8a4e95187b02",
+      "upstream_module": "sglang.srt.models.ernie4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Ernie4_5_MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7a34cc581468f463672b3727f79757119c13eeac7b82555e929a8a4e95187b02",
+      "upstream_module": "sglang.srt.models.ernie4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Ernie4_5_MoeForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d8cdb5f7ec613ac2b532d0a27b38fa611e5c09ee8b47f45f58dfa13e8887dcc0",
+      "upstream_module": "sglang.srt.models.ernie4_eagle"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Ernie4_5_VLMoeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "fa1153263fa0b1bcdf704ad1ed38e29c4398f978c67230371053317fb940210b",
+      "upstream_module": "sglang.srt.models.ernie45_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Exaone4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ca013162971d4f88cda67e62a3b9ea673f0a645c411fa5122130f2a206bcfb8c",
+      "upstream_module": "sglang.srt.models.exaone4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ExaoneForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "331845a989ba0bd1018778a4e5a16b07987fbf18d143082b40e956216747609c",
+      "upstream_module": "sglang.srt.models.exaone"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ExaoneMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a5072bd2efe3e3d3b9c55d8d1f1e3e563a6f606538560eb63bab7183e7c0ff00",
+      "upstream_module": "sglang.srt.models.exaone_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ExaoneMoEForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "bdf8261fff93951842e3e4457ee9657270312b2d2220c8da653f7701dc3ea157",
+      "upstream_module": "sglang.srt.models.exaone_moe_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ExaoneMoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a5072bd2efe3e3d3b9c55d8d1f1e3e563a6f606538560eb63bab7183e7c0ff00",
+      "upstream_module": "sglang.srt.models.exaone_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "FalconH1ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "2d85052ba3c23929aa73916bb167b498b65213ca0e9a7e1a9be6a09a61c9c3d9",
+      "upstream_module": "sglang.srt.models.falcon_h1"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "FalconMambaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3c768c2779076f3105e6332d93e7dcd03e9cfd441a557d8a7d18e00b0178f79f",
+      "upstream_module": "sglang.srt.models.falcon_mamba"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "FlintForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "007b5ba374ee660c0b87f229e9dcd08b9069a798ddb98f43ced89cf7c3e406e3",
+      "upstream_module": "sglang.srt.models.flint"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GPT2LMHeadModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "252d5d2766a73779d221a8752672e05aa8eb84861aeb976fe2012cd0e1f1ff4d",
+      "upstream_module": "sglang.srt.models.gpt2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GPTBigCodeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a7b241f03679d4cedb01e148063160e1cbe71a464479ec46ea14b074490f5dde",
+      "upstream_module": "sglang.srt.models.gpt_bigcode"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GPTJForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "98fbf512166d0170f0296fec5f3f9905b9c6f6b480454d23db698778fd32dd63",
+      "upstream_module": "sglang.srt.models.gpt_j"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0ad88f49f6937dd1a747cf1be2ca61d999aa17d67cc2d90982193caf379b2983",
+      "upstream_module": "sglang.srt.models.gemma2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma2ForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "1a608f9da2dc008c896c9a48dead5d533b15cf914f39494add02ec050b0aee4b",
+      "upstream_module": "sglang.srt.models.gemma2_reward"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "970c30da643df746210f91d2c9117a4e739691e242c1637f060851233370cc17",
+      "upstream_module": "sglang.srt.models.gemma3_causal"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma3ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c3c19fad2ae8788d36da2f57658ada6480f7a4c8592c6bfc3dc851b3dc2c733c",
+      "upstream_module": "sglang.srt.models.gemma3_mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma3nForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3464a0e8cad32dc8ac864be53a7b33eec31983dc58f913b159dd51dad56370cf",
+      "upstream_module": "sglang.srt.models.gemma3n_causal"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma3nForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3d2420cad2ad3d5809dbb64523ebeba321118d063c97f63f6bd90832a04b0c8d",
+      "upstream_module": "sglang.srt.models.gemma3n_mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma4AssistantForCausalLM",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6340772de65d0d49d6803f39512bebb4760c0247e051ada149ac2962ed08dc97",
+      "upstream_module": "sglang.srt.models.gemma4_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "2dc2d92706ceb01240a553248b2776983b25c6241de787c9d3b44d4b5abd4c1f",
+      "upstream_module": "sglang.srt.models.gemma4_causal"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma4ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e6d4dc6007661357f329aef777147a7a05b569f062007b41fd63a8d64cd7d186",
+      "upstream_module": "sglang.srt.models.gemma4_mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma4UnifiedAssistantForCausalLM",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6340772de65d0d49d6803f39512bebb4760c0247e051ada149ac2962ed08dc97",
+      "upstream_module": "sglang.srt.models.gemma4_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Gemma4UnifiedForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7dfd6f88a4247fa060116d2efe2043151dc3718478c455b155eaa9ee7d4b5d02",
+      "upstream_module": "sglang.srt.models.gemma4_unified"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GemmaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "8a504d5289c73e737a49ac94af2089072c6af13101d0eee710af1ca37e93c475",
+      "upstream_module": "sglang.srt.models.gemma"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GigaChat35ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b04ccd60cfa9fdf26174472670500c4ef8eb499b00908000f58471eb230e8ce8",
+      "upstream_module": "sglang.srt.models.gigachat35"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GigaChat35ForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "bd5d2173a5b44f39392df5bbad6e2a4bbb382ea5d04670fee66b415f1eeb3fc9",
+      "upstream_module": "sglang.srt.models.gigachat35_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6d57485ad8602d9fbab7de1db0e3ae321f1ab484a2fc642e46ab95e9f9edc778",
+      "upstream_module": "sglang.srt.models.glm4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "02fd3867e2cfe4ac447773080859bb74c30dcddeaab69fc55eb9c8d1fa399b57",
+      "upstream_module": "sglang.srt.models.glm4_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4MoeForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b9dfb9f708e9cc236c688e6fb8e8b30bb0780221b1d828db27bbeb5f58b49438",
+      "upstream_module": "sglang.srt.models.glm4_moe_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4MoeLiteForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "09d291d02fd50e88edae923e095123218385ce0e472d69e913c2197d23fae7ce",
+      "upstream_module": "sglang.srt.models.glm4_moe_lite"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4MoeLiteForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e239856699fa840d0add2ea9c6f9d1e632bf494f9ca79c3a07c92df3bd19ffb2",
+      "upstream_module": "sglang.srt.models.glm4_moe_lite_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4vForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ce2bea8d428339590908ed2911cbfb92805341d5a60a6717d05698a6268dc530",
+      "upstream_module": "sglang.srt.models.glm4v"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm4vMoeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ac4335cd6008ce4653a58fb81b0385f9ba6339ddce987c0798358a7c1739ebac",
+      "upstream_module": "sglang.srt.models.glm4v_moe"
+    },
+    {
+      "aot_manifest_id": "glm5_next_moe_component_sm90",
+      "aot_manifest_ids": [
+        "glm5_next_sm103"
+      ],
+      "architecture": "Glm5NextForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "complete",
+      "source_sha256": "8bcf5ca5d9d1035d833e54cd1c8a6e9c797a46c92dc2f21f9f5f9c502bab40d9",
+      "upstream_module": "sglang.srt.models.glm5_next"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Glm5NextForConditionalGenerationNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3fad675ff95cbb7bbe5ff6e4bcf549e18a430e1ce7d0a06da003e0c1fac587c2",
+      "upstream_module": "sglang.srt.models.glm5_next_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GlmAsrForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "44bc6c1a594bc03827b5812835bb5c8672f787c52b718b96b654021e71d4ebfa",
+      "upstream_module": "sglang.srt.models.glmasr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GlmImageForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d72ca8f379a5c0873dc35f6495c61a994d80a4d145a7a28a2145f196bfc31805",
+      "upstream_module": "sglang.srt.models.glm_image_vl"
+    },
+    {
+      "aot_manifest_id": "glm_moe_dsa_sm103",
+      "architecture": "GlmMoeDsaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "complete",
+      "source_sha256": "02fd3867e2cfe4ac447773080859bb74c30dcddeaab69fc55eb9c8d1fa399b57",
+      "upstream_module": "sglang.srt.models.glm4_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GlmMoeDsaForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "02fd3867e2cfe4ac447773080859bb74c30dcddeaab69fc55eb9c8d1fa399b57",
+      "upstream_module": "sglang.srt.models.glm4_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GlmOcrForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "46c10e4f40176ecfcd6dff95cab7e4a9ff6934d2ee7a13eb6a7ee1eb6bb04f8f",
+      "upstream_module": "sglang.srt.models.glm_ocr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GlmOcrForConditionalGenerationNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "90f6e60256c0413451fd427dfbbfbed5c3b1e43c40c3774513a664150fd1c807",
+      "upstream_module": "sglang.srt.models.glm_ocr_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GptOssForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "48705267cd0fcab4fcf08f2f1751335a2de35958cd56d825242d986fd036ac65",
+      "upstream_module": "sglang.srt.models.gpt_oss"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "67b006fcfd6e4017212e6d1d04597f562075fca25981b97c9171123537221e0a",
+      "upstream_module": "sglang.srt.models.granite"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteMoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e9cbf301cbbd03043193a87032756c84b0c65fdcb57bde3a4a925fe38d45f27f",
+      "upstream_module": "sglang.srt.models.granitemoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteMoeHybridForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b950425369cc0272ab49cf7bd01ee167e9c4cfa1686938a897d819258b63052d",
+      "upstream_module": "sglang.srt.models.granitemoehybrid"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteMoeSWAForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e9cbf301cbbd03043193a87032756c84b0c65fdcb57bde3a4a925fe38d45f27f",
+      "upstream_module": "sglang.srt.models.granitemoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteMoeSharedForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e9cbf301cbbd03043193a87032756c84b0c65fdcb57bde3a4a925fe38d45f27f",
+      "upstream_module": "sglang.srt.models.granitemoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "GraniteSWAForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "67b006fcfd6e4017212e6d1d04597f562075fca25981b97c9171123537221e0a",
+      "upstream_module": "sglang.srt.models.granite"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Grok1ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "dee3bc70360d45a5144ae0f5030d995bfbe4f6b49f19231cf4ffd814544af66c",
+      "upstream_module": "sglang.srt.models.grok"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Grok1ModelForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "dee3bc70360d45a5144ae0f5030d995bfbe4f6b49f19231cf4ffd814544af66c",
+      "upstream_module": "sglang.srt.models.grok"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HYV3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "bb73bedfb101a0222ec15386aeb81a147f5ddd7f2d54ade3cbef9863b47971eb",
+      "upstream_module": "sglang.srt.models.hunyuan_v3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HYV3ForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ce7c0305eda884889b881932c20296a6205d53e15ae05bc4ee0f74616789d033",
+      "upstream_module": "sglang.srt.models.hunyuan_v3_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HYV4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "160368ec85ec80831d65192cec44d2f2cbe4c8a01b8fb58cea2fb9454a0d2331",
+      "upstream_module": "sglang.srt.models.hunyuan_v4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HYV4ForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0a78a73e8f4b77b582c19f7b436f37bd69068ce89f414bbe8c868dee7bfa8d15",
+      "upstream_module": "sglang.srt.models.hunyuan_v4_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HrmTextForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e9b1e4e0177e0146ed92af19c0d6dc723562b8e86e321146c5327c0febe9f205",
+      "upstream_module": "sglang.srt.models.hrm_text"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HunYuanDenseV1ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "29c3fbdb3156d6fe27eb938ef8333ac45de4d43401af4debb277bd297d00575f",
+      "upstream_module": "sglang.srt.models.hunyuan"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "HunYuanMoEV1ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "29c3fbdb3156d6fe27eb938ef8333ac45de4d43401af4debb277bd297d00575f",
+      "upstream_module": "sglang.srt.models.hunyuan"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "IQuestCoderForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "31bf57e6fde11087783b0dd455d2f20a3e7b611d29a3817b68d50ee9c0cd6251",
+      "upstream_module": "sglang.srt.models.llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "IQuestLoopCoderForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "740866ed8d7ba44fbc6f8c2e49aaeb58dec88f425d40c5b231ee5549eb2f7719",
+      "upstream_module": "sglang.srt.models.iquest_loopcoder"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "IQuestQ1ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "20ba8303a6f094532a5c96471ce9ed45ee84ba08212c452ed74b0e11ca1b4c7a",
+      "upstream_module": "sglang.srt.models.iquest_q1"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "IQuestQ1MTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "144fe6e7b5f1dc9433d69686184002e38db39a11043300e93fc5c61e5887d993",
+      "upstream_module": "sglang.srt.models.iquest_q1_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InklingForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1c63434fe77f085102dcf4cf10bfde1111a5782973a117c469b6b22a966ac527",
+      "upstream_module": "sglang.srt.models.inkling"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InklingForConditionalGenerationMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1c63434fe77f085102dcf4cf10bfde1111a5782973a117c469b6b22a966ac527",
+      "upstream_module": "sglang.srt.models.inkling"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternLM2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c377b3b398a029472cef7df94b8768911fa0c0d5c9552c1180e64a026909f4f6",
+      "upstream_module": "sglang.srt.models.internlm2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternLM2ForRewardModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "5b0e3f3779d2266317fe28735191bb59c2e8783db2bea07582159eb2a5a12eaf",
+      "upstream_module": "sglang.srt.models.internlm2_reward"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternLM3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "31bf57e6fde11087783b0dd455d2f20a3e7b611d29a3817b68d50ee9c0cd6251",
+      "upstream_module": "sglang.srt.models.llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternS1ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ec47e1e32f4870f62ed2ac4e8d2446119ee4292645d1b294442a4b39355f13ec",
+      "upstream_module": "sglang.srt.models.interns1"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternS1ProForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d28ec4ac7f23448c0e0f97c19858e421c043907620cd65477d13eb2ee8c8897d",
+      "upstream_module": "sglang.srt.models.interns1pro"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternS2MobiusForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "513fc15fd48984dd4e6e236bfba3c54399f05cfc656b54babf854342e75fd442",
+      "upstream_module": "sglang.srt.models.interns2_mobius"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternS2PreviewForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f19744e2c4c18d2919100423b8bfdc0546c80512a293b2e49a2a727272e067b7",
+      "upstream_module": "sglang.srt.models.interns2preview"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "InternVLChatModel",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e89d0f2156782941ea31c525b9e516d68c0790b14f5d99444a33f8de96c10456",
+      "upstream_module": "sglang.srt.models.internvl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "JetNemotronForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5c61834e3a1b1b30aeaf99b9c9551c3e497d78c52448295f85b13865bea4cd5a",
+      "upstream_module": "sglang.srt.models.jet_nemotron"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "JetVLMForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "177ec044fb8207a553814f7571b23f739193508b871184fe5f8fdd937012f7e8",
+      "upstream_module": "sglang.srt.models.jet_vlm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "K2HorizonForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "88229d9c2ab3430d3517b9822a5da03782b3b612b52996b35a647076df539dce",
+      "upstream_module": "sglang.srt.models.xllm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "KimiK25ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d087cb0e387cf548e6c44a409fca5df5910bd90ce286df33d991059a39a9898c",
+      "upstream_module": "sglang.srt.models.kimi_k25"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "KimiK3ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f7d6c6c067ebce2b10fb642df8c3ba105d823f54220df5181121f447da6282fc",
+      "upstream_module": "sglang.srt.models.kimi_k3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "KimiK3LinearForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f7d6c6c067ebce2b10fb642df8c3ba105d823f54220df5181121f447da6282fc",
+      "upstream_module": "sglang.srt.models.kimi_k3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "KimiLinearForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b45907fe80168e8c5706be165c313d7590e3c63ae6f4133c160959c63be3fa04",
+      "upstream_module": "sglang.srt.models.kimi_linear"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "KimiVLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5ce25b4694b7734a75f4d607bf2c2cae0091e51a94a89462edccc8d8ea6afb28",
+      "upstream_module": "sglang.srt.models.kimi_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LLaDA2MoeModelLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d4a8a1089f377ee7da6e73b0707d64ff916919228868e9c402d99439f13d2a34",
+      "upstream_module": "sglang.srt.models.llada2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LagunaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "427b91013a76e4606a417c2c7f7729408ad59028c4845a6ad8dc63a020fba177",
+      "upstream_module": "sglang.srt.models.laguna"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Lfm2BidirectionalModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "67bdc94ae7caa4888a1cc0fe70b511f8a4bceb51704c2ae8d19366308de7bd59",
+      "upstream_module": "sglang.srt.models.lfm2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Lfm2DSparkDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e21996ae004aec07bae6d4f6fa7002020a3630ab0a7b54fc46e1b1bbadb18615",
+      "upstream_module": "sglang.srt.models.lfm2_dspark"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Lfm2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "67bdc94ae7caa4888a1cc0fe70b511f8a4bceb51704c2ae8d19366308de7bd59",
+      "upstream_module": "sglang.srt.models.lfm2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Lfm2MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5681f32e07b00c2ec1136341b1f73bcfc7f3f5ac7ceaeb8a0672c071d4780d9a",
+      "upstream_module": "sglang.srt.models.lfm2_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Lfm2VlForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a474739eae9fe2033a884a9fbc4741bcd08997050ad9ee871f6cf700830bbe54",
+      "upstream_module": "sglang.srt.models.lfm2_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LiLiCorrDraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5d55508613c9cf5249ce6ee16fe7ff5991f0f6f847dc1f862a3f794f8f254f96",
+      "upstream_module": "sglang.srt.models.lilicorr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LightOnOCRForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0a5947fb6b33692dc6cd67ac717f57cce25834ea4ff72b905f9079f7c37c565b",
+      "upstream_module": "sglang.srt.models.lightonocr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LingDSparkModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7b865b571c645b047cd95dcb2666fe3da5e6e416dd78890645af681fee7d252f",
+      "upstream_module": "sglang.srt.models.dspark"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Llama4ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3069eac4a8cb0fe1e7220f45ee9a24eb909eeca451dc55c70c32d8ba3a756740",
+      "upstream_module": "sglang.srt.models.llama4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Llama4ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7aa3c4d1452776481108e722497b5201b14b93fcb998a0c88497f55e974ab995",
+      "upstream_module": "sglang.srt.models.mllama4"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaEmbeddingModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "bfd7251cbf80dfc2d3867a0af007950dc98e11d31db1f430c684b663cb7ca52d",
+      "upstream_module": "sglang.srt.models.llama_embedding"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "31bf57e6fde11087783b0dd455d2f20a3e7b611d29a3817b68d50ee9c0cd6251",
+      "upstream_module": "sglang.srt.models.llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForCausalLMEagle",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "036c3a7aea9e661bb07e1f58530deddb81e65c41beff6a0ecc5ac4a7dfd503f2",
+      "upstream_module": "sglang.srt.models.llama_eagle"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForCausalLMEagle3",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "57df780bfca60b13b88ea83f233a74d0d82e8a60d6741df2946b187798dba42a",
+      "upstream_module": "sglang.srt.models.llama_eagle3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "98b31e7b4d3fa0bb09edd6e65c0fe0cbd42ea2b00076ca795a7470d2f1cb2f0e",
+      "upstream_module": "sglang.srt.models.llama_classification"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "cb49c2b97eeaafa9aafea38a395414970445020da8e6abe9b1a4dc06ba3917a0",
+      "upstream_module": "sglang.srt.models.llama_reward"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlamaForSequenceClassificationWithNormal_Weights",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "cb49c2b97eeaafa9aafea38a395414970445020da8e6abe9b1a4dc06ba3917a0",
+      "upstream_module": "sglang.srt.models.llama_reward"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlavaForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4d03e10af34511fb4abb1c230afc4d96701a75a41ec4e736948f41fb780a3913",
+      "upstream_module": "sglang.srt.models.llava"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlavaLlamaForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4d03e10af34511fb4abb1c230afc4d96701a75a41ec4e736948f41fb780a3913",
+      "upstream_module": "sglang.srt.models.llava"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlavaMistralForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4d03e10af34511fb4abb1c230afc4d96701a75a41ec4e736948f41fb780a3913",
+      "upstream_module": "sglang.srt.models.llava"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlavaQwenForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4d03e10af34511fb4abb1c230afc4d96701a75a41ec4e736948f41fb780a3913",
+      "upstream_module": "sglang.srt.models.llava"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LlavaVidForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ca45d0494fd410c62034399d4b8771d5e892ef436222517f6c4ebaa77f59c95f",
+      "upstream_module": "sglang.srt.models.llavavid"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LocateAnythingForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "25c8dd275eacc2a2c27b276387f3a207e62337a28605e3193056257714a3b705",
+      "upstream_module": "sglang.srt.models.locate_anything"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LongcatFlashForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "20f4c34e5105b7a5133545a95604a4c56d11a998ff3f4f925f634616bfea6c4f",
+      "upstream_module": "sglang.srt.models.longcat_flash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "LongcatFlashForCausalLMNextN",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5c0bcb0cd7e4e34b3ed8732ff3405982076af00b0b1fa11117e31faa59f13876",
+      "upstream_module": "sglang.srt.models.longcat_flash_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Mamba2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "05ec76881461c7bdda0aa13b357358e09b91fc265d98163dcae9664ba8e09050",
+      "upstream_module": "sglang.srt.models.mamba2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MambaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3b29780f89207fc62427125174b8e9c3f5b8e743cd2669535d7363d1c57ea29d",
+      "upstream_module": "sglang.srt.models.mamba"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MellumForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c4a3d459f7187124bc5dd28dbf254ae5eca12c236e9f690a9f34004f93f291f5",
+      "upstream_module": "sglang.srt.models.mellum"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiDashengLMModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5c83bcb6bb42a0b42bedbb082ac3986a3c152dfea4e79fa5bd10bc47a91f37e5",
+      "upstream_module": "sglang.srt.models.midashenglm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c8adf5bc3f8e62129cc6fffff3b047eaa3844689ee029b77e9b43c9df36e3c51",
+      "upstream_module": "sglang.srt.models.mimo"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d9ea43cd5a36a32a37221268209930f59e2cfe81130f6aa19d5c1eaadd34aa3c",
+      "upstream_module": "sglang.srt.models.mimo_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoV2ASRForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "169182e240850d1207c5ef2214de3e48b4e0319a0ee2858d100708594c258834",
+      "upstream_module": "sglang.srt.models.mimo_v2_asr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoV2FlashForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "09b59746c708fbad474527af2611129821a3863f844cc0f788e07224c15c0d27",
+      "upstream_module": "sglang.srt.models.mimo_v2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoV2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "09b59746c708fbad474527af2611129821a3863f844cc0f788e07224c15c0d27",
+      "upstream_module": "sglang.srt.models.mimo_v2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiMoV2MTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6037a7ae709d78ee4527d5b3ad25c123a227d5daaf9fe269def26e5208645979",
+      "upstream_module": "sglang.srt.models.mimo_v2_nextn"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MindSporeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b7d82fc958bfa92096d0899c6a156970bd492214bdfb10f037123c2e71a8c707",
+      "upstream_module": "sglang.srt.models.mindspore"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPM3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3377f928f76a2ea5ba723f96519d895aef47c158b54b494f90e8035cb2350afb",
+      "upstream_module": "sglang.srt.models.minicpm3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "94723c290ba519f773876f43e660fe8e828473ec7db401a39e9eab4242ad98bb",
+      "upstream_module": "sglang.srt.models.minicpm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMO",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1d17a077348821780ddce035530127476f2d5e7e2e16730123a4e51dfad73e44",
+      "upstream_module": "sglang.srt.models.minicpmo"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMSALAForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "94723c290ba519f773876f43e660fe8e828473ec7db401a39e9eab4242ad98bb",
+      "upstream_module": "sglang.srt.models.minicpm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMV",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cb5224c47d1b99230676e360dd36d43a94a373040ce285d422dd79410932ac45",
+      "upstream_module": "sglang.srt.models.minicpmv"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMV4_6ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cb5224c47d1b99230676e360dd36d43a94a373040ce285d422dd79410932ac45",
+      "upstream_module": "sglang.srt.models.minicpmv"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniCPMV4_7ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cb5224c47d1b99230676e360dd36d43a94a373040ce285d422dd79410932ac45",
+      "upstream_module": "sglang.srt.models.minicpmv"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniMaxDFlash2DraftModel",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniMaxM2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1fbe9d3ae10a4712cca2d9cc6bc94e596239044ea7ed4ffa64d604ceeda4e252",
+      "upstream_module": "sglang.srt.models.minimax_m2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniMaxM3SparseForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "457462d1bb9a47426f06ee9f0aabf7dee35bcba35ba05a050d6e6fb0e5b88160",
+      "upstream_module": "sglang.srt.models.minimax_m3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MiniMaxM3SparseForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7a060bf1a20018d89b68d5766378ed17965531b21d231f327023e180d672305d",
+      "upstream_module": "sglang.srt.models.minimax_m3_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Ministral3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "76d21330d0989b53d045938f91de31936c639daa50e07843bba2cb2f2d3ce866",
+      "upstream_module": "sglang.srt.models.ministral3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Mistral3ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1d2abe1f262814c4cf9d75241815f813341145c9971b628a04c5074afe26b60e",
+      "upstream_module": "sglang.srt.models.mistral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MistralForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1d2abe1f262814c4cf9d75241815f813341145c9971b628a04c5074afe26b60e",
+      "upstream_module": "sglang.srt.models.mistral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MistralForCausalLMEagle",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1de72201895edf4d10306c78bdba8fd0be92beebbe6c4adc0edb6a2f1b84e0a1",
+      "upstream_module": "sglang.srt.models.mistral_eagle"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MistralLarge3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "787c57a6499ebf68e3661135e3f14350ee808eacff9e7a339fe5bcd73492e09e",
+      "upstream_module": "sglang.srt.models.mistral_large_3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MistralLarge3ForCausalLMEagle",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ea58682acc9e8280d24c4fe51afa9e05ce55a7c14f4917ada3b74c09c4fb03a7",
+      "upstream_module": "sglang.srt.models.mistral_large_3_eagle"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MistralModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "bfd7251cbf80dfc2d3867a0af007950dc98e11d31db1f430c684b663cb7ca52d",
+      "upstream_module": "sglang.srt.models.llama_embedding"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MixtralForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "44e3173d427e6981febf560f9195cd08bb393a7b7dcb202cf6d3ac0d158ed4ba",
+      "upstream_module": "sglang.srt.models.mixtral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MllamaForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4cf83cf49770570399978219f3763395e66aef537c6f87443d4ff640f58d0a75",
+      "upstream_module": "sglang.srt.models.mllama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MossVLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4748f5d70de0346eef2386f34af2334b1486259793c3024c77e64118561d7128",
+      "upstream_module": "sglang.srt.models.moss_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MultiModalityCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f5fd714299eab53175487ca63fcf3a2cfa3411221a31f7995d57be5134ada96b",
+      "upstream_module": "sglang.srt.models.deepseek_janus_pro"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MuseGlimmerAssistantModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c7185b4fa1db2a97aa89d1c7df6f2d259c1d18bc8e3e02e906929103960410cc",
+      "upstream_module": "sglang.srt.models.dflash"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MuseGlimmerForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "64e1f55deb72a3a0d49f1f5d851f7958d0e7ceb25fcda6d00ed597ab90c33501",
+      "upstream_module": "sglang.srt.models.muse_glimmer"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MuseGlimmerForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "64e1f55deb72a3a0d49f1f5d851f7958d0e7ceb25fcda6d00ed597ab90c33501",
+      "upstream_module": "sglang.srt.models.muse_glimmer"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "MuseSparkForConditionalGeneration",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "d107ee7e6dda289fc150bbb40a67a7fd72ef2f8fb46577e3878242ef994f8158",
+      "upstream_module": "sglang.srt.models.muse_spark_omni"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NVILAForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ba22f53c748f7ac943a6759d209cd3ae4eac56dc2d30d4667ce6b4be564cd978",
+      "upstream_module": "sglang.srt.models.nvila"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NVILALiteForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "824405c31a4b2b167f11a3edd754196f6b42466ab156fa22730e443bcefaa3b5",
+      "upstream_module": "sglang.srt.models.nvila_lite"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NanbeigeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "9eb9a9f391472e027c96c9a8e89644e1d2640b264d422761809792a3e3a97f36",
+      "upstream_module": "sglang.srt.models.nanbeige"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NanbeigeForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "9eb9a9f391472e027c96c9a8e89644e1d2640b264d422761809792a3e3a97f36",
+      "upstream_module": "sglang.srt.models.nanbeige"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronHForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "23bf86802418dbc10d36ab0981ed00a360fa0e1b037bf60329f4062fc8feb6cd",
+      "upstream_module": "sglang.srt.models.nemotron_h"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronHForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "fdf768e9da2f52486087ff265f2e3dbddb31065dd26b700bb10d249942d92eb4",
+      "upstream_module": "sglang.srt.models.nemotron_h_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronHPuzzleForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "23bf86802418dbc10d36ab0981ed00a360fa0e1b037bf60329f4062fc8feb6cd",
+      "upstream_module": "sglang.srt.models.nemotron_h"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronH_Nano_Omni_Reasoning_V3",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "c877e8e79e57aa3be1d0017905cbcc934b350074f28f4b06d2954674e96d97d7",
+      "upstream_module": "sglang.srt.models.nano_nemotron_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronH_Nano_VL_V2",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c877e8e79e57aa3be1d0017905cbcc934b350074f28f4b06d2954674e96d97d7",
+      "upstream_module": "sglang.srt.models.nano_nemotron_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "NemotronH_Omni_Reasoning_V3",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "c877e8e79e57aa3be1d0017905cbcc934b350074f28f4b06d2954674e96d97d7",
+      "upstream_module": "sglang.srt.models.nano_nemotron_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "OPTForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "f9fb6698d7a560b24860b2b3ed10fad0b6ab348746a19f91358cad4048e4b466",
+      "upstream_module": "sglang.srt.models.opt"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Olmo2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "17c6b64e6968abd90a643f86c479ffb96ceeb338c0cd5f1bcf05adee95555fa4",
+      "upstream_module": "sglang.srt.models.olmo2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "OlmoForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cdf0a4dde890e5e79c396ad0b51a71a8af18e83c674de00694c8c62d8923c853",
+      "upstream_module": "sglang.srt.models.olmo"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "OlmoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "dc5b1c29d1f7cabd389d6d36ba8ef3539189b200fb4e70955e7d8e2498807475",
+      "upstream_module": "sglang.srt.models.olmoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "OrionForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "fc3e881473d6c5aa2480f900fc90205982815116628f6c31b64af2374decf33c",
+      "upstream_module": "sglang.srt.models.orion"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "POINTSV15ChatModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "e553c314d73e88c5e389b8b8c161432cd036710eefc0abf110be65cdececaacf",
+      "upstream_module": "sglang.srt.models.points_v15_chat"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PaddleOCRVLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c10033437b903adecb41959d1571a1f86d79751fcb76f1dc3366aac92cc6b347",
+      "upstream_module": "sglang.srt.models.paddleocr_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PersimmonForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "9425efc325c7b8dbc8554c72a4de08674ed000dfa40bff1dde2c4866c9f2805f",
+      "upstream_module": "sglang.srt.models.persimmon"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Phi3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "31bf57e6fde11087783b0dd455d2f20a3e7b611d29a3817b68d50ee9c0cd6251",
+      "upstream_module": "sglang.srt.models.llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Phi3SmallForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "809c65d03c1f930f5ac96c658107cc48ff9edd153fba65b65f85fab92157f472",
+      "upstream_module": "sglang.srt.models.phi3_small"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Phi4MMForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "8a1cd0c0f67f29a46762e2beb6853aa71aa69a523f8ac05f5ff7a898e00e9229",
+      "upstream_module": "sglang.srt.models.phi4mm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PhiForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "2ce58b76b5df8ff4737e5483c81a835caaa3972591f99da3a68970f440219f55",
+      "upstream_module": "sglang.srt.models.phi"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PhiMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b152b8b3987cba94d95cac07524720b3857c6f5a204fb2bc7e0e6727d79aa9aa",
+      "upstream_module": "sglang.srt.models.phimoe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PixtralForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "11109a5c5b67dd962b69500acfcb6b251615efbc04356630c36f3eea1b1e0e0a",
+      "upstream_module": "sglang.srt.models.pixtral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "PixtralVisionModel",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "11109a5c5b67dd962b69500acfcb6b251615efbc04356630c36f3eea1b1e0e0a",
+      "upstream_module": "sglang.srt.models.pixtral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "QWenLMHeadModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "af4fa487473d79f70d24716b5686662c575d73cea48b653a714e3a556652ac54",
+      "upstream_module": "sglang.srt.models.qwen"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "QuantMixtralForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cf7f9628b51c12a1eafe7da4efd8a962e2940e8959e00f9e513a71696cc59619",
+      "upstream_module": "sglang.srt.models.mixtral_quant"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2AudioForConditionalGeneration",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "d12f9ca4d4dd0785f30b3ba92584ed0cd61e8ef9dcc4967ef50facb700618e4d",
+      "upstream_module": "sglang.srt.models.qwen2_audio"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a7d054a0189d907200eafb5c27e4e9979a25ca60c6bcb5f13353f2ced3eb7154",
+      "upstream_module": "sglang.srt.models.qwen2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2ForCausalLMEagle",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "444fc91e83d15274e385ac3f5cb9fe22b37d8bd957cfebbd40961022fdfeea52",
+      "upstream_module": "sglang.srt.models.qwen2_eagle"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2ForRewardModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "e82a8eed9300994334536631e7d71d8a22d1a3817f76791239f701eaf129bc65",
+      "upstream_module": "sglang.srt.models.qwen2_rm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2ForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "c89c21b834fd28cb54ade84c4b7596b0fef291475fd6403ee664c84e5fceb144",
+      "upstream_module": "sglang.srt.models.qwen2_classification"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b99549fdc4e09fee75641dd33a2cfdbb28a542089b7c2261d50d276fd5bc6a55",
+      "upstream_module": "sglang.srt.models.qwen2_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2VLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "3fcb88c1e9e77815dcd36548dbd41bc4eb4d552b1f0c5593cb7653898d19c844",
+      "upstream_module": "sglang.srt.models.qwen2_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen2_5_VLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "39f27711eb5e20ca8c2d475f764787cab3c673b248f98ee591d299349ca990fd",
+      "upstream_module": "sglang.srt.models.qwen2_5_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3ASRForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "1cbf1a6e4e216a274c32330d07e0079467a1c09945a50a6c3aed4c24b0f2c554",
+      "upstream_module": "sglang.srt.models.qwen3_asr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3DSparkModel",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7b865b571c645b047cd95dcb2666fe3da5e6e416dd78890645af681fee7d252f",
+      "upstream_module": "sglang.srt.models.dspark"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "b587d8b2d344a129305856e7efc7e192ae7468511d0b39fe94bf0c3d342e47a6",
+      "upstream_module": "sglang.srt.models.qwen3"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3ForRewardModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "07a12c16cdab6a97ed7896aee9dfbfe746591816aece1ab4181ed1d5891a1166",
+      "upstream_module": "sglang.srt.models.qwen3_rm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3ForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "0ad98a743ff0c55ff0bdf662abf6faf46ffa6dd412e72d086e533469768958cd",
+      "upstream_module": "sglang.srt.models.qwen3_classification"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3Model",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "260f93ee8819a0dcc92ee27572829fc0270ca9e4171e90ed0859c9983d36800f",
+      "upstream_module": "sglang.srt.models.qwen3_embedding"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "aa2f490455c2a965dcfd180e2e79608ff2efce07db10693820f8580b1bf3689d",
+      "upstream_module": "sglang.srt.models.qwen3_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3MoeForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6f798423e803ef936987528c9aa8607d5332f7c2f2ef3a86b8bd613d40844a7e",
+      "upstream_module": "sglang.srt.models.qwen3_moe_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3NextForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ebf65babea9bcb338ed0babae38d0abcd3f7aabd084b830412aed0c2d0ae729e",
+      "upstream_module": "sglang.srt.models.qwen3_next"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3NextForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "8545b00ddf7ab513afcbfdc47308b86c8809acc047db3e219d6489ffc477cd2c",
+      "upstream_module": "sglang.srt.models.qwen3_next_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3OmniMoeForConditionalGeneration",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "1c9d3bd3048905ac24b36794f69342c6c21b88b7090dd869b2331758bf4c0a7f",
+      "upstream_module": "sglang.srt.models.qwen3_omni_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3VLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a7979e1fe7606d0acede19e41653adc5ce480cc1a6c7df253f3196f3ac7b8741",
+      "upstream_module": "sglang.srt.models.qwen3_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3VLMoeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "37bcc5403d397c9eb9f833a4bc6f0fea225b3f0d39c894b6f38c196461fdd9ed",
+      "upstream_module": "sglang.srt.models.qwen3_vl_moe"
+    },
+    {
+      "aot_manifest_id": "qwen3-5-nvfp4-sm121-tp1-v1",
+      "aot_manifest_ids": [
+        "qwen3-5-nvfp4-sm121-tp1-v1",
+        "qwen3-5-nvfp4-sm120-tp1-tp2-v1",
+        "qwen3-5-sm90-anytp-v1"
+      ],
+      "architecture": "Qwen3_5ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "complete",
+      "source_sha256": "aa85d5ad9cafaf676b3c03405f5529b189b89fdb85ff66af72bc374acecc9d71",
+      "upstream_module": "sglang.srt.models.qwen3_5_text"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3_5ForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "c6e452abeca6f838eca2f2c348e2af7709e99435cbb309b44ace5b561cb11c80",
+      "upstream_module": "sglang.srt.models.qwen3_5_mtp"
+    },
+    {
+      "aot_manifest_id": "qwen3-5-nvfp4-sm121-tp1-v1",
+      "aot_manifest_ids": [
+        "qwen3-5-nvfp4-sm121-tp1-v1",
+        "qwen3-5-nvfp4-sm120-tp1-tp2-v1",
+        "qwen3-5-sm90-anytp-v1"
+      ],
+      "architecture": "Qwen3_5ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "complete",
+      "source_sha256": "be32ea001b3023a6214d236e9c50d6e469f890be2ddbea90f46fae74e33d41db",
+      "upstream_module": "sglang.srt.models.qwen3_5"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3_5MoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "aa85d5ad9cafaf676b3c03405f5529b189b89fdb85ff66af72bc374acecc9d71",
+      "upstream_module": "sglang.srt.models.qwen3_5_text"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen3_5MoeForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "be32ea001b3023a6214d236e9c50d6e469f890be2ddbea90f46fae74e33d41db",
+      "upstream_module": "sglang.srt.models.qwen3_5"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Qwen4ExpForCausalLMMTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5417ea8c0a2a5deec1b31bc6265b53ea83577c0892b4245a7779d9e3f0b61fc9",
+      "upstream_module": "sglang.srt.models.qwen4_exp_mtp"
+    },
+    {
+      "aot_manifest_id": "qwen4-exp-fp8-nvfp4-sm90-tp2-v1",
+      "aot_manifest_ids": [
+        "qwen4-exp-fp8-nvfp4-sm90-tp2-v1",
+        "qwen4-exp-nvfp4-sm121-tp2-v1"
+      ],
+      "architecture": "Qwen4ExpForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "complete",
+      "source_sha256": "2c5838f27c301dbca58a202fff1231c3cc36df065eddf08afccf82965aa21ced",
+      "upstream_module": "sglang.srt.models.qwen4_exp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "SDARForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0cc998eac5a7d8cd732d6e17cab1d26d1fef126fbccf918173444fd64f9045a3",
+      "upstream_module": "sglang.srt.models.sdar"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "SDARMoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5d3f966de73a7f324109ca02901c15ce3d310b3aa49dd3412d1c326b164a726a",
+      "upstream_module": "sglang.srt.models.sdar_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Sarashina2VisionForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a9337e61fcc7edf583b9a20b3e499f0ea2f5dd54a21ba21fd5498208753cc682",
+      "upstream_module": "sglang.srt.models.sarashina2_vision"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "SarvamMLAForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4976d393d8ddbcba7486c105f39c2a5cc7d7ac00a83b1bf20c73d22a09eae6e4",
+      "upstream_module": "sglang.srt.models.sarvam_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "SarvamMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4976d393d8ddbcba7486c105f39c2a5cc7d7ac00a83b1bf20c73d22a09eae6e4",
+      "upstream_module": "sglang.srt.models.sarvam_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "SolarForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "cb3a57edd9b4ff1250e494ab2e2db4f84fa3bc8809dd875000da4309e6925845",
+      "upstream_module": "sglang.srt.models.solar"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Spark2_5ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "5146a992518a8abc63d0b7f9619f48189a4a374aa71ffa692df30c0a79b032b3",
+      "upstream_module": "sglang.srt.models.spark2_5"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "StableLmForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "0750b90c73359c41952a456301d2544d40f48d838b9634d24f3395d3d3c7c306",
+      "upstream_module": "sglang.srt.models.stablelm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Starcoder2ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "44b5e2b97d7d1a5b8447e3dc00229fa369d32820ef70044fb74e2ef432aa121e",
+      "upstream_module": "sglang.srt.models.starcoder2"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Step3VLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a6ebcb6085ac33dc7089d68454bc65ab614b3c3e0dd2230b7730c4956b0abeec",
+      "upstream_module": "sglang.srt.models.step3_vl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Step3p5ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "17094c9cb667823cda86a998ddd27bd6032e8f6690299993d72cacb3d6bcb15c",
+      "upstream_module": "sglang.srt.models.step3p5"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Step3p5MTP",
+      "capability": "draft",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "401905fc1e695453d91e75d71971b8016727750e9290b0b0d4880e26294b9439",
+      "upstream_module": "sglang.srt.models.step3p5_mtp"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "Step3p7ForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4b40d20f41e4579f0f496f1839b7c413fc1edc5113e80b45dfed1b8934f16042",
+      "upstream_module": "sglang.srt.models.step3p7"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "StepVLForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "78c74786cbb8c62fa9313bc384861a96b10b3b24d3c3d0dcb5f72115aadfb97a",
+      "upstream_module": "sglang.srt.models.step3_vl_10b"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TeleFLMForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "d5d2af97bc09d103cc8891a6c19863651a8247b2929f293db6e5bba2f953c2a5",
+      "upstream_module": "sglang.srt.models.teleflm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TorchNativeLlamaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6578d15f8b3cb5edcbc9fa1208a475529315efcf8de5b9a3d0c210a3c7a9b726",
+      "upstream_module": "sglang.srt.models.torch_native_llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TorchNativePhi3ForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "6578d15f8b3cb5edcbc9fa1208a475529315efcf8de5b9a3d0c210a3c7a9b726",
+      "upstream_module": "sglang.srt.models.torch_native_llama"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersEmbeddingModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMoEEmbeddingModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMoEForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalEmbeddingModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalMoEEmbeddingModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalMoEForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "TransformersMultiModalMoEForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "36ed1d27b2f582366bba9f2b1266777391ac4d7e2c3063d844e7661615b80d8a",
+      "upstream_module": "sglang.srt.models.transformers"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "UnlimitedOCRForCausalLM",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "7fc7bb5509969da512aad644c49fc7a201be8be86a7fde9bf004813893230f52",
+      "upstream_module": "sglang.srt.models.unlimited_ocr"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "VoxtralForConditionalGeneration",
+      "capability": "still_image_or_ocr",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "ab1b09217a8a25750c629ab3e14dc669be8722b30312199c6dab910f6a03e51b",
+      "upstream_module": "sglang.srt.models.voxtral"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "WhisperForConditionalGeneration",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "c23137a6385d9f4c0e025fc87ea094b133640c09fae02322fea57984c8583285",
+      "upstream_module": "sglang.srt.models.whisper"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "XLMRobertaForSequenceClassification",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "22948f4441d547db40b774cf33bbb57d06465910c161062d4f5aa1f39ec39d6d",
+      "upstream_module": "sglang.srt.models.roberta"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "XLMRobertaModel",
+      "capability": "excluded",
+      "native_status": "excluded",
+      "source_sha256": "22948f4441d547db40b774cf33bbb57d06465910c161062d4f5aa1f39ec39d6d",
+      "upstream_module": "sglang.srt.models.roberta"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "XllmForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "88229d9c2ab3430d3517b9822a5da03782b3b612b52996b35a647076df539dce",
+      "upstream_module": "sglang.srt.models.xllm"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "XverseForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "9d39a9be6953e409562cc2a3c9f4c59043bdba0947c80b7c60df9cf3e94f6ac6",
+      "upstream_module": "sglang.srt.models.xverse"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "XverseMoeForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "a0f2c5db2fda518f6f63e6436768ec45d4aba324074083783ce125129cade95b",
+      "upstream_module": "sglang.srt.models.xverse_moe"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "YiVLForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "8bb2d6d7df353806d380d1652ea9d50394824d5e1fd7c517b029abbd7254a334",
+      "upstream_module": "sglang.srt.models.yivl"
+    },
+    {
+      "aot_manifest_id": "",
+      "architecture": "ZayaForCausalLM",
+      "capability": "text_generation",
+      "native_status": "missing_aot_manifest",
+      "source_sha256": "4381031e94c00f3f433f0fee9da5d65ed0452dd2c65206bab9cd93d677e54996",
+      "upstream_module": "sglang.srt.models.zaya"
+    }
+  ],
+  "entry_count": 292,
+  "format_version": 1,
+  "generator": "tools/generate_model_registry.py",
+  "upstream_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+  "upstream_version": "source-999a6fa3d"
+}

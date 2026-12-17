@@ -1,0 +1,754 @@
+FlashInfer 0.7.4 TRT-LLM MoE: FlashInfer 0.7.6's routing kernels and launch waits.
+
+Backports 0.7.6's permutation of precomputed routing: one block up to 256 tokens, a small cluster up to
+3072, the full-width cluster up to 4096, then the cooperative kernel, with the top-k score phase's shared
+memory declared per kernel. A permutation-only launch takes the full-width cluster instead of the
+warp-per-token one. The activation kernels also wait for the kernel launched before them before they read
+its output, the routing tables included. Expert-parallel MoE layers that route before the runner
+(GLM-5.3-Flash) use this path on every step.
+Apply after 0003.
+
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_dev_kernel.cu
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_dev_kernel.cu
+@@ -1447,6 +1447,14 @@
+   __shared__ ScalePackedType scaleArrSmem[MaxTopK / TopKUnrollFactor];
+   __shared__ IdxPackedType permutedIdxArrSmem[MaxTopK / TopKUnrollFactor];
+ 
++#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900)
++  // Wait on the primary kernel before reading anything another kernel wrote, the routing
++  // outputs included: only this wait guarantees that their writes are visible.
++  if constexpr (KernelParams::UsePdl) {
++    cudaGridDependencySynchronize();
++  }
++#endif
++
+   for (int kChunkIdx = threadIdx.x; kChunkIdx < params.topK / TopKUnrollFactor;
+        kChunkIdx += blockDim.x) {
+     int const expandedIdx = tokenIdx * params.topK + kChunkIdx * TopKUnrollFactor;
+@@ -1465,12 +1473,6 @@
+   auto* outElemPtr = reinterpret_cast<OutputElem*>(outputPtr);
+   auto const* inElemPtr = reinterpret_cast<InputElem const*>(params.inPtr);
+ 
+-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900)
+-  // wait on primary kernel when using PDL
+-  if constexpr (KernelParams::UsePdl) {
+-    cudaGridDependencySynchronize();
+-  }
+-#endif
+   __syncthreads();
+ 
+   auto const* inElemPtr2 = reinterpret_cast<InputElem const*>(params.inPtr2);
+@@ -1560,9 +1562,14 @@
+   }
+ #endif
+ 
+-  // The permutation and the expert weights come from routing, which completed before the GEMMs
+-  // this kernel depends on could start, so they are read before waiting on the primary kernel
+-  // (as in finalizeKernelVecLoad). Only the GEMM output is read after the wait.
++#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900)
++  // Wait on the primary kernel before reading anything another kernel wrote, the routing
++  // outputs included: only this wait guarantees that their writes are visible.
++  if constexpr (KernelParams::UsePdl) {
++    cudaGridDependencySynchronize();
++  }
++#endif
++
+   int permutedIdx[SMALL_BATCH_FINALIZE_MAX_LOADS];
+   float scale[SMALL_BATCH_FINALIZE_MAX_LOADS];
+ #pragma unroll
+@@ -1579,12 +1586,6 @@
+     }
+   }
+ 
+-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900)
+-  // wait on primary kernel when using PDL
+-  if constexpr (KernelParams::UsePdl) {
+-    cudaGridDependencySynchronize();
+-  }
+-#endif
+ 
+   ComputeElem acc;
+   acc.fill(0.f);
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_common.cu
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_common.cu
+@@ -27,6 +27,8 @@
+ // type is not part of the mangled name, so a mismatch would silently be UB).
+ bool launchBlockKernel(Data const& data, void* stream);
+ bool launchDynBlockKernel(Data const& data, uint32_t numThreadsHist, void* stream);
++bool launchBlockPermutationKernel(Data const& data, void* stream);
++bool launchSmallClusterPermutationKernel(Data const& data, void* stream);
+ bool launchClusterKernel(Data const& data, void* stream);
+ void launchCoopKernel(Data const& data, int numBlocksCoop, uint32_t numThreadsHist, void* stream);
+ void launchInitExpertCounts(Data const& data, uint32_t numThreadsHist, void* stream);
+@@ -38,6 +40,19 @@
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+ 
++// Token count up to which the single-cluster permutation beats the cooperative kernel.
++static constexpr int32_t MaxNumTokensSingleClusterWithCoop = 4096;
++
++// Token count up to which one CTA permutes the expanded indexes faster than a cluster, whose
++// barriers and distributed shared memory reads cost more than the extra work per thread.
++static constexpr int32_t MaxNumTokensBlockPermutation = 256;
++// Above, up to this many precomputed tokens go to the NumBlocksPerSmallCluster-CTA cluster,
++// whose histogram exchange is cheaper than the full cluster's.
++static constexpr int32_t MaxNumTokensSmallClusterPermutation = 3072;
++// Token count up to which the single-block kernels, which let the next kernel launch while they
++// run, beat the single-CTA permutation.
++static constexpr int32_t MaxNumTokensSingleBlockOverBlockPermutation = 8;
++
+ // Implementation of shared post-topK pipeline for all routing methods.
+ // When topK is already computed (mPtrTopKIds or mPtrTopKPacked), we don't need
+ // routing-method-specific logic, so all methods can use the same workflow.
+@@ -84,11 +99,40 @@
+   // runPostTopKPipeline only handles pre-computed topK (mPtrTopKIds or mPtrTopKPacked),
+   // never raw scores. The cluster kernel's routingPermutation uses thread-per-expanded-index
+   // for both input types (LoadExpertIdxFromGlobal=true), so the capacity is
+-  // NumBlocksPerCluster * NumThreads = 8192 tokens.
+-  bool const useSingleCluster =
+-      (smMajor >= 9) && (data.mNumTokens <= routingCustom::MaxNumTokensSingleCluster);
++  // NumBlocksPerCluster * NumThreads = 8192 tokens. Past MaxNumTokensSingleClusterWithCoop
++  // tokens the cooperative kernel, which spreads the permutation over all SMs, is faster.
++  // Requires SM90+ (grid-sync), numExperts <= 1024.
++  // Note: NumTop8Experts is used for template instantiation but does NOT limit runtime topK —
++  // the coop kernel uses hardcoded MaxExpandedIdxPerThread=64 and runtime params.mTopK.
++  bool const canUseCoop = (smMajor >= 9) && (data.mNumExperts <= 1024) &&
++                          (data.mPtrPermutedIdxSize != nullptr) &&
++                          (data.mPtrExpertCounts != nullptr);
++  int32_t const maxNumTokensSingleCluster =
++      canUseCoop ? MaxNumTokensSingleClusterWithCoop : routingCustom::MaxNumTokensSingleCluster;
++  bool const useSingleCluster = (smMajor >= 9) && (data.mNumTokens <= maxNumTokensSingleCluster);
++  bool const useSingleBlock = useStaticBlock || useDynBlock;
++  bool const useBlockPermutation =
++      (smMajor >= 9) && (data.mNumTokens <= MaxNumTokensBlockPermutation) &&
++      (data.mNumTokens > MaxNumTokensSingleBlockOverBlockPermutation || !useSingleBlock);
+ 
+-  if (useDynBlock) {
++  bool const useSmallClusterPermutation = (smMajor >= 9) &&
++                                          (data.mNumTokens > MaxNumTokensBlockPermutation) &&
++                                          (data.mNumTokens <= MaxNumTokensSmallClusterPermutation);
++  if (useSmallClusterPermutation) {
++    bool const launched = routingCustom::launchSmallClusterPermutationKernel(customData, stream);
++    FLASHINFER_CHECK(
++        launched, "runPostTopKPipeline: no compiled tier covers numExperts=", data.mNumExperts,
++        " topK=", data.mTopK,
++        " for the post-topK permutation (small-cluster path). Add a matching Tier<E, K> to "
++        "PolicyTraits<NoOpPreprocess, SoftmaxPostprocess> in RoutingCustomPolicy.cuh.");
++  } else if (useBlockPermutation) {
++    bool const launched = routingCustom::launchBlockPermutationKernel(customData, stream);
++    FLASHINFER_CHECK(
++        launched, "runPostTopKPipeline: no compiled tier covers numExperts=", data.mNumExperts,
++        " topK=", data.mTopK,
++        " for the post-topK permutation (block path). Add a matching Tier<E, K> to "
++        "PolicyTraits<NoOpPreprocess, SoftmaxPostprocess> in RoutingCustomPolicy.cuh.");
++  } else if (useDynBlock) {
+     bool const launched = routingCustom::launchDynBlockKernel(customData, numThreadsHist, stream);
+     FLASHINFER_CHECK(
+         launched, "runPostTopKPipeline: no compiled tier covers numExperts=", data.mNumExperts,
+@@ -111,13 +155,6 @@
+                      "Tier<E, K> to (Cluster)PolicyTraits<NoOpPreprocess, SoftmaxPostprocess> in "
+                      "RoutingCustomPolicy.cuh.");
+   } else {
+-    // Check if we can use the coop path (more efficient for medium token counts)
+-    // Requires SM90+ (grid-sync), numExperts <= 1024.
+-    // Note: NumTop8Experts is used for template instantiation but does NOT limit runtime topK —
+-    // the coop kernel uses hardcoded MaxExpandedIdxPerThread=64 and runtime params.mTopK.
+-    bool const canUseCoop = (smMajor >= 9) && (data.mNumExperts <= 1024) &&
+-                            (data.mPtrPermutedIdxSize != nullptr) &&
+-                            (data.mPtrExpertCounts != nullptr);
+     bool useCoop = false;
+     CoopLaunchSMCounts coopLaunchSMCounts{0, 0};
+     int numBlocksCoop = 0;
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_custom.cuh
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_custom.cuh
+@@ -27,6 +27,7 @@
+ //   7. routingIndicesOffsetsKernel    — prefix-scan + permutation (defined in RoutingKernel.cuh)
+ 
+ #include <cstdlib>
++#include <limits>
+ #include <string>
+ #include <type_traits>
+ 
+@@ -50,6 +51,8 @@
+ bool launchClusterKernelBlockDim512(Data const& data, void* stream);
+ bool launchClusterKernelBlockDim1024(Data const& data, void* stream);
+ bool launchClusterKernel(Data const& data, void* stream);
++bool launchBlockPermutationKernel(Data const& data, void* stream);
++bool launchSmallClusterPermutationKernel(Data const& data, void* stream);
+ bool launchHistogramScoresKernel(Data const& data, uint32_t maxNumBlocks, uint32_t numThreadsHist,
+                                  void* stream);
+ bool launchBlockScoresKernel(Data const& data, void* stream);
+@@ -93,8 +96,8 @@
+ 
+   static constexpr int VecSize = KernelParams::MaxNumExperts / WarpSize;
+   static constexpr int totalExpertCounts = BlockKernelMaxNumTokens * MaxNumExperts;
+-  __shared__ int8_t __attribute((aligned(128))) smemOffset[totalExpertCounts];
+-  __shared__ int8_t __attribute((aligned(128))) smemKIdx[totalExpertCounts];
++  __shared__ int8_t __align__(128) smemOffset[totalExpertCounts];
++  __shared__ int8_t __align__(128) smemKIdx[totalExpertCounts];
+ 
+   using Scan = cub::BlockScan<int32_t, NumThreadsBlock>;
+   __shared__ typename Scan::TempStorage tempStorage;
+@@ -763,10 +766,10 @@
+     }
+   }
+ 
+-  __cluster_barrier_arrive();
+-  __cluster_barrier_wait();
+-
+   if (params.mPtrScores != nullptr) {
++    // The permutation reads the top-k results of the whole cluster from shared memory.
++    __cluster_barrier_arrive();
++    __cluster_barrier_wait();
+     routingPermutation<KernelParams, BaseType, ClusterBlockDim, ClusterNumWarps,
+                        KernelParams::MaxNumTopExperts, /*LoadExpertIdxFromGlobal=*/false>(
+         params, smemPackedScoreIdx, warpIdx, clusterBlockRank);
+@@ -787,8 +790,8 @@
+   static constexpr int NumWarpsBlock = ClusterBlockDim / WarpSize;
+   static_assert(ClusterBlockDim % WarpSize == 0);
+   static_assert(ClusterBlockDim <= NumThreads);
+-  __shared__ TypePacked __attribute((
+-      aligned(128))) smemPackedScoreIdx[NumWarpsBlock * KernelParams::MaxNumTopExperts];
++  __shared__ TypePacked __align__(128)
++      smemPackedScoreIdx[NumWarpsBlock * KernelParams::MaxNumTopExperts];
+   routingIndicesClusterKernelBody<KernelParams, BaseType, ClusterBlockDim, NumWarpsBlock>(
+       params, smemPackedScoreIdx);
+ }
+@@ -896,6 +899,62 @@
+                         stream);
+   return queryPolicyHasCompiledTier(data);
+ }
++
++// Single-CTA permutation of precomputed top-k ids: the cluster kernel's histogram, scan and
++// permutation without its cluster barriers and distributed shared memory reads.
++template <typename KernelParams>
++__global__ void __launch_bounds__(NumThreads)
++    routingIndicesBlockPermutationKernel(KernelParams params) {
++  using InputT = typename KernelParams::InputT;
++  using BaseType = typename KernelParams::ExpertSelectPolicy::template BaseType<InputT>;
++  int32_t const warpIdx = __shfl_sync(0xffffffff, threadIdx.x / WarpSize, 0);
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++  if (params.mUsePdl) {
++    cudaGridDependencySynchronize();
++  }
++#endif
++  routingPermutation<KernelParams, BaseType, NumThreads, NumThreads / WarpSize,
++                     KernelParams::MaxNumTopExperts, /*LoadExpertIdxFromGlobal=*/true, int32_t,
++                     /*NumBlocks=*/1>(params, /*smemPackedScoreIdx=*/nullptr, warpIdx,
++                                      /*clusterBlockRank=*/0);
++}
++
++bool launchBlockPermutationKernel(Data const& data, void* stream) {
++  LAUNCH_ROUTING_CUSTOM(data, false, routingIndicesBlockPermutationKernel, /*numBlocks=*/1,
++                        NumThreads, /*smemSize=*/0, stream);
++  return queryPolicyHasCompiledTier(data);
++}
++
++// Permutation of precomputed top-k ids over a cluster of NumBlocksPerSmallCluster CTAs: fewer
++// distributed shared memory reads and cheaper cluster barriers than the full cluster for batches
++// a single CTA permutes too slowly.
++template <typename KernelParams>
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++__global__ void __cluster_dims__(NumBlocksPerSmallCluster, 1, 1) __launch_bounds__(NumThreads)
++    routingIndicesSmallClusterPermutationKernel(KernelParams params) {
++  using InputT = typename KernelParams::InputT;
++  using BaseType = typename KernelParams::ExpertSelectPolicy::template BaseType<InputT>;
++  int32_t const warpIdx = __shfl_sync(0xffffffff, threadIdx.x / WarpSize, 0);
++  if (params.mUsePdl) {
++    cudaGridDependencySynchronize();
++  }
++  routingPermutation<KernelParams, BaseType, NumThreads, NumThreads / WarpSize,
++                     KernelParams::MaxNumTopExperts, /*LoadExpertIdxFromGlobal=*/true, int32_t,
++                     NumBlocksPerSmallCluster>(params, /*smemPackedScoreIdx=*/nullptr, warpIdx,
++                                               blockIdx.x);
++}
++#else
++__global__ void __launch_bounds__(NumThreads)
++    routingIndicesSmallClusterPermutationKernel(KernelParams /* params */) {
++  assert(false && "routingIndicesSmallClusterPermutationKernel is only supported on SM90+");
++}
++#endif
++
++bool launchSmallClusterPermutationKernel(Data const& data, void* stream) {
++  LAUNCH_ROUTING_CUSTOM(data, false, routingIndicesSmallClusterPermutationKernel,
++                        NumBlocksPerSmallCluster, NumThreads, /*smemSize=*/0, stream);
++  return queryPolicyHasCompiledTier(data);
++}
+ #endif  // defined(FLASHINFER_ROUTING_CUSTOM_CLUSTER_LARGE)
+ 
+ #endif  // FLASHINFER_ROUTING_CUSTOM_CLUSTER_SMALL || FLASHINFER_ROUTING_CUSTOM_CLUSTER_LARGE
+@@ -914,6 +973,11 @@
+   if (useWidePermutationCluster) {
+     return launchClusterKernelBlockDim512(data, stream);
+   }
++  // A permutation-only launch has no warp-per-token score phase; its per-expert histogram,
++  // offsets and permutation spread over all threads, so the full-width cluster is the fastest.
++  if (data.mPtrScores == nullptr) {
++    return launchClusterKernelBlockDim1024(data, stream);
++  }
+ 
+   // Each warp owns one token, so the reduced-thread cluster variants have lower token capacity.
+   // Use them only where the requested token count fits; otherwise keep the original 1024-thread
+@@ -1200,14 +1264,14 @@
+     static constexpr bool kNeedsAux = PolicyPairNeedsAux<PreProc, PostProc>::value;
+     static constexpr int kAuxSize = kNeedsAux ? MaxNumExperts : 1;
+ 
+-    static constexpr float invalidScoreFloat = -INFINITY;
++    static constexpr float invalidScoreFloat = -std::numeric_limits<float>::infinity();
+ 
+     // Per-expert smem arrays:
+     //   smemBiased[e] = topK selection key for expert e
+     //   smemAux[e]    = auxiliary data for expert e (only used / written when
+     //                   PolicyPairNeedsAux<PreProc, PostProc>::value is true)
+-    __shared__ BaseType __attribute((aligned(128))) smemBiased[MaxNumExperts];
+-    __shared__ BaseType __attribute((aligned(128))) smemAuxStorage[kAuxSize];
++    __shared__ BaseType __align__(128) smemBiased[MaxNumExperts];
++    __shared__ BaseType __align__(128) smemAuxStorage[kAuxSize];
+     BaseType* auxPtr = kNeedsAux ? smemAuxStorage : smemBiased;
+ 
+     auto block = cg::this_thread_block();
+@@ -1262,10 +1326,8 @@
+                   LaneTopKNumWorkerWarps <= kBlockScoresKernelBlockDim / WarpSize &&
+                   LaneTopKMergeValuesPerLane <= 64 &&
+                   PostprocessSupportsLaneOwnedTopK<PostProc>::value) {
+-      __shared__ BaseType
+-          __attribute((aligned(128))) smemIntermediateScores[LaneTopKNumIntermediate];
+-      __shared__ int32_t
+-          __attribute((aligned(128))) smemIntermediateExperts[LaneTopKNumIntermediate];
++      __shared__ BaseType __align__(128) smemIntermediateScores[LaneTopKNumIntermediate];
++      __shared__ int32_t __align__(128) smemIntermediateExperts[LaneTopKNumIntermediate];
+ 
+       if (warpIdx < LaneTopKNumWorkerWarps) {
+         BaseType localScores[LaneTopKValuesPerWorkerLane];
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_deepseek.cu
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_deepseek.cu
+@@ -28,6 +28,7 @@
+ 
+ #include <algorithm>
+ #include <cmath>
++#include <limits>
+ 
+ #include "flashinfer/exception.h"
+ #include "flashinfer/trtllm/fused_moe/RoutingCustomPolicy.cuh"
+@@ -129,10 +130,10 @@
+ 
+   // declare shared memory structure
+   // number of experts is bounded by number of threads
+-  __shared__ float __attribute((aligned(128))) smemScoreSigmoid[KernelParams::MaxNumExperts];
+-  __shared__ float __attribute((aligned(128))) smemScoreBias[KernelParams::MaxNumExperts];
++  __shared__ float __align__(128) smemScoreSigmoid[KernelParams::MaxNumExperts];
++  __shared__ float __align__(128) smemScoreBias[KernelParams::MaxNumExperts];
+   // number of expert groups is bounded by number of warps
+-  __shared__ float __attribute((aligned(128))) smemGroupScores[MaxNumGroups];
++  __shared__ float __align__(128) smemGroupScores[MaxNumGroups];
+ 
+   // needed for warp reduce
+   auto block = cg::this_thread_block();
+@@ -142,7 +143,7 @@
+   int32_t warpIdx = __shfl_sync(0xffffffff, threadIdx.x / WarpSize, 0);
+   // note that for invalid scores, we use negative infinity,
+   // needed for GLM-style routing where bias can be negative
+-  static constexpr float invalidScoreFloat = float{-INFINITY};
++  static constexpr float invalidScoreFloat = -std::numeric_limits<float>::infinity();
+   const OutputT invalidScore = OutputT{invalidScoreFloat};
+ 
+   // load bias already; each warp represents one expert group
+@@ -261,8 +262,8 @@
+       int constexpr NumExpertWarps =
+           (KernelParams::MaxNumExperts - 1) / topk::MaxNumExpertsUnit + 1;
+       int constexpr NumInterTopK = NumExpertWarps * KernelParams::MaxNumTopExperts;
+-      __shared__ float __attribute((aligned(128))) smemInterTopScores[NumInterTopK];
+-      __shared__ int32_t __attribute((aligned(128))) smemInterTopExperts[NumInterTopK];
++      __shared__ float __align__(128) smemInterTopScores[NumInterTopK];
++      __shared__ int32_t __align__(128) smemInterTopExperts[NumInterTopK];
+       if (warpIdx < NumExpertWarps) {
+         int offset = warpIdx * WarpSize * MaxNumTopGroups;
+ #pragma unroll
+--- a/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_llama4.cu
++++ b/data/csrc/fused_moe/trtllm_backend/trtllm_fused_moe_routing_llama4.cu
+@@ -83,8 +83,8 @@
+   // this is a full table of which token is routed to which expert.
+   // the assumption here is that there are no more than 128 experts.
+   // we use a stride of 33 instead of 32 to avoid shared memory bank conflicts.
+-  __shared__ int32_t __attribute((
+-      aligned(128))) smemExpertTokenCountFull[WarpKernelMaxNumTokens][WarpKernelSmemStride];
++  __shared__ int32_t __align__(128)
++      smemExpertTokenCountFull[WarpKernelMaxNumTokens][WarpKernelSmemStride];
+   static_assert(WarpKernelSmemStride == WarpSize + 1);
+   static_assert(KernelParams::MaxNumExperts / sizeof(int32_t) <= WarpSize);
+ 
+@@ -189,13 +189,30 @@
+     expertCount += expertTokenCount;
+   }
+ 
++  // Keep routing decisions for all experts so remote tokens receive a -1 permutation index.
++  // Only local experts contribute CTAs and padded rows.
++  int32_t const localExpertExtent = params.mNumLocalExperts << params.mLocalExpertsStrideLog2;
++  int32_t localExpertCount[ExpertsPerThread];
++  int32_t mappedLocalExpertIdx[ExpertsPerThread];
++  bool isLocalExpertPerExpert[ExpertsPerThread];
++#pragma unroll
++  for (int ii = 0; ii < ExpertsPerThread; ++ii) {
++    auto const expertIdx = static_cast<int32_t>(threadIdx.x) * ExpertsPerThread + ii;
++    auto const localExpertIdx = expertIdx - params.mLocalExpertsStartIdx;
++    auto const isLocalExpert = localExpertIdx >= 0 && localExpertIdx < localExpertExtent &&
++                               (localExpertIdx & ((1 << params.mLocalExpertsStrideLog2) - 1)) == 0;
++    isLocalExpertPerExpert[ii] = isLocalExpert;
++    mappedLocalExpertIdx[ii] = localExpertIdx >> params.mLocalExpertsStrideLog2;
++    localExpertCount[ii] = isLocalExpert ? getBits(expertCount, ii) : 0;
++  }
++
+   // at this point, we are ready for the scan across all experts to get the
+   // thread-wise offsets across experts
+   // first, we need to reduce across our 4 experts into `numCta`
+   int32_t numCta = 0;
+ #pragma unroll
+   for (int ii = 0; ii < ExpertsPerThread; ++ii) {
+-    auto count = getBits(expertCount, ii);
++    auto count = localExpertCount[ii];
+     int32_t num;
+     if (params.mIsPow2) {
+       num = divUpLog2<int32_t>(count, params.mPaddingLog2);
+@@ -215,7 +232,7 @@
+   auto ctaOffsetExp = ctaOffset;
+ #pragma unroll
+   for (int ii = 0; ii < ExpertsPerThread; ++ii) {
+-    auto count = getBits(expertCount, ii);
++    auto count = localExpertCount[ii];
+     int32_t finalNumCta;
+     if (params.mIsPow2) {
+       finalNumCta = divUpLog2<int32_t>(count, params.mPaddingLog2);
+@@ -223,15 +240,11 @@
+       finalNumCta = divUpTileN<int32_t>(count, params.mTileTokensDim);
+     }
+ 
+-    auto expertIdx = threadIdx.x * ExpertsPerThread + ii;
+-    auto localExpertIdx = static_cast<int32_t>(expertIdx) - params.mLocalExpertsStartIdx;
+-    auto localExpertExtent = params.mNumLocalExperts << params.mLocalExpertsStrideLog2;
+-    auto isLocalExpert = localExpertIdx >= 0 && localExpertIdx < localExpertExtent &&
+-                         (localExpertIdx & ((1 << params.mLocalExpertsStrideLog2) - 1)) == 0;
+     // during the scan for expert offsets, we can already write out
+     // both `mPtrCtaIdxXyToBatchIdx` and `mPtrCtaIdxXyToMnLimit`
++    // Only local experts have CTAs, and batch indices address this rank's weight tensors.
+     for (int cta = 0; cta < finalNumCta; ++cta) {
+-      params.mPtrCtaIdxXyToBatchIdx[ctaOffsetExp + cta] = expertIdx;
++      params.mPtrCtaIdxXyToBatchIdx[ctaOffsetExp + cta] = mappedLocalExpertIdx[ii];
+       // Write CTA-level MnLimits using ctaTile = cgaTile / clusterSize
+       int32_t mnLimit1;
+       int32_t mnLimit2;
+@@ -243,10 +256,7 @@
+         mnLimit2 = mulTileN<int32_t>(ctaOffsetExp, params.mTileTokensDim) + count;
+       }
+       params.mPtrCtaIdxXyToMnLimit[ctaOffsetExp + cta] = min(mnLimit1, mnLimit2);
+-      // This warp path reserves remote-expert tiles but writes no live rows to them.
+-      int32_t paddingBegin =
+-          isLocalExpert ? min(mnLimit1, mnLimit2) : mnLimit1 - params.mTileTokensDim;
+-      initRoutingTilePadding(params.mPtrPermutedIdxToTokenIdx, paddingBegin, mnLimit1);
++      initRoutingTilePadding(params.mPtrPermutedIdxToTokenIdx, min(mnLimit1, mnLimit2), mnLimit1);
+     }
+     ctaOffsetExp += finalNumCta;
+   }
+@@ -269,7 +279,6 @@
+   // for this, we perform a scan similar to the one directly after the warp-scan:
+   // here, we keep the local offset for each of the thread's experts in a field
+   // of registers
+-  auto localExpertExtent = params.mNumLocalExperts << params.mLocalExpertsStrideLog2;
+   // Convert CTA-level ctaOffset back to token-space (CGA granularity)
+   int32_t finalExpertOffset[ExpertsPerThread];
+   if (params.mIsPow2) {
+@@ -281,9 +290,9 @@
+   for (int ii = 1; ii < ExpertsPerThread; ++ii) {
+     int32_t tmp;
+     if (params.mIsPow2) {
+-      tmp = divUpMulLog2<int32_t>(getBits(expertCount, ii - 1), params.mPaddingLog2);
++      tmp = divUpMulLog2<int32_t>(localExpertCount[ii - 1], params.mPaddingLog2);
+     } else {
+-      tmp = divUpMulTileN<int32_t>(getBits(expertCount, ii - 1), params.mTileTokensDim);
++      tmp = divUpMulTileN<int32_t>(localExpertCount[ii - 1], params.mTileTokensDim);
+     }
+     finalExpertOffset[ii] = finalExpertOffset[ii - 1] + tmp;
+   }
+@@ -303,11 +312,7 @@
+       // determine whether the offset for this expert and token changes
+       auto localOffsetToken = getBits(expertOffset[tokenIdx], ii);
+       auto isTokenRouted = getBits(expertOffset[tokenIdx + 1], ii) > localOffsetToken;
+-      // the expert index of this expert
+-      auto expertIdx = threadIdx.x * ExpertsPerThread + ii;
+-      auto localExpertIdx = static_cast<int32_t>(expertIdx) - params.mLocalExpertsStartIdx;
+-      auto isLocalExpert = localExpertIdx >= 0 && localExpertIdx < localExpertExtent &&
+-                           (localExpertIdx & ((1 << params.mLocalExpertsStrideLog2) - 1)) == 0;
++      auto isLocalExpert = isLocalExpertPerExpert[ii];
+       // the permuted index: we add the local offset relative to this expert and token
+       // to the global offset from the scan for this expert
+       auto permutedIdx = isLocalExpert ? finalExpertOffset[ii] + localOffsetToken : int32_t{-1};
+@@ -342,7 +347,7 @@
+   using OutputT = typename KernelParams::OutputT;
+   using InputT = typename KernelParams::InputT;
+   using TypePacked = PackedScoreIdx<OutputT>;
+-  __shared__ TypePacked __attribute((aligned(128))) smemPackedScoreIdx[NumWarps];
++  __shared__ TypePacked __align__(128) smemPackedScoreIdx[NumWarps];
+ 
+   uint32_t const clusterBlockRank = blockIdx.x;
+   int32_t const warpIdx = __shfl_sync(0xffffffff, threadIdx.x / WarpSize, 0);
+--- a/data/include/flashinfer/trtllm/fused_moe/RoutingCustomPolicy.cuh
++++ b/data/include/flashinfer/trtllm/fused_moe/RoutingCustomPolicy.cuh
+@@ -737,6 +737,8 @@
+ static constexpr int NumWarps = NumThreads / WarpSize;
+ 
+ static constexpr int MaxNumTokensSingleCluster = NumBlocksPerCluster * NumThreads;
++// CTAs of the smaller cluster that permutes mid-sized batches of precomputed top-k ids.
++static constexpr int NumBlocksPerSmallCluster = 4;
+ static constexpr int MaxNumTokensSingleClusterScores = NumBlocksPerCluster * NumWarps;
+ 
+ static constexpr int BlockKernelMaxNumTokens = 4;
+--- a/data/include/flashinfer/trtllm/fused_moe/RoutingKernel.cuh
++++ b/data/include/flashinfer/trtllm/fused_moe/RoutingKernel.cuh
+@@ -51,6 +51,21 @@
+ static constexpr char kReservedSMsForOverlappingEnv[] =
+     "FLASHINFER_TRTLLM_MOE_OVERLAP_RESERVED_SMS";
+ 
++// PDL trigger for a routing kernel whose global writes are read by the kernels after it. Every
++// thread of the CTA must call it after its last global write.
++// - The trigger counts for the whole CTA as soon as one thread runs it, so without the barrier
++//   a thread that finishes early lets the next kernel start while other threads still write.
++// - A trigger is not a memory fence. Writes are guaranteed visible at the start of the dependent
++//   grid only if a GPU-scope release fence comes before the trigger in the triggering thread
++//   (PTX ISA, griddepcontrol). The fence after the barrier covers the writes of the whole CTA.
++__device__ __forceinline__ void triggerDependentLaunchAfterWrites() {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++  __syncthreads();
++  __threadfence();
++  cudaTriggerProgrammaticLaunchCompletion();
++#endif
++}
++
+ // Parsed reserved-SM value and whether it came from the environment.
+ struct ReservedSMsForOverlappingConfig {
+   // Number of SMs to reserve for overlapping kernels.
+@@ -279,15 +294,24 @@
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
++// The NumBlocks CTAs of one cluster share the expanded indexes and exchange their histograms
++// through distributed shared memory. With NumBlocks == 1 a single CTA (no cluster) does all of it.
++// The CUDA headers declare the cluster intrinsics only for SM90+, so the statements using them are
++// compiled only there, also in branches that if constexpr discards. Below SM90 only the single-CTA
++// permutation of precomputed top-k ids compiles.
+ template <typename KernelParams, typename BaseType, int NumThreads, int NumWarps,
+           int MaxNumTopExperts, bool LoadExpertIdxFromGlobal = false,
+-          typename PrecomputedExpertId = int32_t>
++          typename PrecomputedExpertId = int32_t, int NumBlocks = NumBlocksPerCluster>
+ __device__ void routingPermutation(KernelParams params,
+                                    PackedScoreIdx<BaseType>* smemPackedScoreIdx,
+                                    int32_t const warpIdx, uint32_t const clusterBlockRank,
+                                    PrecomputedExpertId const* precomputedExpertIds = nullptr) {
+   using OutputT = typename KernelParams::OutputT;
+   using TypePacked = PackedScoreIdx<BaseType>;
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ < 900))
++  static_assert(NumBlocks == 1 && LoadExpertIdxFromGlobal,
++                "Below SM90 only the single-CTA permutation of precomputed top-k ids compiles");
++#endif
+ 
+   // When MaxNumExperts > NumThreads, each thread handles multiple experts. Use ceiling division
+   // so non-divisible expert tiers (notably E=896 with 256- or 512-thread cluster blocks) are
+@@ -300,9 +324,9 @@
+   static_assert(ExpertsPerThread * NumThreads >= MaxNumExperts,
+                 "Thread-local expert slots must cover MaxNumExperts");
+ 
+-  static constexpr int MaxNumTokensSingleCluster = NumBlocksPerCluster * NumThreads;
++  static constexpr int MaxNumTokensSingleCluster = NumBlocks * NumThreads;
+   // Number of threads in the cluster.
+-  static constexpr int NumThreadsPerCluster = NumThreads * NumBlocksPerCluster;
++  static constexpr int NumThreadsPerCluster = NumThreads * NumBlocks;
+   // same as max num tokens
+   static constexpr int MaxExpandedIdxPerThread =
+       (MaxNumTokensSingleCluster * MaxNumTopExperts + NumThreadsPerCluster - 1) /
+@@ -317,8 +341,8 @@
+   auto expandedIdxSize = params.mNumTokens * params.mTopK;
+ 
+   // number of experts may exceed number of threads — size by MaxNumExperts
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertCount[MaxNumExperts];
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertOffset[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertCount[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertOffset[MaxNumExperts];
+ 
+   // pre-fill the counts with 0 — each thread handles ExpertsPerThread experts
+ #pragma unroll
+@@ -352,9 +376,11 @@
+                               static_cast<int16_t>(params.mPtrTopKPacked[expandedIdx].idx)};
+       }
+     } else {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
+       TypePacked const* remoteSmem = cg::cluster_group::map_shared_rank(
+           smemPackedScoreIdx, expandedIdx / (NumWarps * params.mTopK));
+       scoreIdx = remoteSmem[expandedIdx % (NumWarps * params.mTopK)];
++#endif
+     }
+ 
+     expertIndexes[ii] = scoreIdx.idx;
+@@ -399,8 +425,14 @@
+     }
+   }
+   // Make local histogram (token counts per expert) available to all threads in the cluster.
+-  __cluster_barrier_arrive();
+-  __cluster_barrier_wait();
++  if constexpr (NumBlocks > 1) {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++    __cluster_barrier_arrive();
++    __cluster_barrier_wait();
++#endif
++  } else {
++    __syncthreads();
++  }
+ 
+   //
+   // Each thread now represents ExpertsPerThread experts
+@@ -418,27 +450,37 @@
+     blockExpertOffset[e] = 0;
+ 
+     if (expert < params.mNumExperts) {
+-      // Get the histogram bin from each rank for this expert.
+-      int32_t expertCounts[NumBlocksPerCluster];
++      if constexpr (NumBlocks == 1) {
++        count[e] = smemExpertCount[expert];
++      } else {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++        // Get the histogram bin from each rank for this expert.
++        int32_t expertCounts[NumBlocks];
+ #pragma unroll
+-      for (int rank = 0; rank < NumBlocksPerCluster; rank++) {
+-        int32_t const* remoteSmem = cg::cluster_group::map_shared_rank(smemExpertCount, rank);
+-        expertCounts[rank] = rank * NumWarps < params.mNumTokens ? remoteSmem[expert] : 0;
+-      }
++        for (int rank = 0; rank < NumBlocks; rank++) {
++          int32_t const* remoteSmem = cg::cluster_group::map_shared_rank(smemExpertCount, rank);
++          expertCounts[rank] = rank * NumWarps < params.mNumTokens ? remoteSmem[expert] : 0;
++        }
+ 
+-      // Compute an exclusive prefix sum of the block-local count.
++        // Compute an exclusive prefix sum of the block-local count.
+ #pragma unroll
+-      for (int rank = 0; rank < NumBlocksPerCluster; rank++) {
+-        if (rank == clusterBlockRank) {
+-          blockExpertOffset[e] = count[e];
++        for (int rank = 0; rank < NumBlocks; rank++) {
++          if (rank == clusterBlockRank) {
++            blockExpertOffset[e] = count[e];
++          }
++          count[e] += expertCounts[rank];
+         }
+-        count[e] += expertCounts[rank];
++#endif
+       }
+     }
+   }
+ 
+   // Arrive: we do not access distributed shared memory after this point.
+-  __cluster_barrier_arrive();
++  if constexpr (NumBlocks > 1) {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++    __cluster_barrier_arrive();
++#endif
++  }
+ 
+   // Compute the runtime config for projections
+   // Whether or not an expert is local is taken into account when smemExpertCount is computed
+@@ -467,7 +509,7 @@
+         params.mPtrNumTokensPerExpert[expert] = count[e];
+       }
+       // Strided loop to share this work between blocks.
+-      for (int32_t cta = clusterBlockRank; cta < numCta[e]; cta += NumBlocksPerCluster) {
++      for (int32_t cta = clusterBlockRank; cta < numCta[e]; cta += NumBlocks) {
+         const int32_t localExpertIdx =
+             (expert - params.mLocalExpertsStartIdx) >> params.mLocalExpertsStrideLog2;
+         params.mPtrCtaIdxXyToBatchIdx[ctaOffset[e] + cta] = localExpertIdx;
+@@ -516,7 +558,11 @@
+   // Wait: we cannot exit while other blocks may be accessing the current block's shared memory.
+   // Note: I observed a perf benefit to doing this before the final loop so the compiler can
+   // implement break with EXIT.
+-  __cluster_barrier_wait();
++  if constexpr (NumBlocks > 1) {
++#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++    __cluster_barrier_wait();
++#endif
++  }
+ 
+   // each thread has the same "expanded indexes" assigned to it as above
+   // at this point, we know the final offsets of experts and the offsets within
+@@ -552,11 +598,11 @@
+   // mPtrCtaIdxXyToMnLimit, mPtrNumNonExitingCtas, mPtrPermutedIdxSize, AND
+   // mPtrExpandedIdxToPermutedIdx / mPtrPermutedIdxToTokenIdx.
+   // Triggering before the permutation writes causes the consumer to read stale data → NaN.
+-#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
++  // The trigger takes effect for the whole CTA when its first thread reaches it, so trigger only
++  // after every thread of the CTA has written its part (see triggerDependentLaunchAfterWrites).
+   if (params.mUsePdl) {
+-    cudaTriggerProgrammaticLaunchCompletion();
++    triggerDependentLaunchAfterWrites();
+   }
+-#endif
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+@@ -581,7 +627,7 @@
+                 "MaxNumExperts must be a multiple of NumThreadsBlock");
+ 
+   // number of experts is bounded by MaxNumExperts (may exceed thread count)
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertCount[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertCount[MaxNumExperts];
+ 
+   // For unrolling.
+   uint32_t constexpr NumEltsPerThread = 8;
+@@ -683,9 +729,9 @@
+                 "MaxNumExperts must be a multiple of NumThreadsBlock");
+ 
+   // number of experts — shared memory sized by MaxNumExperts (may exceed thread count)
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertOffset[MaxNumExperts];
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertCount[MaxNumExperts];
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertTileOffset[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertOffset[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertCount[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertTileOffset[MaxNumExperts];
+   // BlockScan uses actual thread count; array overload handles ExpertsPerThread items per thread
+   using Scan = cub::BlockScan<int32_t, NumThreadsBlock, cub::BLOCK_SCAN_WARP_SCANS>;
+   __shared__ typename Scan::TempStorage tempStorage;
+@@ -938,12 +984,11 @@
+     }
+   }
+ 
+-#if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
+-  // Trigger secondary kernel.
++  // Trigger the secondary kernel only after every thread of the CTA wrote its permutation
++  // indices (see routingPermutation).
+   if (params.mUsePdl) {
+-    cudaTriggerProgrammaticLaunchCompletion();
++    triggerDependentLaunchAfterWrites();
+   }
+-#endif  // if (defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 900))
+ }
+ 
+ ////////////////////////////////////////////////////////////////////////////////////////////////////
+@@ -1000,8 +1045,8 @@
+   static constexpr int NumThreads = MaxNumExperts;
+   static_assert(MaxNumExperts <= 1024, "Coop kernel requires MaxNumExperts <= 1024");
+ 
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertCount[MaxNumExperts];
+-  __shared__ int32_t __attribute((aligned(128))) smemExpertOffset[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertCount[MaxNumExperts];
++  __shared__ int32_t __align__(128) smemExpertOffset[MaxNumExperts];
+   // needed for the exclusive sum of token offsets
+   using Scan = cub::BlockScan<int32_t, NumThreads, cub::BLOCK_SCAN_WARP_SCANS>;
+   __shared__ typename Scan::TempStorage tempStorage;
+@@ -1226,9 +1271,10 @@
+     }
+   }
+ 
+-  // Trigger the secondary kernel AFTER all global memory writes (including permutation indices).
++  // Trigger the secondary kernel AFTER all global memory writes (including permutation indices)
++  // of every thread in the CTA (see routingPermutation).
+   if (params.mUsePdl) {
+-    cudaTriggerProgrammaticLaunchCompletion();
++    triggerDependentLaunchAfterWrites();
+   }
+ }
+ #else

@@ -1,0 +1,11 @@
+Grouped MoE finalize
+
+kernels/build/python_kernels/qvac_grid/grouped_moe_finalize.py derives
+the local inverse-permutation lookup and weighted reduction from
+post_reorder_deepgemm_triton_kernel in python/sglang/kernels/ops/moe/
+ep_moe_kernels.py at SGLang 999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d.
+Upstream authors: SGLang contributors. License: Apache-2.0 (sglang.txt).
+
+QVAC Grid changes, Copyright 2026 Tether Data, S.A. de C.V.:
+one program per token and hidden tile, static route count, child-row slices,
+BF16 routed partial and fused shared-expert addition.
