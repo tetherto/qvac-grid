@@ -914,7 +914,7 @@ void gpu(bool kernel, const std::string& only = {}) {
     const auto directory = std::filesystem::path(std::getenv("QVAC_GRID_TEST_MHA_KERNEL_PACKAGE"));
     auto package = std::make_shared<AotKernelPackage>(
         KernelManifest::from_file(directory / "manifest.json"), directory);
-    package->preflight(package->manifest().architectures().front(), AotKernelPackage::build_target(), 1);
+    package->preflight(package->manifest().architectures().front(), AotKernelPackage::device_target(device.index()), 1);
     kernels = std::make_shared<PackageKernels>(std::move(package), 0);
   }
   if (only == "mla") { production_mla_gpu(kernels); return; }

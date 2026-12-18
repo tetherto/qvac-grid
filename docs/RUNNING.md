@@ -91,6 +91,12 @@ Run the command for your checkpoint from the repository root.
 `--model` points to the checkpoint directory. `--artifacts` accepts either
 the build's `artifacts/` directory (with `registry/`, `model_defaults/` and
 GPU packages) or a single package containing `manifest.json`.
+Packages are checked against the GPU the server runs on, not the target it
+was built for, so builds for several `QVAC_GRID_CUDA_ARCH` values can be
+installed into one prefix (`lib/qvac-grid/sm90`, `lib/qvac-grid/sm120`, ...).
+Point `--artifacts` at the directory of the GPU's target, for example
+`$PREFIX/lib/qvac-grid/sm120`; the registry and model defaults are found in
+its parent.
 
 The first start can take several minutes while the server loads weights,
 compiles kernels, captures CUDA graphs and runs [warmup](#startup-warmup).

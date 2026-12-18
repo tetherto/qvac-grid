@@ -62,7 +62,7 @@ DeepseekV41TpModelWorker::DeepseekV41TpModelWorker(Config args) {
     throw std::invalid_argument("chunked_prefill_size must be divisible by page_size");
   const auto physical_context=args.dspark ? ((args.context+reserve+page-1)/page)*page : args.context;
   package_=std::make_shared<AotKernelPackage>(KernelManifest::from_file(args.manifest),args.manifest.parent_path());
-  package_->preflight("DeepseekV41ForCausalLM",AotKernelPackage::build_target(),args.world_size);
+  package_->preflight("DeepseekV41ForCausalLM",AotKernelPackage::device_target(args.device),args.world_size);
   kernels_=std::make_shared<PackageKernels>(package_,args.device);
   if (args.fused_moe_finalize)
     Mxfp4HummingMoEMethod::prepare_grouped_finalize(*kernels_, n("hidden_size"), n("num_experts_per_tok"));

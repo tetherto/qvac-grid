@@ -1,5 +1,7 @@
 #include "qvac_grid/kernels/aot_kernel_package.h"
 
+#include <cuda_runtime.h>
+
 #include <algorithm>
 #include <cstdlib>
 #include <limits>
@@ -39,8 +41,13 @@ AotKernelPackage::loaded_artifact_ids() const {
   return {loaded_artifact_ids_.begin(), loaded_artifact_ids_.end()};
 }
 
-std::string_view AotKernelPackage::build_target() noexcept {
-  return QVAC_GRID_ARTIFACT_TARGET;
+std::string AotKernelPackage::device_target(int device) {
+  cudaDeviceProp properties{};
+  if (const cudaError_t status = cudaGetDeviceProperties(&properties, device);
+      status != cudaSuccess)
+    throw std::runtime_error("cannot query the kernel target of CUDA device " +
+                             std::to_string(device) + ": " + cudaGetErrorString(status));
+  return "sm" + std::to_string(properties.major * 10 + properties.minor);
 }
 
 void AotKernelPackage::preflight(

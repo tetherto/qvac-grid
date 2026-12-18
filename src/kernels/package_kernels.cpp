@@ -31,8 +31,7 @@ PackageKernels::PackageKernels(std::shared_ptr<const AotKernelPackage> package,
       status != cudaSuccess)
     throw std::runtime_error(std::string("cudaGetDeviceProperties: ") +
                              cudaGetErrorString(status));
-  const std::string device_target =
-      "sm" + std::to_string(properties.major * 10 + properties.minor);
+  const std::string device_target = AotKernelPackage::device_target(device_index_);
   if (package_->manifest().target() != device_target)
     throw std::runtime_error("AOT package " + package_->manifest().manifest_id() +
                              " is built for " + package_->manifest().target() +

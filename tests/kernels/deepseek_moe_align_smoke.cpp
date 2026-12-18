@@ -30,7 +30,7 @@ int main(int argc, char** argv) {
     c10::cuda::CUDAGuard guard(device);
     qvac_grid::AotKernelPackage package(
         qvac_grid::KernelManifest::from_file(argv[1]), argv[2]);
-    package.preflight("DeepseekV4ForCausalLM", qvac_grid::AotKernelPackage::build_target(), 4);
+    package.preflight("DeepseekV4ForCausalLM", qvac_grid::AotKernelPackage::device_target(device), 4);
     // The shared Marlin launchers (fused_marlin_moe's inactive-prefix alignment).
     const qvac_grid::PackageKernels kernels(
         std::shared_ptr<const qvac_grid::AotKernelPackage>(&package, [](const auto*) {}), device);

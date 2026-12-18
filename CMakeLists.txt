@@ -866,9 +866,6 @@ if(QVAC_GRID_XGRAMMAR_ROOT)
   target_link_libraries(qvac_grid_libtorch_runtime PUBLIC
     "${QVAC_GRID_XGRAMMAR_LIBRARY}")
 endif()
-# The kernel target this build serves (AotKernelPackage::preflight).
-set_property(SOURCE src/kernels/aot_kernel_package.cpp APPEND PROPERTY
-  COMPILE_DEFINITIONS "QVAC_GRID_ARTIFACT_TARGET=\"${QVAC_GRID_ARTIFACT_TARGET}\"")
 target_compile_options(qvac_grid_libtorch_runtime PRIVATE -O3)
 target_link_libraries(qvac_grid_libtorch_runtime
   PUBLIC
