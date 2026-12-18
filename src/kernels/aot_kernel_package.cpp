@@ -47,7 +47,11 @@ std::string AotKernelPackage::device_target(int device) {
       status != cudaSuccess)
     throw std::runtime_error("cannot query the kernel target of CUDA device " +
                              std::to_string(device) + ": " + cudaGetErrorString(status));
-  return "sm" + std::to_string(properties.major * 10 + properties.minor);
+  return compute_capability_target(properties.major, properties.minor);
+}
+
+std::string AotKernelPackage::compute_capability_target(int major, int minor) {
+  return "sm" + std::to_string(major * 10 + minor);
 }
 
 void AotKernelPackage::preflight(
@@ -55,8 +59,13 @@ void AotKernelPackage::preflight(
     std::string_view sm_target,
     std::int64_t tensor_parallel_size) const {
   manifest_.validate_production_abi();
-  if (!manifest_.supports_architecture(architecture) ||
-      manifest_.target() != sm_target || tensor_parallel_size <= 0) {
+  if (manifest_.target() != sm_target)
+    throw std::runtime_error("AOT package " + manifest_.manifest_id() +
+                             " is built for " + manifest_.target() +
+                             ", but the GPU is " + std::string(sm_target) +
+                             "; point --artifacts at the " + std::string(sm_target) +
+                             " packages");
+  if (!manifest_.supports_architecture(architecture) || tensor_parallel_size <= 0) {
     throw std::runtime_error(
         "AOT package does not match requested architecture/topology");
   }

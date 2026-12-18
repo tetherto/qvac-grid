@@ -1,8 +1,8 @@
 // Every package of one artifact target (<artifacts>/<target>/<package>/):
-// the device's kernel target selects it, preflight, TVM-FFI records equal to
-// the module spec's entries for the package and target, every TVM-FFI library
-// loads, and the loader rejects a missing entrypoint and a cross-ABI
-// substitution.
+// the device's kernel target selects it, preflight (which rejects another
+// target), TVM-FFI records equal to the module spec's entries for the package
+// and target, every TVM-FFI library loads, and the loader rejects a missing
+// entrypoint and a cross-ABI substitution.
 #include "qvac_grid/kernels/aot_kernel_package.h"
 #include "qvac_grid/utils/json.h"
 
@@ -53,6 +53,16 @@ void check_package(const std::filesystem::path& directory, const std::string& ta
   const auto architecture = manifest.architectures().front();
   qvac_grid::AotKernelPackage package(std::move(manifest), directory);
   package.preflight(architecture, target, tensor_parallel_size);
+  // A package of another GPU target is rejected naming both targets.
+  std::string mismatch;
+  try {
+    package.preflight(architecture, "sm1", tensor_parallel_size);
+  } catch (const std::runtime_error& error) {
+    mismatch = error.what();
+  }
+  require(mismatch.find("is built for " + target + ", but the GPU is sm1") !=
+              std::string::npos,
+          fail("preflight did not reject the sm1 target by name: " + mismatch));
 
   // The package ships only ahead-of-time modules: TVM-FFI kernel
   // libraries and C10 dispatcher libraries. Its FlashInfer, Triton,
