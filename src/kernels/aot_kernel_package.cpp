@@ -1,5 +1,7 @@
 #include "qvac_grid/kernels/aot_kernel_package.h"
 
+#include <cuda_runtime.h>
+
 #include <algorithm>
 #include <cstdlib>
 #include <limits>
@@ -39,8 +41,17 @@ AotKernelPackage::loaded_artifact_ids() const {
   return {loaded_artifact_ids_.begin(), loaded_artifact_ids_.end()};
 }
 
-std::string_view AotKernelPackage::build_target() noexcept {
-  return QVAC_GRID_ARTIFACT_TARGET;
+std::string AotKernelPackage::device_target(int device) {
+  cudaDeviceProp properties{};
+  if (const cudaError_t status = cudaGetDeviceProperties(&properties, device);
+      status != cudaSuccess)
+    throw std::runtime_error("cannot query the kernel target of CUDA device " +
+                             std::to_string(device) + ": " + cudaGetErrorString(status));
+  return compute_capability_target(properties.major, properties.minor);
+}
+
+std::string AotKernelPackage::compute_capability_target(int major, int minor) {
+  return "sm" + std::to_string(major * 10 + minor);
 }
 
 void AotKernelPackage::preflight(
@@ -48,8 +59,13 @@ void AotKernelPackage::preflight(
     std::string_view sm_target,
     std::int64_t tensor_parallel_size) const {
   manifest_.validate_production_abi();
-  if (!manifest_.supports_architecture(architecture) ||
-      manifest_.target() != sm_target || tensor_parallel_size <= 0) {
+  if (manifest_.target() != sm_target)
+    throw std::runtime_error("AOT package " + manifest_.manifest_id() +
+                             " is built for " + manifest_.target() +
+                             ", but the GPU is " + std::string(sm_target) +
+                             "; point --artifacts at the " + std::string(sm_target) +
+                             " packages");
+  if (!manifest_.supports_architecture(architecture) || tensor_parallel_size <= 0) {
     throw std::runtime_error(
         "AOT package does not match requested architecture/topology");
   }

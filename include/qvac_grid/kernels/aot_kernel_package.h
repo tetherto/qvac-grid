@@ -16,7 +16,9 @@ namespace qvac_grid {
 
 // Two-phase native loader for the release-generated AOT kernel package.
 // preflight() performs all compatibility and integrity checks without touching
-// CUDA. Worker processes call the load methods only after device binding.
+// CUDA; its caller supplies the device's kernel target, which device_target()
+// queries through the CUDA runtime. Worker processes call the load methods only
+// after device binding.
 class AotKernelPackage final {
  public:
   AotKernelPackage(KernelManifest manifest,
@@ -25,8 +27,12 @@ class AotKernelPackage final {
   void preflight(std::string_view architecture,
                  std::string_view sm_target,
                  std::int64_t tensor_parallel_size) const;
-  // The kernel target this build serves (QVAC_GRID_CUDA_ARCH, e.g. "sm90").
-  [[nodiscard]] static std::string_view build_target() noexcept;
+  // The kernel target of CUDA device `device` (e.g. "sm90" for compute
+  // capability 9.0). Packages are selected by the GPU they run on, so one
+  // installation can carry the packages of several targets.
+  [[nodiscard]] static std::string device_target(int device);
+  // The kernel target of compute capability major.minor.
+  [[nodiscard]] static std::string compute_capability_target(int major, int minor);
 
   [[nodiscard]] std::unique_ptr<AotLibrary> load_tvm_ffi(
       const KernelArtifactRecord& artifact) const;

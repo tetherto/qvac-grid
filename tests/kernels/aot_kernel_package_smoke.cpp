@@ -1,7 +1,8 @@
 // Every package of one artifact target (<artifacts>/<target>/<package>/):
-// preflight, TVM-FFI records equal to the module spec's entries for the
-// package and target, every TVM-FFI library loads, and the loader rejects a
-// missing entrypoint and a cross-ABI substitution.
+// the device's kernel target selects it, preflight (which rejects another
+// target), TVM-FFI records equal to the module spec's entries for the package
+// and target, every TVM-FFI library loads, and the loader rejects a missing
+// entrypoint and a cross-ABI substitution.
 #include "qvac_grid/kernels/aot_kernel_package.h"
 #include "qvac_grid/utils/json.h"
 
@@ -52,6 +53,16 @@ void check_package(const std::filesystem::path& directory, const std::string& ta
   const auto architecture = manifest.architectures().front();
   qvac_grid::AotKernelPackage package(std::move(manifest), directory);
   package.preflight(architecture, target, tensor_parallel_size);
+  // A package of another GPU target is rejected naming both targets.
+  std::string mismatch;
+  try {
+    package.preflight(architecture, "sm1", tensor_parallel_size);
+  } catch (const std::runtime_error& error) {
+    mismatch = error.what();
+  }
+  require(mismatch.find("is built for " + target + ", but the GPU is sm1") !=
+              std::string::npos,
+          fail("preflight did not reject the sm1 target by name: " + mismatch));
 
   // The package ships only ahead-of-time modules: TVM-FFI kernel
   // libraries and C10 dispatcher libraries. Its FlashInfer, Triton,
@@ -137,13 +148,27 @@ void check_package(const std::filesystem::path& directory, const std::string& ta
 
 int main(int argc, char** argv) {
   try {
-    if (argc != 3) {
+    if (argc != 4) {
       throw std::runtime_error(
-          "usage: aot_kernel_package_smoke TARGET_ARTIFACT_DIR TVM_FFI_MODULE_SPEC");
+          "usage: aot_kernel_package_smoke TARGET_ARTIFACT_DIR TVM_FFI_MODULE_SPEC DEVICE");
     }
     auto root = std::filesystem::path(argv[1]).lexically_normal();
     if (root.filename().empty()) root = root.parent_path();
     const std::string target = root.filename().string();
+    // The device, not the configured build, names the packages that apply.
+    const int device = std::stoi(argv[3]);
+    const auto device_target = qvac_grid::AotKernelPackage::device_target(device);
+    require(device_target == target,
+            "device " + std::to_string(device) + " is " + device_target +
+                ", but the packages under test are " + target);
+    bool missing_device_rejected = false;
+    try {
+      (void)qvac_grid::AotKernelPackage::device_target(-1);
+    } catch (const std::runtime_error& error) {
+      missing_device_rejected =
+          std::string(error.what()).find("CUDA device -1") != std::string::npos;
+    }
+    require(missing_device_rejected, "a nonexistent device was given a kernel target");
     std::ifstream stream(argv[2]);
     if (!stream) throw std::runtime_error(std::string("cannot read ") + argv[2]);
     std::ostringstream text;

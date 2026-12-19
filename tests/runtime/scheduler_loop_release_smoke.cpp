@@ -616,7 +616,7 @@ int main(int argc, char **argv) {
     const auto directory = std::filesystem::path(package_path);
     auto package = std::make_shared<AotKernelPackage>(
         KernelManifest::from_file(directory / "manifest.json"), directory);
-    package->preflight(package->manifest().architectures().front(), AotKernelPackage::build_target(), 1);
+    package->preflight(package->manifest().architectures().front(), AotKernelPackage::device_target(0), 1);
     hicache_test_kernels = std::make_shared<PackageKernels>(std::move(package), 0);
     for (bool enabled : {false, true})
       for (const std::string policy : {"write_through", "write_through_selective", "write_back"})

@@ -74,7 +74,7 @@ void replay(const json::Value& c) {
       const auto directory = std::filesystem::path(std::getenv("QVAC_GRID_TEST_MHA_KERNEL_PACKAGE"));
       auto package = std::make_shared<AotKernelPackage>(
           KernelManifest::from_file(directory / "manifest.json"), directory);
-      package->preflight(package->manifest().architectures().front(), AotKernelPackage::build_target(), 1);
+      package->preflight(package->manifest().architectures().front(), AotKernelPackage::device_target(0), 1);
       kernels = std::make_shared<PackageKernels>(package, 0);
     }
     LayerTransferBufferInfo info;
@@ -135,7 +135,7 @@ void replay(const json::Value& c) {
       const auto directory = std::filesystem::path(std::getenv("QVAC_GRID_TEST_MHA_KERNEL_PACKAGE"));
       auto package = std::make_shared<AotKernelPackage>(
           KernelManifest::from_file(directory / "manifest.json"), directory);
-      package->preflight(package->manifest().architectures().front(), AotKernelPackage::build_target(), 1);
+      package->preflight(package->manifest().architectures().front(), AotKernelPackage::device_target(0), 1);
       auto kernels = std::make_shared<PackageKernels>(package, 0);
       auto selected = make_mha_transfer_kernels(kernels,
           (2 / groups) * width * info.k_buffers[0].element_size(), page, layout, !strided);
@@ -171,7 +171,7 @@ void replay(const json::Value& c) {
       auto package = std::make_shared<AotKernelPackage>(
           KernelManifest::from_file(directory / "manifest.json"), directory);
       package->preflight(package->manifest().architectures().front(),
-                         AotKernelPackage::build_target(), 1);
+                         AotKernelPackage::device_target(0), 1);
       auto kernels = std::make_shared<PackageKernels>(package, 0);
       pool = make_mamba_kernel_l2_binding(host, make_mamba_transfer_kernels(kernels));
       // The binding must retain the package through completion.

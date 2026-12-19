@@ -62,7 +62,7 @@ DeepseekV4TpModelWorker::DeepseekV4TpModelWorker(Config config)
                                                 config.artifacts);
   package_->preflight(config.dspark ? "DeepseekV4ForCausalLMDSpark"
                                     : "DeepseekV4ForCausalLM",
-                      AotKernelPackage::build_target(), config.world_size);
+                      AotKernelPackage::device_target(config.device), config.world_size);
   // The shared Sampler's kernels (FlashInfer sampling, the penalty and
   // seeded-sampling Triton kernels) and DeepGEMM's, compiled at run time.
   sampling_kernels_ = std::make_shared<PackageKernels>(package_, config.device);

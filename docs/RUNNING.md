@@ -58,14 +58,20 @@ land in the compile cache, so later starts are fast.
 ### Installed server
 
 After [installing the server](DISTRIBUTION.md#install-the-server), set
-the sidecar path and point `--artifacts` at the installed packages.
-For example, for a two-GPU Qwen launch, run
+the sidecar path and point `--artifacts` at the installed packages of the
+GPU's target. Packages are checked against the GPU the server runs on, not
+the target it was built for, so builds for several `QVAC_GRID_CUDA_ARCH`
+values can be installed into one prefix (`lib/qvac-grid/sm90`,
+`lib/qvac-grid/sm120`, ...); the registry and model defaults are found in
+the target directory's parent. Pass the target directory rather than
+`lib/qvac-grid`: a model packaged for several targets would otherwise match
+more than one manifest. For example, for a two-GPU Qwen launch on H100, run
 
 ```bash
 PREFIX=/path/to/install
 export QVAC_GRID_TRITON_COMPILE_SCRIPT="$PREFIX/share/qvac-grid/tools/aot/triton_compile_sidecar.py"
 export CUDA_DISABLE_PTX_JIT=1
-"$PREFIX/bin/qvac_grid_server" --artifacts "$PREFIX/lib/qvac-grid" \
+"$PREFIX/bin/qvac_grid_server" --artifacts "$PREFIX/lib/qvac-grid/sm90" \
   --model /path/to/Qwen3.8-27B --tp-size 2
 ```
 
@@ -90,7 +96,9 @@ export QVAC_GRID_CUTE_DSL_RUNTIME=/opt/nvidia-cute-dsl/nvidia_cutlass_dsl/cu13/l
 Run the command for your checkpoint from the repository root.
 `--model` points to the checkpoint directory. `--artifacts` accepts either
 the build's `artifacts/` directory (with `registry/`, `model_defaults/` and
-GPU packages) or a single package containing `manifest.json`.
+GPU packages) or a single package containing `manifest.json`. With
+packages for several targets, pass the GPU's target directory, as in
+[Installed server](#installed-server).
 
 The first start can take several minutes while the server loads weights,
 compiles kernels, captures CUDA graphs and runs [warmup](#startup-warmup).

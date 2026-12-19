@@ -724,7 +724,7 @@ qvac_grid_ctest(qvac_grid_eagle_step_smoke
 qvac_grid_ctest(qvac_grid_aot_bridge_smoke GPUS 1 LABELS gpu ARGS @COMMON_OPS@)
 # Every package of the build's artifact target against the TVM-FFI module spec.
 qvac_grid_ctest(qvac_grid_aot_kernel_package_smoke GPUS 1 LABELS gpu kernels
-  ARGS @TARGET_PKGS@ ${QVAC_GRID_KERNEL_SPECS_DIR}/tvm_ffi_modules.json)
+  ARGS @TARGET_PKGS@ ${QVAC_GRID_KERNEL_SPECS_DIR}/tvm_ffi_modules.json @DEVICE@)
 qvac_grid_ctest(qvac_grid_deep_gemm_aot_smoke GPUS 1 LABELS gpu deepseek
   ARGS @DS_PKG@/manifest.json @DS_PKG@ @DEVICE@)
 qvac_grid_ctest(qvac_grid_deepseek_aot_ops_smoke GPUS 1 LABELS gpu deepseek
