@@ -8,7 +8,8 @@ Development/release tool. Inputs:
   (custom_op, runner, bucketed input shapes, extras); values are
   [runner, tactic], with a profiling signature in 0.7.2 and optional
   timing statistics as a fourth field in 0.7.4.
-* Triton autotune results (<triton cache>/<id>/<kernel>.autotune.json).
+* Triton autotune results (<triton cache>/<id>/<kernel>.autotune.json);
+  boolean key entries are recorded as 1 and 0.
 
 Winners equal to the fallback tactic -1 are omitted (a miss selects the same).
 
@@ -176,7 +177,10 @@ def triton_rows(paths: list[Path]) -> list[dict]:
         timings = data["configs_timings"]
         best = min(timings, key=lambda entry: entry[1][0])[0]
         rows.append({"kernel": path.name.removesuffix(".autotune.json"),
-                     "key": data["key"],
+                     # Boolean constexprs are key dimensions: the native table reads
+                     # the key's leading numbers, so record them as 1 and 0.
+                     "key": [int(value) if isinstance(value, bool) else value
+                             for value in data["key"]],
                      "config": {**best["kwargs"], "num_warps": best["num_warps"],
                                 "num_stages": best["num_stages"],
                                 "num_ctas": best["num_ctas"]}})

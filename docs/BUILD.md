@@ -85,7 +85,7 @@ docker run --rm -v "$PWD:/src" -w /src qvac-grid-build \
 
 The image defaults to H100. Set `--build-arg QVAC_GRID_TORCH_CUDA_ARCH_LIST=12.0a`
 for RTX 5090. For B300, FlashMLA requires nvcc 13.1 or later. Use both
-build arguments below and follow the [SM103 preparation steps](../kernels/BUILD.md#revision-records).
+build arguments below.
 
 ```bash
 docker build -f docker/build.Dockerfile -t qvac-grid-build-sm103 \
@@ -190,7 +190,7 @@ Match `TORCH_CUDA_ARCH_LIST` to the release preset. Each preset enables
 | GPU | Preset | Torch architecture | Build requirement |
 |---|---|---|---|
 | H100 | `release-sm90` | `9.0a` | Reference image |
-| B300 | `release-sm103` | `10.3a` | [Newer CUDA image](#docker-image) and [prepared package templates](../kernels/BUILD.md#revision-records) |
+| B300 | `release-sm103` | `10.3a` | [Newer CUDA image](#docker-image) |
 | RTX 5090 | `release-sm120` | `12.0a` | Override the image's architecture |
 | DGX Spark (GB10) | `release-sm121` | `12.1a` | Native ARM64 toolchain |
 

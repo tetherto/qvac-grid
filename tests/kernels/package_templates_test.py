@@ -263,7 +263,12 @@ class PackageTemplates(unittest.TestCase):
             self.assertNotRegex(row["file"], "marlin|flash_ops|flashmla")
             self.assertEqual(row["selectors"].get("tp_independent"), "true")
         recipes = {r["operation"]: r for r in manifest["flashinfer_modules"]}
-        self.assertEqual(set(recipes), {"trtllm_fmha", "trtllm_fused_moe", "sampling"})
+        core = {"trtllm_fmha", "trtllm_fused_moe", "sampling"}
+        if at_pin(manifest):
+            # The pinned specs add recipes; equality with them is checked below.
+            self.assertLessEqual(core, set(recipes))
+        else:
+            self.assertEqual(set(recipes), core)
         operations = {r["semantic_operation"] for r in manifest["kernels"]}
         self.assertTrue({"speculative_tree", "speculative_sampling_4_True"} <= operations)
         if at_pin(manifest):
@@ -272,8 +277,10 @@ class PackageTemplates(unittest.TestCase):
                              "manifest recipes differ from the sidecar's pinned recipes")
         self.assertIn("__tvm_ffi_trtllm_fp4_block_scale_moe",
                       recipes["trtllm_fused_moe"]["entrypoints"])
+        # Preparation for the pinned commit adds the Triton call ABIs.
         self.assertEqual({d["name"] for d in manifest["data_files"]},
-                         {"custom_all_reduce_v2", "tuning", "kernel_dispatch"})
+                         {"custom_all_reduce_v2", "tuning", "kernel_dispatch"}
+                         | ({"triton_call_abis"} if at_pin(manifest) else set()))
         policy = json.loads((TEMPLATES / "sm103/glm5_next/kernel_dispatch.json").read_text())
         self.assertEqual(policy["hc_prenorm"], {
             "header": "deep_gemm/impls/sm100_tf32_hc_prenorm_gemm.cuh",
@@ -287,13 +294,24 @@ class PackageTemplates(unittest.TestCase):
         keys = [(r["kernel"], tuple(r["key"])) for r in tuning["tables"][0]["triton"]]
         self.assertTrue(keys, "default single-token KDA reroute needs recorded tuning")
         self.assertEqual(len(keys), len(set(keys)), "ambiguous Triton tuning key")
-        # The pinned tiny-GEMM selector fits N/split in one SM wave. Devices
-        # with 144-287 SMs select split=2 here; 96-143 SMs select split=3.
-        # Retain both specializations so selection stays device-derived.
-        router_splits = {r["selectors"].get("n_split") for r in manifest["kernels"]
-                         if r["selectors"].get("n") == "288"
-                         and r["selectors"].get("k") == "4096"}
-        self.assertGreaterEqual(router_splits, {"2", "3"})
+        # Selection of the router GEMM's split stays device-derived.
+        router = [r for r in manifest["kernels"] if r["selectors"].get("n") == "288"
+                  and r["selectors"].get("k") == "4096"]
+        if at_pin(manifest):
+            # At the pin one tiny_gemm module holds every legal schedule and
+            # the server chooses with the device's cluster occupancy.
+            router, = router
+            self.assertEqual(router["selectors"]["operation_family"], "tiny_gemm")
+            clusters = {s[1] for s in json.loads(router["selectors"]["mma_schedules"])}
+            self.assertGreaterEqual(clusters, {2, 3})
+            self.assertIn("tiny_gemm_schedule_probe",
+                          {r["semantic_operation"] for r in manifest["kernels"]})
+        else:
+            # The earlier tiny-GEMM selector fits N/split in one SM wave.
+            # Devices with 144-287 SMs select split=2 here; 96-143 SMs select
+            # split=3. Retain both specializations.
+            router_splits = {r["selectors"].get("n_split") for r in router}
+            self.assertGreaterEqual(router_splits, {"2", "3"})
         # Pooled DSA decode needs the DeepSeek V4 top-k plan/transform module.
         # Its persistent grids must match the recorded probe.
         records = {r["semantic_operation"]: r for r in manifest["kernels"]}

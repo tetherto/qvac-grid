@@ -6,6 +6,7 @@ import ast
 import collections
 import json
 import os
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -121,12 +122,22 @@ class TargetProfileTest(unittest.TestCase):
         ids = {entry.get('aot_manifest_id') for entry in registry['entries']}
         ids.update(x for entry in registry['entries'] for x in entry.get('aot_manifest_ids', []))
         packages = REPO/'kernels/packages'
-        for path in [*packages.glob('sm90/*/manifest.json'), packages/'sm121/qwen3_5/manifest.json']:
+        sm103 = sorted(packages.glob('sm103/*/manifest.json'))
+        self.assertTrue(sm103)
+        for path in [*packages.glob('sm90/*/manifest.json'), *sm103,
+                     packages/'sm121/qwen3_5/manifest.json']:
             manifest = json.loads(path.read_text())
             self.assertEqual(manifest['upstream_sglang_commit'], pin)
             self.assertEqual(manifest['qualification_revision'], pin)
             self.assertFalse(manifest['preparation_only'])
+            self.assertNotIn('pending_abi_migration', manifest)
             self.assertIn(manifest['manifest_id'], ids)
+        for path in sm103:
+            # Re-recorded on a B300 at the pin, not carried over from an older revision.
+            manifest = json.loads(path.read_text())
+            table, = json.loads((path.parent/'tuning.json').read_text())['tables']
+            self.assertTrue(table['_metadata']['gpu'].startswith('NVIDIA B300'))
+            self.assertEqual(manifest['reference_data_revisions']['tuning.json']['flashinfer'], pin)
         package = packages/'sm121/qwen3_5'
         manifest = json.loads((package/'manifest.json').read_text())
         rope = next(r for r in manifest['kernels']
@@ -324,17 +335,46 @@ class TargetProfileTest(unittest.TestCase):
             self.assertEqual(modified, {p.name: p.stat().st_mtime_ns for p in out.glob('*.json')})
         self.assertEqual(before, {p: p.read_bytes() for p in before})
 
+    @staticmethod
+    def older_template_repo(root, profile, stale=3, lacking=('hicache_tma', 'transfer_mamba')):
+        """A repository root whose sm103/glm5_next template predates the pin.
+
+        The committed template records the build's revision, which preparation
+        copies unchanged. This one carries the profile's reference revision,
+        `stale` records of deferred modules and none of the `lacking`
+        operations, as a template from that revision would.
+        """
+        (root/'kernels').mkdir(parents=True)
+        (root/'kernels/specs').symlink_to(REPO/'kernels/specs')
+        template = root/'kernels/packages/sm103/glm5_next'
+        shutil.copytree(REPO/'kernels/packages/sm103/glm5_next', template)
+        data = json.loads((template/'manifest.json').read_text())
+        settings = json.loads(profile.read_text())
+        deferred = sorted(settings['deferred_tvm_modules'])
+        for key in ('qualification_revision', 'reference_data_revisions', 'preparation_only',
+                    'pending_abi_migration', 'reference_revision'):
+            data.pop(key, None)
+        data['upstream_sglang_commit'] = settings['reference_revision']
+        kernels = [r for r in data['kernels'] if r['semantic_operation'] not in lacking
+                   and r['file'].removeprefix('libqvac_grid_jit_').rsplit('_', 1)[0] not in deferred]
+        kernels += [dict(kernels[0], file=f'libqvac_grid_jit_{module}_sm103a.so',
+                         semantic_operation=module) for module in deferred[:stale]]
+        data['kernels'] = kernels
+        (template/'manifest.json').write_text(json.dumps(data, indent=2) + '\n')
+        return root
+
     def test_sm103_preparation_drops_only_deferred_module_records(self):
         profile = REPO / 'kernels/specs/targets/production.json'
         deferred = json.loads(profile.read_text())['deferred_tvm_modules']
-        template = {r['file'] for r in json.loads(
-            (REPO/'kernels/packages/sm103/glm5_next/manifest.json').read_text())['kernels']}
-        stale = {f for f in template if f.removeprefix('libqvac_grid_jit_').rsplit('_', 1)[0] in deferred}
-        self.assertEqual(len(stale), 3)
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
+            repo = self.older_template_repo(out/'repo', profile)
+            template = {r['file'] for r in json.loads(
+                (repo/'kernels/packages/sm103/glm5_next/manifest.json').read_text())['kernels']}
+            stale = {f for f in template if f.removeprefix('libqvac_grid_jit_').rsplit('_', 1)[0] in deferred}
+            self.assertEqual(len(stale), 3)
             target_profile.materialize(profile, out)
-            with patch.object(target_profile, 'REPO', REPO):
+            with patch.object(target_profile, 'REPO', repo):
                 target_profile.packages(profile, out, 'sm103', out/'templates')
             prepared = {r['file'] for r in json.loads(
                 (out/'templates/glm5_next/manifest.json').read_text())['kernels']}
@@ -346,14 +386,15 @@ class TargetProfileTest(unittest.TestCase):
         profile = REPO / 'kernels/specs/targets/production.json'
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory)
+            repo = self.older_template_repo(out/'repo', profile)
             target_profile.materialize(profile, out)
             for target, package, operation, selectors in (
                     ('sm103', 'glm5_next', 'hicache_tma', {'hicache_transfer': 'tma'}),
                     ('sm103', 'glm5_next', 'transfer_mamba', {})):
                 committed = json.loads(
-                    (REPO/'kernels/packages'/target/package/'manifest.json').read_text())
+                    (repo/'kernels/packages'/target/package/'manifest.json').read_text())
                 self.assertNotIn(operation, {r['semantic_operation'] for r in committed['kernels']})
-                with patch.object(target_profile, 'REPO', REPO):
+                with patch.object(target_profile, 'REPO', repo):
                     target_profile.packages(profile, out, target, out/'templates'/target)
                 prepared = json.loads(
                     (out/'templates'/target/package/'manifest.json').read_text())

@@ -14,25 +14,26 @@ Optional prebuilt cache bundles carry a separate inventory generated with
 | sm103/deepseek_v41_tp4 | FlashMLA | 1 | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
 | sm103/deepseek_v41_tp4 | SGLang JIT (tvm-ffi) module | 12 | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp4 | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 |
-| sm103/deepseek_v41_tp4 | SGLang JIT (tvm-ffi) module | 31 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
+| sm103/deepseek_v41_tp4 | SGLang JIT (tvm-ffi) module | 37 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp4 | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp4 | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | 1 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp4 | sgl-kernel common_ops | 1 | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
 | sm103/deepseek_v41_tp8 | FlashMLA | 1 | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
 | sm103/deepseek_v41_tp8 | SGLang JIT (tvm-ffi) module | 12 | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp8 | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 |
-| sm103/deepseek_v41_tp8 | SGLang JIT (tvm-ffi) module | 32 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
+| sm103/deepseek_v41_tp8 | SGLang JIT (tvm-ffi) module | 99 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp8 | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp8 | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | 2 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/deepseek_v41_tp8 | sgl-kernel common_ops | 1 | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
-| sm103/glm5_next | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
-| sm103/glm5_next | SGLang JIT (tvm-ffi) module | 42 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
+| sm103/glm5_next | SGLang JIT (tvm-ffi) module | 2 | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
+| sm103/glm5_next | SGLang JIT (tvm-ffi) module | 131 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm5_next | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm5_next | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | 5 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm5_next | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | 1 | SGLang, Apache-2.0; vLLM, Apache-2.0; causal-conv1d, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm5_next | sgl-kernel common_ops | 1 | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
-| sm103/glm_moe_dsa | SGLang JIT (tvm-ffi) module | 14 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
+| sm103/glm_moe_dsa | SGLang JIT (tvm-ffi) module | 25 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm_moe_dsa | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
+| sm103/glm_moe_dsa | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | 2 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
 | sm103/glm_moe_dsa | sgl-kernel common_ops | 1 | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause |
 | sm120/qwen3_5 | SGLang JIT (tvm-ffi) module | 1 | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 |
 | sm120/qwen3_5 | SGLang JIT (tvm-ffi) module | 25 | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 |
@@ -92,175 +93,351 @@ Optional prebuilt cache bundles carry a separate inventory generated with
 | Apache TVM FFI headers, Apache-2.0 | apache-tvm-ffi.txt, apache-tvm-ffi-NOTICE.txt |
 | LibTorch (PyTorch) headers, BSD-3-Clause | pytorch.txt |
 
-## Every binary (768)
+## Every binary (944)
 
 | Package | File | Built from | Licenses | Validated SHA-256 (prefix) |
 |---|---|---|---|---|
-| sm103/deepseek_v41_tp4 | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7b6fc6e590237080` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_flashmla_sm103_aot.so` | FlashMLA | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `90dfda4df5296e36` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_clamp_position_int64_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1acf9774b9260b5` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e541144037fdf1e8` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_cuda_ipc_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `809b4ba6f8d7bec8` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `061713a57057a80c` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `09f1e551b8ba84f2` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `c353be436a24541c` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `8ce71be842cb3610` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `9e46a4f05222fab2` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `2fefaca91f5d71c7` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b9c63658496ce1e8` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `cc71cf80c2617c7a` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `cdd15cf71b55c38f` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `2b3cb3289426c9c4` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b1137b2352bf33d4` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `d4a2d3c6bf9bf296` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `252f6f9a56d948a9` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_block_amax_true_bf16_t_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `30d8c7058773e830` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_c1_decode_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6f9d2b083a5ebd1c` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_c2_512_64_128_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1bb9bd76786526bf` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_candidate_block_table_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9ae162603ebbf9fb` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_flashmla_sched_meta_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2350ace2a4de3f53` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_fused_rope_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c4c69871cd70ed42` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `37fa45dec1cb43ca` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61edcba09d1b956f` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_q_rope_pack_128_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `84f16f2690ef6e09` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_main_k_norm_rope_flashmla_bf16_t_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4bdda510a1fee664` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_main_q_norm_rope_bf16_t_512_64_false_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ac93a6873ad327c6` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_metadata_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `abab96704501d8fa` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fb59cbc295cbd76f` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_topk_bf16_small_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 | `a2f016be20f94f87` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `be6364ec47385ce9` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_fused_rope_wo_a_g2_m16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2a0600e4e6a7db32` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_fused_rope_wo_a_g2_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6e6ab5bcf85ef8c7` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_mhc_post_combine_norm_prefill_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `16405324adef51bb` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_4_5120_1_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1d05b9fdf13d9506` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_4_5120_6_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f6759544ef581482` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_combine_norm_quant_4_5120_6_5_true_fp32_t_true_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `57e92c9267da5745` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e788cd23da49307f` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_pull_fp32_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `beb6386550324f59` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_push_fp32_t_true_world4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `37288d7bf6e60439` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ae75096a202a3c48` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_small_gemm_bf16_N128K512Trait_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `772b7047525b6674` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_small_gemm_bf16_N32K5120Trait_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `54906a9b533f55ec` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_n_gemm_128_5120_16_1_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5994e0b64b0e6a9f` |
-| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_n_gemm_384_5120_16_3_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c88646ce8c7f217e` |
-| sm103/deepseek_v41_tp4 | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `e3e7de6c98cd6bd0` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7b6fc6e590237080` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_dp_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `67f03cfc1cbdc590` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_flashmla_sm103_aot.so` | FlashMLA | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `90dfda4df5296e36` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_clamp_position_int64_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1acf9774b9260b5` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e541144037fdf1e8` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_cuda_ipc_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `809b4ba6f8d7bec8` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `061713a57057a80c` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_custom_all_reduce_bf16_t_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2dbe55bc226933f2` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `09f1e551b8ba84f2` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `c353be436a24541c` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `8ce71be842cb3610` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `9e46a4f05222fab2` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `2fefaca91f5d71c7` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b9c63658496ce1e8` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `cc71cf80c2617c7a` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `cdd15cf71b55c38f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `2b3cb3289426c9c4` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b1137b2352bf33d4` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `d4a2d3c6bf9bf296` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `252f6f9a56d948a9` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_block_amax_true_bf16_t_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `30d8c7058773e830` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_c1_decode_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6f9d2b083a5ebd1c` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_c2_512_64_128_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1bb9bd76786526bf` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_candidate_block_table_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9ae162603ebbf9fb` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_flashmla_sched_meta_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2350ace2a4de3f53` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_fused_rope_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c4c69871cd70ed42` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `37fa45dec1cb43ca` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61edcba09d1b956f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_q_rope_pack_128_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `84f16f2690ef6e09` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_main_k_norm_rope_flashmla_bf16_t_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4bdda510a1fee664` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_main_q_norm_rope_bf16_t_512_64_false_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ac93a6873ad327c6` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_metadata_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `abab96704501d8fa` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fb59cbc295cbd76f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_topk_bf16_small_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 | `a2f016be20f94f87` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `be6364ec47385ce9` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_fused_rope_wo_a_g2_m16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2a0600e4e6a7db32` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_fused_rope_wo_a_g2_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6e6ab5bcf85ef8c7` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_mhc_post_combine_norm_prefill_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `16405324adef51bb` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_8_5120_1_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ca0f4f2e39b5b8bc` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_8_5120_6_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1994d3a173de75a9` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_combine_norm_quant_8_5120_6_5_true_fp32_t_true_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e09399c90c41f3b5` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e788cd23da49307f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_pull_fp32_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `beb6386550324f59` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_push_fp32_t_true_world8_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `daa65ff82df4678f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ae75096a202a3c48` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_small_gemm_bf16_N128K512Trait_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `772b7047525b6674` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_small_gemm_bf16_N32K5120Trait_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `54906a9b533f55ec` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_n_gemm_128_5120_16_1_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5994e0b64b0e6a9f` |
-| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_n_gemm_384_5120_16_3_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c88646ce8c7f217e` |
-| sm103/deepseek_v41_tp8 | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `e3e7de6c98cd6bd0` |
-| sm103/glm5_next | `libqvac_grid_dp_column_gather_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `84e6e5f1d86fc7f0` |
-| sm103/glm5_next | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bd0853a931c0d451` |
-| sm103/glm5_next | `libqvac_grid_dp_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `dacecc640d73a6c0` |
-| sm103/glm5_next | `libqvac_grid_dp_sparse_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ad7b99294163ecc3` |
-| sm103/glm5_next | `libqvac_grid_dp_sparse_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `eed03e80c909dcb0` |
-| sm103/glm5_next | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b3b374cc69cdb063` |
-| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ab46485c5672cb56` |
-| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cee5c2fbc6c09687` |
-| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b7f970f8df253382` |
-| sm103/glm5_next | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `72164fff42044c4a` |
-| sm103/glm5_next | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `341d50d0f5024e45` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4df08b02cd854a81` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_160_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ec1b38a7f06f75df` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `028c4a20847db291` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_224_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6a2374b262ced01d` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b9a64b295919cf9d` |
-| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f8ae8f97f4164c78` |
-| sm103/glm5_next | `libqvac_grid_jit_dsv3_fused_a_gemm_4096_2048_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1e41d3c00eb26114` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_eh_norm_4096_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7ab079a911ce4faa` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_128_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `87ac22480d52fc13` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_256_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `aa1cb9e3b274c8a3` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_32_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3cb45946380da1dc` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_512_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6e7958b5b20dc97b` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_64_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3823ee2f3572889f` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_128_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1874a4db1e6e0b1a` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_256_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a745521a0e4e13d1` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_32_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1b5a4e3d8788f0d7` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_512_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ea518421f29ad3ac` |
-| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_64_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `da1ee25cd7aab6b8` |
-| sm103/glm5_next | `libqvac_grid_jit_hadamard_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ee5b6d6e9d48fe8d` |
-| sm103/glm5_next | `libqvac_grid_jit_hadamard_fp16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a7bb01bb0149a0a3` |
-| sm103/glm5_next | `libqvac_grid_jit_hadamard_fp32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `beae22348b5585a9` |
-| sm103/glm5_next | `libqvac_grid_jit_kda_packed_decode_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `a25b787f96d6c20a` |
-| sm103/glm5_next | `libqvac_grid_jit_kvcache_1024_1024_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `17da05b25200fe06` |
-| sm103/glm5_next | `libqvac_grid_jit_kvcache_2048_2048_128_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7d2c4977dab638c6` |
-| sm103/glm5_next | `libqvac_grid_jit_kvcache_256_256_32_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bed1398c5df80949` |
-| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_fuse_shared_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6f687de652fbbf46` |
-| sm103/glm5_next | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e788cd23da49307f` |
-| sm103/glm5_next | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `82cc48cfdb31b8b6` |
-| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `41e0079307306d78` |
-| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_false_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `af0dfd02e7640ab6` |
-| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1f1a6695c9a4b2d1` |
-| sm103/glm5_next | `libqvac_grid_jit_rounded_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0c16c5c7066d60f7` |
-| sm103/glm5_next | `libqvac_grid_jit_speculative_sampling_4_True_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4da6022dd5ae9b24` |
-| sm103/glm5_next | `libqvac_grid_jit_speculative_tree_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1bca1d2c7cad4e2b` |
-| sm103/glm5_next | `libqvac_grid_jit_tiny_gemm_288_4096_fp32_t_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ef769366b855899f` |
-| sm103/glm5_next | `libqvac_grid_jit_tiny_n_gemm_288_4096_16_2_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d781eb54cb8ddef5` |
-| sm103/glm5_next | `libqvac_grid_jit_tiny_n_gemm_288_4096_16_3_fp32_t_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `43f074792e4fe40c` |
-| sm103/glm5_next | `libqvac_grid_planar_causal_conv_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; causal-conv1d, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `92c5d0fe40a9a9da` |
-| sm103/glm5_next | `libqvac_grid_store_kvcache_bf16_row512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e438df3ada2b067c` |
-| sm103/glm5_next | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `261b1da92fdd7415` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2ccb8c0b86658264` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e541144037fdf1e8` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `061713a57057a80c` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v32_k_indexer_norm_rope_store_p64_bf16_t_true_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1eb8a2d672c11ade` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v4_main_q_indexer_rope_first_quant_bf16_t_true_true_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7177e3b7f2c83761` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d9dc7ac3b7526379` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_fused_eh_norm_6144_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bab9cbbe7bc11408` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_fused_rope_false_64_true_bf16_t_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `863a1ec355f38cc5` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ae75096a202a3c48` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5ce8d05400216df9` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bf79bf20404e6686` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_set_mla_kv_buffer_1024_128_1024_128_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `95caf9b3e72faf02` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_set_mla_kv_buffer_512_64_512_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6fc6c3f10711eab0` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_speculative_sampling_4_True_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `eac20737af287098` |
-| sm103/glm_moe_dsa | `libqvac_grid_jit_speculative_tree_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `11d972a77adbc76a` |
-| sm103/glm_moe_dsa | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `b8c3b1f378819455` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c93b47d299d9d792` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_flashmla_sm103_aot.so` | FlashMLA | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `999b84370509400b` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_clamp_position_int64_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b4634a08eaa2c776` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6a1b9cece287c165` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_cuda_ipc_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `452c17145cec98e4` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1d485a11782b752` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `5d754f2d9dfe62ce` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `24cd8447854a1935` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `9e8d4520eaf81bbe` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `43154af69bdd98cb` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `36da6caea89c5a72` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `acc02918952c8962` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `94df0fa61b6a4ada` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `a27ec6e54e8bdce0` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `aa43db48f8bf9ccf` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `e5ca514fae998e8f` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b0708f061a684420` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `12d387a06622522f` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_block_amax_true_bf16_t_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1a2ab3de84b554de` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_c1_decode_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `965279df5c4a83a3` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_c2_512_64_128_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9344fc698f1ead5c` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_candidate_block_table_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `407082ef0e7c0085` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_flashmla_sched_meta_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `96f2c92fdddd47f7` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_fused_rope_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d58e26a76fed48e2` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9f4bcd8cc6cc4b2a` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d3cdb69320b72c6c` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_index_q_rope_pack_128_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `02f040892ac5e66f` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_main_k_norm_rope_flashmla_bf16_t_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5846284b13ac6b5e` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_main_q_norm_rope_bf16_t_512_64_false_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `dc25c5338754be19` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_metadata_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `51f5ff35fe05dbef` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `359395f022b196df` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_topk_bf16_small_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 | `8cf9af47f600fbaf` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `185b1409888ebb3f` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_fused_rope_wo_a_g2_m16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61d0f672a3c71fbd` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_fused_rope_wo_a_g2_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4085899ef2333ed5` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_mhc_post_combine_norm_prefill_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e63adc00d26515e5` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_4_5120_1_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d4911d95ea7a27af` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_4_5120_6_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `288262b8151312e9` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_combine_norm_quant_4_5120_6_5_true_fp32_t_true_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e6c8d1de9098105f` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee4f883767beb89` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_pull_fp32_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `16407827334bfb20` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_nvlink_comm_push_fp32_t_true_world4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8161ab24c73bb8bf` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_route_warp_128_3_sqrtsoftplus_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e6a61e56af08d8c7` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_route_warp_384_6_sqrtsoftplus_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3a1f5fa85b299adf` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_sampling_argmax_bf16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ff5e848dbdaed633` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_sampling_argmax_fp16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0f550b6a01505652` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_sampling_argmax_fp32_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9a62f3a67b724638` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_gemm_128_5120_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a442c4313c51ceef` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_gemm_128_512_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d1da014ebc6783a8` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_gemm_32_5120_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `536c5598f3bde92e` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_gemm_384_5120_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7e5216b9ab62760d` |
+| sm103/deepseek_v41_tp4 | `libqvac_grid_jit_tiny_gemm_schedule_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/deepseek_v41_tp4 | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `75d921620bff3604` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c93b47d299d9d792` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_dp_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fea3375b14eb8672` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_flashmla_sm103_aot.so` | FlashMLA | FlashMLA, MIT; SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; flash-attention / FA4, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `999b84370509400b` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_clamp_position_int64_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b4634a08eaa2c776` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6a1b9cece287c165` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_cuda_ipc_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `452c17145cec98e4` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_custom_all_reduce_bf16_t_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9eeacfb92f288a37` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1d485a11782b752` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_custom_all_reduce_bf16_t_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b30477fe3209d2be` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `5d754f2d9dfe62ce` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_16_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `24cd8447854a1935` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `9e8d4520eaf81bbe` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `43154af69bdd98cb` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `36da6caea89c5a72` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_3_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `acc02918952c8962` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `94df0fa61b6a4ada` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `a27ec6e54e8bdce0` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `aa43db48f8bf9ccf` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_1024_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `e5ca514fae998e8f` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `b0708f061a684420` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_deep_select_topk_bf16_t_int32_t_false_false_false_512_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `12d387a06622522f` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_block_amax_true_bf16_t_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1a2ab3de84b554de` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_c1_decode_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `965279df5c4a83a3` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_c2_512_64_128_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9344fc698f1ead5c` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_candidate_block_table_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `407082ef0e7c0085` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_flashmla_sched_meta_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `96f2c92fdddd47f7` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_fused_rope_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d58e26a76fed48e2` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_1_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9f4bcd8cc6cc4b2a` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_k_rope_pack_128_64_128_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d3cdb69320b72c6c` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_index_q_rope_pack_128_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `02f040892ac5e66f` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_main_k_norm_rope_flashmla_bf16_t_512_64_256_V4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5846284b13ac6b5e` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_main_q_norm_rope_bf16_t_512_64_false_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `dc25c5338754be19` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_metadata_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `51f5ff35fe05dbef` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `359395f022b196df` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_topk_bf16_small_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; DeepSelect, MIT; Apache TVM FFI headers, Apache-2.0 | `8cf9af47f600fbaf` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `185b1409888ebb3f` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_fused_rope_wo_a_g2_m16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61d0f672a3c71fbd` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_fused_rope_wo_a_g2_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4085899ef2333ed5` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d8bcf8740bae8af4` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6ae40034d3a343d7` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee34afaea6961d3` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0d9eb9cacfd691fe` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c2d6506c75c5d97b` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bebb4c25a239fae3` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8c381d07d0207c43` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e8d9ec1e9f4ba5f8` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d380cc81367ce458` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `350e651e7f4032eb` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b68c2c86741cb330` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6bbe6af7b95aff15` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3ffa88c78dc03389` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `76816e502b374892` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61d06d2ec1e26aa3` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cb8cbf51eebd77a2` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `374a0bb78bc8b73a` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c222b897d3a0d125` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bf1c1357e68dd77a` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0582182f509eaf89` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e28600d7df27879d` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_mla_write_back_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `676d9ef7a2b6a4ed` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c98eb0a50ccc87bd` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `317ef7e30cd8652c` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f1f501c3c01f3b22` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8266ed0da1ba827e` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cc98d64f6148e3eb` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9c71ba5bfbb26fa4` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `131478e12ca8cd93` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c1a06831b24a75ab` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `aebe73b80463d854` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0a4f3f5e44342cc0` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_page_unified_write_back_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7998d2d17a0d7a86` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ae053ebc8e40a175` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b8d1d55f35fcb369` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8e11ae9e12485c44` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `47fa2a371b06797b` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9bdc2313c8d37617` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6251a60d36cb96b0` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `deef636e6e929abf` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_register_8448_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8dd74a2abfc13724` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9ce664b83f32c0ff` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ce8033cbcc54c66d` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_149760_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `94f452ce8f6cbaca` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1ce71df6ffcdd457` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_17408_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `18eb86cba6a8a281` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e63c6f2c80bb1ea2` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `11d1d518b3399b76` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `db2e4d93f4af87ae` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `959aa15bc98f5703` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `dfe65a919df37d60` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e9d424626708f798` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_74880_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `72d0418a291be347` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `88f215e9e27fb867` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_8448_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c4ba5f96f4afb7c3` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_staged_8704_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f3df7a2a87503bd2` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_hicache_tma_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f1cfe66765e83904` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_mhc_post_combine_norm_prefill_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e63adc00d26515e5` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_8_5120_1_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1dd1084c0cf8d34` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_8_5120_6_5_true_fp32_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d1d24943ac3860fc` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_moe_finalize_all_reduce_mhc_post_combine_norm_quant_8_5120_6_5_true_fp32_t_true_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `477997c0fa25288d` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee4f883767beb89` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_pull_fp32_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `16407827334bfb20` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_nvlink_comm_push_fp32_t_true_world8_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `420025e569439e47` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8cad013b6103555d` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_rounded_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cf346b34c4ac208e` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_route_warp_128_3_sqrtsoftplus_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e6a61e56af08d8c7` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_route_warp_384_6_sqrtsoftplus_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3a1f5fa85b299adf` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_sampling_argmax_bf16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ff5e848dbdaed633` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_sampling_argmax_fp16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0f550b6a01505652` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_sampling_argmax_fp32_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9a62f3a67b724638` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_gemm_128_5120_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a442c4313c51ceef` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_gemm_128_512_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d1da014ebc6783a8` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_gemm_32_5120_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `536c5598f3bde92e` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_gemm_384_5120_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7e5216b9ab62760d` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_tiny_gemm_schedule_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/deepseek_v41_tp8 | `libqvac_grid_jit_transfer_mamba_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6db42bd6a68b0c66` |
+| sm103/deepseek_v41_tp8 | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `75d921620bff3604` |
+| sm103/glm5_next | `libqvac_grid_dp_column_gather_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0874463dc4bc3a72` |
+| sm103/glm5_next | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c93b47d299d9d792` |
+| sm103/glm5_next | `libqvac_grid_dp_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fea3375b14eb8672` |
+| sm103/glm5_next | `libqvac_grid_dp_sparse_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c4ae976d461f2985` |
+| sm103/glm5_next | `libqvac_grid_dp_sparse_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `29b2a23e8f875e29` |
+| sm103/glm5_next | `libqvac_grid_jit_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5471d85f855a34a8` |
+| sm103/glm5_next | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6a1b9cece287c165` |
+| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9eeacfb92f288a37` |
+| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1d485a11782b752` |
+| sm103/glm5_next | `libqvac_grid_jit_custom_all_reduce_bf16_t_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b30477fe3209d2be` |
+| sm103/glm5_next | `libqvac_grid_jit_dpsk_v4_silu_and_mul_clamp_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `359395f022b196df` |
+| sm103/glm5_next | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `185b1409888ebb3f` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4299969f745d103c` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_160_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a84d05015339319e` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `67ac5f72f647d63c` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_224_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `19f0d21a0444aa8f` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2cb125c87409a3b4` |
+| sm103/glm5_next | `libqvac_grid_jit_dsa_kpool_topk_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e1e6eed92f9ba2d9` |
+| sm103/glm5_next | `libqvac_grid_jit_dsv3_fused_a_gemm_4096_2048_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a859ba94ebddcea9` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_eh_norm_4096_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2a84041e66b7d952` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_128_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d1a4f0c10756e59c` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_256_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `88ae27fc57dade1d` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_32_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2472694df3a2df5f` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_512_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d57406392f1e1c38` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_false_64_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6fa362714647e478` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_128_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a6dab0eec3a48aca` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_256_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bc7e91fe9e80c2d3` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_32_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5c78589670de9520` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_512_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8b1760380d45b1e0` |
+| sm103/glm5_next | `libqvac_grid_jit_fused_rope_true_64_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `efe8ae83c3fd2460` |
+| sm103/glm5_next | `libqvac_grid_jit_hadamard_bf16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f18b6be230ad65b4` |
+| sm103/glm5_next | `libqvac_grid_jit_hadamard_fp16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9b9cff627535fd25` |
+| sm103/glm5_next | `libqvac_grid_jit_hadamard_fp32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f45606875949ce9d` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d8bcf8740bae8af4` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6ae40034d3a343d7` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee34afaea6961d3` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0d9eb9cacfd691fe` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c2d6506c75c5d97b` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bebb4c25a239fae3` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8c381d07d0207c43` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e8d9ec1e9f4ba5f8` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d380cc81367ce458` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `350e651e7f4032eb` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b68c2c86741cb330` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6bbe6af7b95aff15` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `3ffa88c78dc03389` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `76816e502b374892` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `61d06d2ec1e26aa3` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cb8cbf51eebd77a2` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `374a0bb78bc8b73a` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c222b897d3a0d125` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `bf1c1357e68dd77a` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0582182f509eaf89` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e28600d7df27879d` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_mla_write_back_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `676d9ef7a2b6a4ed` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c98eb0a50ccc87bd` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `317ef7e30cd8652c` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f1f501c3c01f3b22` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8266ed0da1ba827e` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cc98d64f6148e3eb` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9c71ba5bfbb26fa4` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `131478e12ca8cd93` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c1a06831b24a75ab` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `aebe73b80463d854` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_65536_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0a4f3f5e44342cc0` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_page_unified_write_back_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7998d2d17a0d7a86` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ae053ebc8e40a175` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b8d1d55f35fcb369` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8e11ae9e12485c44` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `47fa2a371b06797b` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9bdc2313c8d37617` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6251a60d36cb96b0` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `deef636e6e929abf` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_register_8448_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8dd74a2abfc13724` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_1024_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9ce664b83f32c0ff` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_128_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ce8033cbcc54c66d` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1ce71df6ffcdd457` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_2048_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e63c6f2c80bb1ea2` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_256_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `11d1d518b3399b76` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `db2e4d93f4af87ae` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_4096_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `959aa15bc98f5703` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `dfe65a919df37d60` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `e9d424626708f798` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_8192_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `88f215e9e27fb867` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_staged_8448_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c4ba5f96f4afb7c3` |
+| sm103/glm5_next | `libqvac_grid_jit_hicache_tma_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f1cfe66765e83904` |
+| sm103/glm5_next | `libqvac_grid_jit_kda_fused_decode_true_sm103_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `0fe6be41bc251d9d` |
+| sm103/glm5_next | `libqvac_grid_jit_kda_packed_decode_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; CUTLASS, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `155047f37574ebb1` |
+| sm103/glm5_next | `libqvac_grid_jit_kvcache_1024_1024_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8ca0419a03435201` |
+| sm103/glm5_next | `libqvac_grid_jit_kvcache_2048_2048_128_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cfcada75ebd0d4dd` |
+| sm103/glm5_next | `libqvac_grid_jit_kvcache_256_256_32_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8a17b38e48c4b6fa` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k10_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2c646a1450e02d75` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k11_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1b3c201d34aa4588` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k12_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `699dc15b10e0b0af` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k13_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `602b4287944d61a2` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k14_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `47724b059d1f3a38` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k15_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6c1504a084bf4bfc` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k16_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `30f6473e7d9fd4ad` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k17_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f3c7e98da4347152` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k18_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1dba67e325c6ade7` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k19_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8011113e19d8a73f` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k1_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fd242cbe617e6035` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k20_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `50a883b637f65635` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k21_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5935d8872c4bca5e` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k22_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a3e71a7e2f957cb6` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k23_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c0078da7f274a254` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k24_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4b85a185fccec956` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k25_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c978d497340d2ead` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k26_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1fabc2146d8fe95b` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k27_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6f1d602eb422cbe4` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k28_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5a93cdd65a5b90c0` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k29_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0ea41ec53b57bb47` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k2_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9094a9172daf57fb` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k30_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `da35969323bfb166` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k31_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f172201d217099c9` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `2ffb75b4229d15b1` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k3_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1f5306aa2e90d245` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a43dbc08754a1ca8` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k5_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `24bbba3282d6ae6d` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k6_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `78e663d1f7e029d3` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k7_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f6485bdd2acd896d` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k8_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a503b6463ef534c5` |
+| sm103/glm5_next | `libqvac_grid_jit_moe_finalize_k9_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f22713dbd6f9bf98` |
+| sm103/glm5_next | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee4f883767beb89` |
+| sm103/glm5_next | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8cad013b6103555d` |
+| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_false_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0d5bc6d2c184be64` |
+| sm103/glm5_next | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `80681a90e6a401d2` |
+| sm103/glm5_next | `libqvac_grid_jit_rounded_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `cf346b34c4ac208e` |
+| sm103/glm5_next | `libqvac_grid_jit_route_warp_288_8_sigmoid_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1d9ab2319cbb2405` |
+| sm103/glm5_next | `libqvac_grid_jit_sampling_argmax_bf16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ff5e848dbdaed633` |
+| sm103/glm5_next | `libqvac_grid_jit_sampling_argmax_fp16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0f550b6a01505652` |
+| sm103/glm5_next | `libqvac_grid_jit_sampling_argmax_fp32_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9a62f3a67b724638` |
+| sm103/glm5_next | `libqvac_grid_jit_speculative_sampling_4_True_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d687821b38c3442f` |
+| sm103/glm5_next | `libqvac_grid_jit_speculative_tree_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1e69fd01c07e5967` |
+| sm103/glm5_next | `libqvac_grid_jit_tiny_gemm_288_4096_fp32_t_m32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8afd28e71a346e6f` |
+| sm103/glm5_next | `libqvac_grid_jit_tiny_gemm_schedule_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/glm5_next | `libqvac_grid_jit_transfer_mamba_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6db42bd6a68b0c66` |
+| sm103/glm5_next | `libqvac_grid_planar_causal_conv_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; causal-conv1d, BSD-3-Clause; Apache TVM FFI headers, Apache-2.0 | `0cbb59c912620503` |
+| sm103/glm5_next | `libqvac_grid_store_kvcache_bf16_row512_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `4c2d63190e866e16` |
+| sm103/glm5_next | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `75d921620bff3604` |
+| sm103/glm_moe_dsa | `libqvac_grid_dp_reduce_scatter_bf16_t_4_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c93b47d299d9d792` |
+| sm103/glm_moe_dsa | `libqvac_grid_dp_reduce_scatter_bf16_t_8_true_sm103a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fea3375b14eb8672` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_activation_bf16_t_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `5471d85f855a34a8` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_communicator_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `6a1b9cece287c165` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_custom_all_reduce_bf16_t_4_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1d485a11782b752` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_custom_all_reduce_bf16_t_8_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b30477fe3209d2be` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v32_k_indexer_norm_rope_store_p64_bf16_t_true_64_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f6637d96d84c2e85` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v4_main_q_indexer_rope_first_quant_bf16_t_true_true_false_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `f2950f06de5e21db` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_dpsk_v4_topk_v2_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; vLLM, Apache-2.0; FlashInfer, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `185b1409888ebb3f` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_fused_eh_norm_6144_true_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fde50f9d6c04d234` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_fused_rope_false_64_true_bf16_t_bf16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `c06949a94ff863c8` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_moe_finalize_k8_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `a503b6463ef534c5` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_nvlink_comm_pull_bf16_t_true_unroll4_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `fee4f883767beb89` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_occupancy_cluster_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_per_tensor_quant_fp8_true_fp16_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8bb6ab767b79215e` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_false_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `8cad013b6103555d` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_false_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0d5bc6d2c184be64` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_per_token_group_quant_bf16_t_fp8_e4m3_t_128_true_true_false_true_false_true_flat_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `80681a90e6a401d2` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_route_warp_256_8_sigmoid_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b1bb1c8cb4a95982` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_sampling_argmax_bf16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ff5e848dbdaed633` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_sampling_argmax_fp16_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `0f550b6a01505652` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_sampling_argmax_fp32_t_32_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `9a62f3a67b724638` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_set_mla_kv_buffer_1024_128_1024_128_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `b830462c75a52616` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_set_mla_kv_buffer_512_64_512_64_true_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `80228689723e6cec` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_speculative_sampling_4_True_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d687821b38c3442f` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_speculative_tree_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `1e69fd01c07e5967` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_tiny_gemm_256_6144_fp32_t_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `7e88809da12a9184` |
+| sm103/glm_moe_dsa | `libqvac_grid_jit_tiny_gemm_schedule_probe_sm103a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `75c3c2f4269024aa` |
+| sm103/glm_moe_dsa | `libsgl_kernel_common_ops_sm103a.so` | sgl-kernel common_ops | SGLang, Apache-2.0; SGLang third-party notices; FlashInfer, Apache-2.0; CUTLASS, BSD-3-Clause; LibTorch (PyTorch) headers, BSD-3-Clause | `75d921620bff3604` |
 | sm120/qwen3_5 | `libqvac_grid_bf16_sequential_k_gemm_s6_kb512_sm120a.so` | qvac-grid kernel on SGLang JIT headers (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `ef7440b0cdb9e6eb` |
 | sm120/qwen3_5 | `libqvac_grid_jit_activation_bf16_t_true_sm120a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `24fa486007efd5d0` |
 | sm120/qwen3_5 | `libqvac_grid_jit_fused_rope_false_128_bf16_sm120a.so` | SGLang JIT (tvm-ffi) module | SGLang, Apache-2.0; Apache TVM FFI headers, Apache-2.0 | `d758fb867ef86126` |
