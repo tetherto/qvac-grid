@@ -78,6 +78,7 @@ template<class Args, class F> void fields(Args& args, F&& field) {
   field("enable_fused_hc_combine_gate", args.enable_fused_hc_combine_gate);
   field("enable_split_k_qsa_decode", args.enable_split_k_qsa_decode);
   field("enable_tbo_fused_moe_finalize", args.enable_tbo_fused_moe_finalize);
+  field("moe_layout_prefill_switch_tokens", args.moe_layout_prefill_switch_tokens);
   field("enable_two_batch_overlap", args.enable_two_batch_overlap);
   field("tbo_token_distribution_threshold", args.tbo_token_distribution_threshold);
   field("pp_size", args.pp_size);

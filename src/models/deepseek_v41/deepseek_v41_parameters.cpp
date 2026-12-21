@@ -37,7 +37,9 @@ DeepseekV41Parameters::DeepseekV41Parameters(
       quant_(Fp8Config::from_config(config_.at("quantization_config"))),
       attention_tp_(attention.attention_tp.value_or(tp)),
       moe_runner_backend_(attention.moe_runner_backend), moe_ep_size_(attention.moe_ep_size),
-      dspark_(dspark), expert_group_(attention.expert_group) {
+      dspark_(dspark), expert_group_(attention.expert_group),
+      expert_layout_prefill_policy_(std::make_shared<ExpertLayoutPrefillPolicy>(
+          attention.expert_layout_prefill_switch_rows)) {
   // Unset or auto resolves per GPU in DeepseekV2MoE (TRT-LLM on SM100/SM103).
   if (!moe_runner_backend_.empty() && moe_runner_backend_ != "auto" &&
       moe_runner_backend_ != "marlin" && moe_runner_backend_ != "humming" && moe_runner_backend_ != "humming_adaptive" &&

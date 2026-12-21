@@ -11,6 +11,7 @@
 #include <c10/cuda/CUDACachingAllocator.h>
 #include <ATen/cuda/CUDAEvent.h>
 #include "qvac_grid/layers/moe/expert_layout_readers.h"
+#include "qvac_grid/layers/moe/adaptive_expert_layout.h"
 #include <array>
 #include <cstring>
 #include <memory>
@@ -26,10 +27,13 @@ class ExpertLayoutStorage : public std::enable_shared_from_this<ExpertLayoutStor
   // slabs (HummingPackedReshard::exchange_in_place). Without it, the switch
   // runs NCCL all_to_all_single, whose point-to-point connections hold
   // staging buffers per channel and peer for the life of the communicator.
+  // `prefill_policy`, shared by a model's layers, decides when an eager
+  // prefill moves the experts; without it every preference moves them.
   ExpertLayoutStorage(Weights ep, Weights tp, NcclGroup& group, int64_t intermediate, int64_t rotation,
                       std::shared_ptr<SymmetricBarrier> barrier = nullptr,
-                      HummingPackedReshard::Layout layout = HummingPackedReshard::Layout::W4A8)
-      : group_(group), barrier_(std::move(barrier)) {
+                      HummingPackedReshard::Layout layout = HummingPackedReshard::Layout::W4A8,
+                      std::shared_ptr<ExpertLayoutPrefillPolicy> prefill_policy = nullptr)
+      : group_(group), barrier_(std::move(barrier)), prefill_policy_(std::move(prefill_policy)) {
     // Keep long-lived graph weights out of the allocator segments used
     // to reconstruct and compare one projection during initialization.
     const auto device=ep[0].device();
@@ -102,10 +106,21 @@ class ExpertLayoutStorage : public std::enable_shared_from_this<ExpertLayoutStor
   void select(bool tp) {
     if (auto* list = recording_replay_preparations) {
       TORCH_CHECK(tp == tp_active_, "capture warmup did not prepare the expert layout");
-      list->emplace_back([self=shared_from_this(),tp]{ self->activate(tp); });
+      list->emplace_back([self=shared_from_this(),tp]{
+        self->end_prefill_streak();
+        self->activate(tp);
+      });
       return;
     }
     activate(tp);
+  }
+  // A step other than an eager prefill is about to select its layout.
+  void end_prefill_streak() const noexcept {
+    if (prefill_policy_) prefill_policy_->end_streak();
+  }
+  // The layout of an eager prefill that prefers `preferred_tp`.
+  [[nodiscard]] bool prefill_layout(bool preferred_tp) const noexcept {
+    return prefill_policy_ ? prefill_policy_->use_tensor_parallel(preferred_tp, tp_active_) : preferred_tp;
   }
  private:
   struct Patch { at::Tensor indices, values, full; };
@@ -226,6 +241,7 @@ class ExpertLayoutStorage : public std::enable_shared_from_this<ExpertLayoutStor
 
   NcclGroup& group_;
   std::shared_ptr<SymmetricBarrier> barrier_;
+  std::shared_ptr<ExpertLayoutPrefillPolicy> prefill_policy_;
   // Declared before fields_: their views of this slab and the peers' slabs
   // are released first.
   std::unique_ptr<PeerDeviceMemory> peer_slab_;

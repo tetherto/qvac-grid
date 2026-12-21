@@ -1562,7 +1562,13 @@ from the same MXFP4 checkpoint. With `--moe-runner-backend humming_adaptive`,
 ranks use TP for short routed batches and for eager prefill with one active
 DP rank, and EP for wider batches, grouping sorted routes by local expert.
 The selector uses the common graph geometry at capture and the live local
-count in eager execution. The DSpark draft uses TP Humming. The layer
+count in eager execution. Switching layout exchanges a layer's packed experts
+between every rank, and the next captured step switches back, so an eager
+prefill keeps the loaded layout until
+`--moe-layout-prefill-switch-tokens` prompt tokens (default 65,536) have been
+prefilled since the last decode step
+([ExpertLayoutPrefillPolicy](../include/qvac_grid/layers/moe/adaptive_expert_layout.h));
+zero switches on every preference. The DSpark draft uses TP Humming. The layer
 boundary returns each rank's rows in its NCCL reduce-scatter receive slot.
 
 An EP step of that runner takes the router's global expert IDs and returns
