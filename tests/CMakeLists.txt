@@ -1553,8 +1553,6 @@ qvac_grid_test(qvac_grid_symm_mem_process_smoke runtime/symm_mem_process_smoke.c
   LINK ${R} INCLUDES ${QVAC_GRID_CUDA_INCLUDE_DIR} ${NCCL_INCLUDE_DIR})
 qvac_grid_test(qvac_grid_symmetric_all_to_all_process_smoke runtime/symmetric_all_to_all_process_smoke.cpp
   LINK ${R} INCLUDES ${QVAC_GRID_CUDA_INCLUDE_DIR} ${NCCL_INCLUDE_DIR})
-qvac_grid_test(qvac_grid_expert_layout_peer_process_smoke runtime/expert_layout_peer_process_smoke.cpp
-  LINK ${R} INCLUDES ${QVAC_GRID_CUDA_INCLUDE_DIR} ${NCCL_INCLUDE_DIR})
 qvac_grid_test(qvac_grid_symm_workspace_config_smoke runtime/symm_workspace_config_smoke.cpp LINK ${R})
 add_test(NAME qvac_grid_symm_workspace_config_smoke COMMAND qvac_grid_symm_workspace_config_smoke)
 set_tests_properties(qvac_grid_symm_workspace_config_smoke PROPERTIES LABELS "cpu;distributed")
@@ -2315,9 +2313,6 @@ set_tests_properties(qvac_grid_humming_tuning_override PROPERTIES LABELS "cpu;po
 add_test(NAME qvac_grid_humming_row_tile_bitwise COMMAND ${Python3_EXECUTABLE}
   -B "${CMAKE_CURRENT_SOURCE_DIR}/kernels/humming_row_tile_bitwise.py")
 set_tests_properties(qvac_grid_humming_row_tile_bitwise PROPERTIES LABELS "gpu;kernels;moe" SKIP_RETURN_CODE 77)
-qvac_grid_test(qvac_grid_humming_packed_reshard layers/humming_packed_reshard.cpp LINK ${R})
-add_test(NAME qvac_grid_humming_packed_reshard COMMAND qvac_grid_humming_packed_reshard)
-set_tests_properties(qvac_grid_humming_packed_reshard PROPERTIES LABELS "cpu;moe")
 qvac_grid_test(qvac_grid_humming_grouped_rows layers/humming_grouped_rows.cpp LINK ${R})
 add_test(NAME qvac_grid_humming_grouped_rows COMMAND qvac_grid_humming_grouped_rows)
 set_tests_properties(qvac_grid_humming_grouped_rows PROPERTIES LABELS "cpu;moe")

@@ -1,5 +1,4 @@
 #pragma once
-#include "qvac_grid/layers/moe/expert_layout_storage.h"
 #include "qvac_grid/models/deepseek_v41/deepseek_v41_parameters.h"
 #include "qvac_grid/models/deepseek_v4/deepseek_v4_hyperconnection.h"
 #include "qvac_grid/models/deepseek_v41/deepseek_v41_engram.h"
@@ -144,10 +143,8 @@ class DeepseekV41DecoderLayer {
   bool mhc_post_combine_prefill(const at::Tensor& output,const DeepseekHcTriplet& stats,bool two_batch) const;
   std::optional<PrequantMoe> prequant_moe(const AllReduce& call, const at::Tensor& local,
                                           const at::Tensor& input_ids) const;
-  at::Tensor routed_forward(const at::Tensor& input, const DeepseekV4RoutingOutput& routing, bool tp) const;
   DeepseekV4ModelConfig moe_config_;
   std::unique_ptr<DeepseekV2MoE> moe_;
-  bool use_tp(std::int64_t gathered_tokens, const AllReduce& call) const;
   std::unique_ptr<DeepseekV4Hyperconnection> attention_hc_, ffn_hc_;
   const PackageKernels* kernels_;
   LinearBase* engram_projection_{};
@@ -167,8 +164,5 @@ class DeepseekV41DecoderLayer {
   at::Tensor next_attn_norm_;
   const DeepseekV4Hyperconnection* next_attention_hc_{};
   mutable at::cuda::CUDAEvent stats_input_ready_,stats_done_;
-  std::unique_ptr<DeepseekV2MoE> tp_moe_;
-  std::int64_t tp_max_tokens_ = 0;
-  std::shared_ptr<ExpertLayoutStorage> expert_storage_;
 };
 }  // namespace qvac_grid

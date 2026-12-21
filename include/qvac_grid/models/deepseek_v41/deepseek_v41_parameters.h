@@ -11,7 +11,6 @@
 #include "qvac_grid/models/deepseek_v41/deepseek_v41_vision.h"
 
 namespace qvac_grid {
-class SymmetricBarrier;
 
 // Auto selects flashinfer_cutedsl for [32,32] ue8m0 FP8 weights when the
 // package provides MXFP8 dense GEMM, otherwise DeepGEMM. Explicit backends
@@ -40,7 +39,6 @@ struct DeepseekV41AttentionParallel {
   // expert blocks over the TP group, each block's intermediate dimension over
   // its TP / EP ranks (DeepseekV41ExpertWeights); shared experts keep TP.
   std::int64_t moe_ep_size = 1;
-  NcclGroup* expert_group = nullptr;
 };
 
 class DeepseekV41Parameters {
@@ -71,12 +69,6 @@ class DeepseekV41Parameters {
   [[nodiscard]] const ModelWeights& bindings() const { return parameters_; }
   // FusedMoE's quant method consumes a layer's logical expert tensors and
   // its processed storage replaces them in process_weights_after_loading.
-  [[nodiscard]] NcclGroup* expert_group() const { return expert_group_; }
-  // The device barrier of adaptive expert layout switches over peer-mapped
-  // slabs (ExpertLayoutStorage), shared by this model's layers; created at
-  // the first call (collective). Null where the expert group cannot copy
-  // between its ranks directly (symmetric_peer_copies_available).
-  [[nodiscard]] std::shared_ptr<SymmetricBarrier> expert_barrier();
   [[nodiscard]] at::Tensor take(const std::string& name);
   void replace(const std::string& name, at::Tensor processed);
  private:
@@ -95,7 +87,5 @@ class DeepseekV41Parameters {
   std::int64_t moe_ep_size_{1};
   bool loaded_{false};
   bool dspark_{};
-  NcclGroup* expert_group_ = nullptr;
-  std::shared_ptr<SymmetricBarrier> expert_barrier_;
 };
 }  // namespace qvac_grid

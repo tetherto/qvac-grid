@@ -180,7 +180,7 @@ DeepseekV2MoE::DeepseekV2MoE(
   const auto local_experts=experts/ep;
   const auto shard_width = config.moe_intermediate_size / (tp / ep);
   const auto& w13 = std::visit([](const auto& w) -> const at::Tensor& { return w.w13; }, weights);
-  const auto local = adaptive && ep == 1 ? w13.size(1) / 2 : shard_width;
+  const auto local = shard_width;
   const auto shared_local=config.moe_intermediate_size/tp;
   // The selected MXFP4 method validates and repacks this logical layout.
   if (gate.sizes()!=at::IntArrayRef({experts,hidden}) || gate.scalar_type()!=at::kBFloat16 ||

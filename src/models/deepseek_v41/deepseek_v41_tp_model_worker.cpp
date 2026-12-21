@@ -124,8 +124,6 @@ DeepseekV41TpModelWorker::DeepseekV41TpModelWorker(Config args) {
   runner_=std::make_unique<ModelRunner>(std::move(runner));
   group_=runner_->group();
   memory_trace_phase(args.device,"model_runner_collectives");
-  attention_parallel.expert_group=group_.get();
-  draft_parallel.expert_group=group_.get();
   dispatch_custom_allreduce(*group_,*package_,*kernels_,collective_group_devices(*group_),
       args.disable_custom_all_reduce,"DeepSeek collective");
   // The derived attention group inherits the custom-allreduce policy.

@@ -158,27 +158,4 @@ bool symmetric_peer_copies_available(const NcclGroup& group) {
          group.custom_all_reduce() != nullptr;
 }
 
-struct SymmetricBarrier::Impl {
-  int device = 0;
-  SymmetricMemoryGroup::Allocation allocation;
-};
-
-SymmetricBarrier::SymmetricBarrier(NcclGroup& group) : impl_(std::make_unique<Impl>()) {
-  if (!group.process_rank_mode() || group.world_size() < 2)
-    throw std::invalid_argument("symmetric barrier needs a process-rank group of at least two ranks");
-  impl_->device = group.devices().front();
-  const c10::cuda::CUDAGuard guard(static_cast<c10::DeviceIndex>(impl_->device));
-  impl_->allocation = group.symmetric_memory()->empty({1}, at::kByte);
-  if (impl_->allocation.handle->get_rank() != group.rank())
-    throw std::runtime_error("symmetric barrier: symmetric memory group does not match its group");
-}
-
-SymmetricBarrier::~SymmetricBarrier() {
-  // A queued barrier still signals through the allocation's pads.
-  const c10::cuda::CUDAGuard guard(static_cast<c10::DeviceIndex>(impl_->device));
-  (void)cudaDeviceSynchronize();
-}
-
-void SymmetricBarrier::wait() { impl_->allocation.handle->barrier(kChannel, kNoTimeout); }
-
 }  // namespace qvac_grid

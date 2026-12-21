@@ -62,24 +62,4 @@ class SymmetricAllToAll final {
 // node. --disable-custom-all-reduce keeps NCCL.
 [[nodiscard]] bool symmetric_peer_copies_available(const NcclGroup& group);
 
-// A device barrier over a process-rank group on the current stream: torch
-// symm_mem's barrier on a small allocation's signal pads, the barrier
-// SymmetricAllToAll places around its copies. Every rank's work queued on
-// its stream before wait(), copies to and from peers included, completes
-// before any rank's work queued after it. Construction is collective and
-// outside CUDA-graph capture; wait() is graph-capturable. Callers that run
-// one at a time on one stream may share an instance.
-class SymmetricBarrier final {
- public:
-  explicit SymmetricBarrier(NcclGroup& group);
-  ~SymmetricBarrier();
-  SymmetricBarrier(const SymmetricBarrier&) = delete;
-  SymmetricBarrier& operator=(const SymmetricBarrier&) = delete;
-  void wait();
-
- private:
-  struct Impl;
-  std::unique_ptr<Impl> impl_;
-};
-
 }  // namespace qvac_grid
