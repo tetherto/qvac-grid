@@ -127,8 +127,8 @@ std::optional<DeepseekV4MoeTransport> DeepseekV4LayerCall::bind_moe_parts(
 }
 
 at::Tensor DeepseekV4MoeTransport::return_sharded_output(
-    at::Tensor routed, const at::Tensor& shared, bool use_tp_moe) const {
-  if (!use_tp_moe && rows_ && rows_->batch->dp_padding_mode == DpPaddingMode::MAX_LEN &&
+    at::Tensor routed, const at::Tensor& shared) const {
+  if (rows_ && rows_->batch->dp_padding_mode == DpPaddingMode::MAX_LEN &&
       !rows_->batch->is_extend_in_batch && rows_->tp->world_size() > 1 &&
       rows_->config->topology.attn_dp_size() == rows_->tp->world_size() &&
       rows_->config->topology.moe_ep_size() == rows_->tp->world_size()) {
@@ -144,12 +144,12 @@ at::Tensor DeepseekV4MoeTransport::return_sharded_output(
       local = reduce_scatter_owned_rows(*rows_->tp, routed);
     return local.narrow(0, 0, source_rows_);
   }
-  return return_output(routed + shared, use_tp_moe);
+  return return_output(routed + shared);
 }
 
-at::Tensor DeepseekV4MoeTransport::return_sharded_deferred(const FinishSharded& finish, const at::Tensor& shared,
-                                                           bool use_tp_moe) const {
-  if (!use_tp_moe && rows_ && rows_->batch->dp_padding_mode == DpPaddingMode::MAX_LEN &&
+at::Tensor DeepseekV4MoeTransport::return_sharded_deferred(const FinishSharded& finish,
+                                                           const at::Tensor& shared) const {
+  if (rows_ && rows_->batch->dp_padding_mode == DpPaddingMode::MAX_LEN &&
       !rows_->batch->is_extend_in_batch && rows_->tp->world_size() > 1 &&
       rows_->config->topology.attn_dp_size() == rows_->tp->world_size() &&
       rows_->config->topology.moe_ep_size() == rows_->tp->world_size()) {
@@ -176,16 +176,13 @@ at::Tensor DeepseekV4MoeTransport::return_sharded_deferred(const FinishSharded& 
       local = reduce_scatter_owned_rows(*rows_->tp, routed);
     return local.narrow(0, 0, source_rows_);
   }
-  return return_output(finish(shared, {}), use_tp_moe);
+  return return_output(finish(shared, {}));
 }
 
 at::Tensor DeepseekV4MoeTransport::return_output(at::Tensor output) const {
-  return return_output(std::move(output), false);
-}
-at::Tensor DeepseekV4MoeTransport::return_output(at::Tensor output, bool use_tp_moe) const {
   // Explicit per-shard sizes when each attention-DP rank is also a whole
   // expert partition.
-  if (!use_tp_moe && rows_ && rows_->tp->world_size() > 1 &&
+  if (rows_ && rows_->tp->world_size() > 1 &&
       rows_->config->topology.attn_dp_size() == rows_->tp->world_size() &&
       rows_->config->topology.moe_ep_size() == rows_->tp->world_size()) {
     const auto& sizes = rows_->batch->global_num_tokens_cpu.value();

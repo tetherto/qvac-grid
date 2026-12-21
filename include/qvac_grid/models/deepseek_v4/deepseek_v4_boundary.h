@@ -50,12 +50,10 @@ class DeepseekV4MoeTransport {
   // The MoE output with its TP sum still owed: all-reduce, then this
   // shard's rows (dp_scatter after a DP gather).
   [[nodiscard]] at::Tensor return_output(at::Tensor output) const;
-  [[nodiscard]] at::Tensor return_output(at::Tensor output, bool use_tp_moe) const;
 
   // Both partials belong to this layer. The equal-slot NCCL return may
   // consume the routed allocation and return a view of its local slot.
-  [[nodiscard]] at::Tensor return_sharded_output(at::Tensor routed, const at::Tensor& shared,
-                                                 bool use_tp_moe) const;
+  [[nodiscard]] at::Tensor return_sharded_output(at::Tensor routed, const at::Tensor& shared) const;
 
   // The same return for routed rows whose finalize is deferred:
   // `finish(shared, destination)` stores the routed partial plus `shared`
@@ -64,8 +62,7 @@ class DeepseekV4MoeTransport {
   // the return is the ring-ordered sum over the pull plane, the destination
   // is this rank's staging memory there, which saves the staging copy.
   using FinishSharded = std::function<at::Tensor(const at::Tensor& shared, const at::Tensor& destination)>;
-  [[nodiscard]] at::Tensor return_sharded_deferred(const FinishSharded& finish, const at::Tensor& shared,
-                                                   bool use_tp_moe) const;
+  [[nodiscard]] at::Tensor return_sharded_deferred(const FinishSharded& finish, const at::Tensor& shared) const;
 
  private:
   friend class DeepseekV4LayerCall;

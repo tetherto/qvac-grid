@@ -37,7 +37,7 @@ DeepseekV41Parameters::DeepseekV41Parameters(
       quant_(Fp8Config::from_config(config_.at("quantization_config"))),
       attention_tp_(attention.attention_tp.value_or(tp)),
       moe_runner_backend_(attention.moe_runner_backend), moe_ep_size_(attention.moe_ep_size),
-      dspark_(dspark), expert_group_(attention.expert_group) {
+      dspark_(dspark) {
   // Unset or auto resolves per GPU in DeepseekV2MoE (TRT-LLM on SM100/SM103).
   if (!moe_runner_backend_.empty() && moe_runner_backend_ != "auto" &&
       moe_runner_backend_ != "marlin" && moe_runner_backend_ != "humming" && moe_runner_backend_ != "humming_adaptive" &&
@@ -262,11 +262,6 @@ void DeepseekV41Parameters::use_engram_symmetric_exchange(std::int64_t max_local
   std::shared_ptr<SymmetricAllToAll> exchange;
   for (auto& table : tables_)
     table->embedding->use_symmetric_exchange(exchange, max_local_rows, columns);
-}
-std::shared_ptr<SymmetricBarrier> DeepseekV41Parameters::expert_barrier() {
-  if (!expert_barrier_ && expert_group_ && symmetric_peer_copies_available(*expert_group_))
-    expert_barrier_ = std::make_shared<SymmetricBarrier>(*expert_group_);
-  return expert_barrier_;
 }
 EngramEmbedding& DeepseekV41Parameters::engram(const std::string& name) const {
   for (const auto& table : tables_) if (table->weight.data_ptr() == tensor(name+".weight").data_ptr()) return *table->embedding;

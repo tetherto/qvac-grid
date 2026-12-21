@@ -1551,16 +1551,6 @@ foreach(world 2 8)
     NAME qvac_grid_symmetric_all_to_all_process_smoke_tp${world}
     GPUS ${world} TIMEOUT 600 LABELS gpu multi_gpu distributed cuda_graph memory ARGS ${world})
 endforeach()
-# Adaptive expert layout switches over peer-mapped slabs (ExpertLayoutStorage
-# with a SymmetricBarrier) and the load-time reshard over a call-local
-# SymmetricAllToAll, one rank per process at the V4.1 Flash expert geometry:
-# every field bit-identical to the NCCL all_to_all_single path; rank 0
-# prints both switches' time.
-foreach(world 2 8)
-  qvac_grid_ctest(qvac_grid_expert_layout_peer_process_smoke
-    NAME qvac_grid_expert_layout_peer_process_smoke_tp${world}
-    GPUS ${world} TIMEOUT 900 LABELS gpu multi_gpu distributed moe memory ARGS ${world})
-endforeach()
 qvac_grid_ctest(qvac_grid_qwen3_5_greedy_smoke NAME qvac_grid_flashinfer_autotune
   GPUS 1 LABELS gpu qwen3_5 autotune slow TIMEOUT 1800
   REQUIRES QVAC_GRID_TEST_AUTOTUNE_ARCH EXE "${QVAC_GRID_TEST_PYTHON}"

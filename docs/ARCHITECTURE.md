@@ -953,10 +953,8 @@ supported slot. Enable the custom ring only if every rank gets identical
 bytes at both sizes. Larger slots stay on NCCL.
 
 NCCL keeps peer staging buffers for the communicator's lifetime. To limit
-this allocation, Engram lookup and load-time expert resharding can use
-`SymmetricAllToAll`. `ExpertLayoutStorage` copies directly between
-peer-mapped slabs when switching layouts. `--disable-custom-all-reduce`
-keeps these operations on NCCL.
+this allocation, Engram lookup can use `SymmetricAllToAll`.
+`--disable-custom-all-reduce` keeps it on NCCL.
 
 ## Attention data parallelism
 
@@ -1557,13 +1555,11 @@ device allocations and peer mappings; the peer-gather kernel compiles
 through the sidecar. Unsupported replication and DP lookup layouts reject,
 and infeasible default sizing rejects with the byte shortfall.
 
-DeepSeek V4.1 loads contiguous EP expert shards and derives the TP layout
-from the same MXFP4 checkpoint. With `--moe-runner-backend humming_adaptive`,
-ranks use TP for short routed batches and for eager prefill with one active
-DP rank, and EP for wider batches, grouping sorted routes by local expert.
-The selector uses the common graph geometry at capture and the live local
-count in eager execution. The DSpark draft uses TP Humming. The layer
-boundary returns each rank's rows in its NCCL reduce-scatter receive slot.
+DeepSeek V4.1 loads contiguous EP expert shards. With
+`--moe-runner-backend humming_adaptive`, every rank keeps its whole experts
+for every batch size, in prefill and in decode, grouping sorted routes by
+local expert. The DSpark draft uses TP Humming. The layer boundary returns
+each rank's rows in its NCCL reduce-scatter receive slot.
 
 An EP step of that runner takes the router's global expert IDs and returns
 its rows unfinalized. For a decode-sized batch (33 to 4,096 routed slots)
