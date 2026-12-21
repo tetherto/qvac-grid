@@ -2,7 +2,6 @@
 
 #include <memory>
 #include <optional>
-#include "qvac_grid/layers/moe/adaptive_expert_layout.h"
 #include "qvac_grid/layers/quantization/modelopt_quant.h"
 
 #include "qvac_grid/models/deepseek_v41/deepseek_v41_config.h"
@@ -42,9 +41,6 @@ struct DeepseekV41AttentionParallel {
   // its TP / EP ranks (DeepseekV41ExpertWeights); shared experts keep TP.
   std::int64_t moe_ep_size = 1;
   NcclGroup* expert_group = nullptr;
-  // --moe-layout-prefill-switch-tokens: eager prefill rows that move the
-  // adaptive expert layout (ExpertLayoutPrefillPolicy).
-  std::int64_t expert_layout_prefill_switch_rows = 0;
 };
 
 class DeepseekV41Parameters {
@@ -81,11 +77,6 @@ class DeepseekV41Parameters {
   // the first call (collective). Null where the expert group cannot copy
   // between its ranks directly (symmetric_peer_copies_available).
   [[nodiscard]] std::shared_ptr<SymmetricBarrier> expert_barrier();
-  // When an eager prefill moves the adaptive expert layout, shared by this
-  // model's layers and its forward.
-  [[nodiscard]] const std::shared_ptr<ExpertLayoutPrefillPolicy>& expert_layout_prefill_policy() const {
-    return expert_layout_prefill_policy_;
-  }
   [[nodiscard]] at::Tensor take(const std::string& name);
   void replace(const std::string& name, at::Tensor processed);
  private:
@@ -106,6 +97,5 @@ class DeepseekV41Parameters {
   bool dspark_{};
   NcclGroup* expert_group_ = nullptr;
   std::shared_ptr<SymmetricBarrier> expert_barrier_;
-  std::shared_ptr<ExpertLayoutPrefillPolicy> expert_layout_prefill_policy_;
 };
 }  // namespace qvac_grid

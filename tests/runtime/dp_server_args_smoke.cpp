@@ -63,21 +63,6 @@ int main() {
     require(a.chunked_prefill_size == 0 && a.original_chunked_prefill_size == 0,
             "tier chunk splits on the rank");
     require(make_runtime_context(a).parallel.attn_dp_size == 2, "runtime context attention DP");
-    // The adaptive expert layout's prefill threshold: default, explicit value
-    // over the rank wire, and the negative rejection.
-    require(a.moe_layout_prefill_switch_tokens == 65536 &&
-            deserialize_server_args(serialize_server_args(a)).moe_layout_prefill_switch_tokens == 65536,
-            "expert layout prefill switch default");
-    {
-      const auto layout = resolved(glm, {"--tp-size", "4", "--dp-size", "2", "--enable-dp-attention",
-                                         "--disable-overlap-schedule",
-                                         "--moe-layout-prefill-switch-tokens", "0"});
-      require(layout.moe_layout_prefill_switch_tokens == 0 &&
-              deserialize_server_args(serialize_server_args(layout)).moe_layout_prefill_switch_tokens == 0,
-              "expert layout prefill switch tokens");
-      require(!rejection([&] { (void)parse(glm, {"--moe-layout-prefill-switch-tokens", "-1"}); }).empty(),
-              "negative expert layout prefill switch tokens");
-    }
     // Beside an explicit --attn-dp-size the deprecated flag moves nothing, so
     // --dp-size keeps counting replicas and the combination is rejected.
     require(rejection([&] { (void)resolved(glm, {"--tp-size", "4", "--dp-size", "4",

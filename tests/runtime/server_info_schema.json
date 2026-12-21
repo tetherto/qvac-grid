@@ -443,7 +443,6 @@
     "fp4_gemm_backend",
     "fp8_gemm_backend",
     "is_multimodal",
-    "moe_layout_prefill_switch_tokens",
     "prefill_delayer_lone_wait_ms",
     "prefill_delayer_max_wait_ms",
     "speculative_adaptive_policy"

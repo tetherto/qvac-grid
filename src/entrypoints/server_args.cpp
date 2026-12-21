@@ -34,7 +34,6 @@ void print_usage(const char *program, std::ostream &output) {
             " [--enable-fused-hc-combine-gate | --disable-fused-hc-combine-gate]"
             " [--enable-split-k-qsa-decode | --disable-split-k-qsa-decode]"
             " [--enable-tbo-fused-moe-finalize | --disable-tbo-fused-moe-finalize]"
-            " [--moe-layout-prefill-switch-tokens N]"
             " [--enable-two-batch-overlap | --disable-two-batch-overlap]"
             " [--disable-cuda-graph] [--disable-decode-cuda-graph] [--disable-prefill-cuda-graph]"
             " [--disable-cuda-graph-padding] [--disable-custom-all-reduce] [--enable-torch-symm-mem]"
@@ -608,12 +607,7 @@ static ServerArgs parse_server_args_into(int argc, char **argv, ServerArgs resul
     else if (option == "--hicache-storage-key-scheme")
       result.hicache_storage_key_scheme = parse_choice(value, option,
           {"rank-suffix", "unified"});
-    else if (option == "--moe-layout-prefill-switch-tokens") {
-      const auto tokens = parse_signed(value, option);
-      if (tokens < 0)
-        throw std::invalid_argument("--moe-layout-prefill-switch-tokens must be nonnegative");
-      result.moe_layout_prefill_switch_tokens = tokens;
-    } else if (option == "--tbo-token-distribution-threshold") {
+    else if (option == "--tbo-token-distribution-threshold") {
       const auto threshold = parse_float(value, option);
       if (!(threshold >= 0 && threshold <= 0.5))
         throw std::invalid_argument("--tbo-token-distribution-threshold must be in [0, 0.5]");

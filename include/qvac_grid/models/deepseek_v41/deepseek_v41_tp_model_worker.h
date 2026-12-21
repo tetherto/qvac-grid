@@ -43,8 +43,6 @@ class DeepseekV41TpModelWorker final : public TpModelWorker {
     std::int64_t ep_size{1};
     bool enable_dp_lm_head{};
     bool fused_moe_finalize = false;
-    // --moe-layout-prefill-switch-tokens.
-    std::int64_t moe_layout_prefill_switch_tokens{0};
     std::optional<double> tbo_threshold;
     bool fused_indexer_prefill{false};
     bool decoder_swa_bounded_replay{true};

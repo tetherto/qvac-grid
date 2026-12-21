@@ -191,8 +191,7 @@ DeepseekV41DecoderLayer::DeepseekV41DecoderLayer(
     };
     expert_storage_=std::make_shared<ExpertLayoutStorage>(packed(*moe_),packed(*tp_moe_),
         *parameters.expert_group(),c.moe_intermediate_size,rotation,parameters.expert_barrier(),
-        nvfp4 ? HummingPackedReshard::Layout::W4A16 : HummingPackedReshard::Layout::W4A8,
-        parameters.expert_layout_prefill_policy());
+        nvfp4 ? HummingPackedReshard::Layout::W4A16 : HummingPackedReshard::Layout::W4A8);
     // Below one routed slot per SM per expert owner, distribute each expert
     // over TP. All ranks see the same gathered graph-bucket or eager shape.
     tp_max_tokens_ = num_sms * parameters.moe_ep_size() / c.num_experts_per_tok;
@@ -614,11 +613,8 @@ bool DeepseekV41DecoderLayer::use_tp(std::int64_t tokens, const AllReduce& call)
   const auto* rows = call.dp_rows();
   if (rows && rows->batch->is_extend_in_batch && !get_is_capture_mode()) {
     const auto& counts = rows->batch->original_global_num_tokens_cpu;
-    if (counts)
-      return expert_storage_->prefill_layout(
-          use_tensor_parallel_experts(tokens, tp_max_tokens_, *counts));
+    if (counts) return use_tensor_parallel_experts(tokens, tp_max_tokens_, *counts);
   }
-  expert_storage_->end_prefill_streak();
   return use_tensor_parallel_experts(tokens, tp_max_tokens_);
 }
 

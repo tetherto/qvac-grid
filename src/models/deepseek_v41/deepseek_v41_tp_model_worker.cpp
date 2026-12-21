@@ -115,7 +115,6 @@ DeepseekV41TpModelWorker::DeepseekV41TpModelWorker(Config args) {
   }
   attention_parallel.moe_runner_backend=args.moe_runner_backend;
   attention_parallel.moe_ep_size=args.ep_size;
-  attention_parallel.expert_layout_prefill_switch_rows=args.moe_layout_prefill_switch_tokens;
   // The draft inherits the target's runner unless
   // --speculative-moe-runner-backend names one.
   auto draft_parallel=attention_parallel;

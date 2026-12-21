@@ -272,7 +272,6 @@ Accepted values are per model and are listed in each model section.
 | `--linear-attn-backend`, `--linear-attn-decode-backend`, `--linear-attn-prefill-backend`, `--linear-attn-verify-backend` | Linear-attention (GDN or KDA) backend; per-mode values override the base, unset verify follows decode |
 | `--mamba-ssm-dtype` | Recurrent-state dtype (`float32`) |
 | `--moe-runner-backend`, `--speculative-moe-runner-backend` | MoE runner for the target and the draft; an unset draft value follows the target |
-| `--moe-layout-prefill-switch-tokens N` | With `humming_adaptive` experts, prompt tokens prefilled since the last decode step before a prefill moves the experts to its preferred layout (`65536`; `0` moves them every time) |
 | `--fp4-gemm-backend`, `--fp8-gemm-backend`, `--bf16-gemm-backend` | Dense GEMM backends (`--fp8-gemm-backend`: `auto`, `deep_gemm`, `flashinfer_cutedsl`, for DeepSeek V4.1 block-FP8 linears; `--bf16-gemm-backend`: `auto`, `torch`, `cutedsl`; `auto` also runs the package BF16 GEMM modules the tuning table records as bit-identical to F.linear for a shape, `torch` never does) |
 | `--quantization` | Quantization method override |
 | `--sampling-backend` | `flashinfer` or `pytorch` |

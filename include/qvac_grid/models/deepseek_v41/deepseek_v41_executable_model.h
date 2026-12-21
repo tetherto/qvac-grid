@@ -107,7 +107,6 @@ class DeepseekV41ExecutableModel final : public ExecutableModel {
   std::unique_ptr<DeepseekV41EngramHistory> history_;
   AllReduce all_reduce_;
   AllGather all_gather_;
-  std::shared_ptr<ExpertLayoutPrefillPolicy> expert_layout_prefill_;
   std::optional<LogitsProcessor> logits_;
   std::optional<DeepseekV4DpAttention> dp_;
   std::int64_t hidden_{};

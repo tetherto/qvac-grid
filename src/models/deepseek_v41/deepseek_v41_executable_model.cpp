@@ -48,7 +48,6 @@ void DeepseekV41ExecutableModel::load_weights() {
   head_=dynamic_cast<ParallelLMHead*>(&p.linear("lm_head"));
   norm_=p.tensor("model.norm.weight");
   vision_=p.vision();
-  expert_layout_prefill_=p.expert_layout_prefill_policy();
   if(vision_)image_token_id_=c.at("image_token_id").integer();
   if(!head_)throw std::invalid_argument("V4.1 target requires LM head and TP transport");
   layers_=make_layers(p,c,*kernels_,*ops_,tp_);
@@ -171,12 +170,6 @@ ModelRunnerOutput DeepseekV41ExecutableModel::forward(ForwardBatch& b,std::int64
   const bool dp=dp_ && b.global_num_tokens_cpu;
   if(dp && (!b.original_num_tokens || !b.original_batch_size))
     throw std::logic_error("V4.1 attention DP requires an MLP-synchronized batch");
-  // One eager prefill forward, on a shard with rows or without.
-  if(dp && b.is_extend_in_batch && expert_layout_prefill_) {
-    std::int64_t gathered=0;
-    for(const auto count:*b.global_num_tokens_cpu)gathered+=count;
-    expert_layout_prefill_->add_prefill(gathered);
-  }
   if(dp && *b.original_num_tokens==0)return forward_idle(b);
   if(mode!=ForwardMode::EXTEND && mode!=ForwardMode::DECODE && mode!=ForwardMode::IDLE)
     throw std::invalid_argument("V4.1 target supports EXTEND/DECODE/IDLE; speculation and mixed chunks are not implemented");

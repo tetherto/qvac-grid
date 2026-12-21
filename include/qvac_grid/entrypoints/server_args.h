@@ -48,11 +48,6 @@ struct ServerArgs : RuntimeBackendArgs, HiCacheArguments {
   // compacting gather and FlashAttention.
   bool enable_split_k_qsa_decode = false;
   bool enable_tbo_fused_moe_finalize = false;
-  // --moe-layout-prefill-switch-tokens: with adaptive experts, an eager
-  // prefill keeps the loaded expert layout until this many prompt tokens
-  // have been prefilled since the last decode step. Zero moves the experts
-  // whenever a prefill prefers the other layout.
-  std::int64_t moe_layout_prefill_switch_tokens = 65536;
   bool enable_two_batch_overlap = false;
   double tbo_token_distribution_threshold = 0.48;
   std::uint32_t context_length = 0;

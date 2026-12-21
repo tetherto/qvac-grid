@@ -53,7 +53,6 @@ std::unique_ptr<TpModelWorker> make_deepseek_v41_rank_worker(
   worker_config.fused_indexer_prefill = model.enable_fused_indexer_prefill;
   worker_config.enable_dp_lm_head = model.enable_dp_lm_head;
   worker_config.fused_moe_finalize = model.enable_tbo_fused_moe_finalize;
-  worker_config.moe_layout_prefill_switch_tokens = model.moe_layout_prefill_switch_tokens;
   if (model.enable_two_batch_overlap)
     worker_config.tbo_threshold = model.tbo_token_distribution_threshold;
   // Resolved by the adapter (validate_deepseek_v41_features); unresolved
