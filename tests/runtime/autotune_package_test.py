@@ -339,6 +339,29 @@ class DeviceTables(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'no FlashInfer _metadata'):
             merge_caches([('a', {tp1: ['CutlassFp4GemmRunner', 5]})])
 
+    def test_first_wins_merge_keeps_the_first_runs_winner_per_shape(self):
+        from merge_flashinfer_caches import keep_first_winners, merge_caches
+        shape = "((8, 2560), (2560, 17408)), ())"
+        cutlass = f"('fp4_gemm', 'CutlassFp4GemmRunner', {shape}"
+        cudnn = f"('fp4_gemm', 'CudnnFp4GemmRunner', {shape}"
+        other = "('fp4_gemm', 'CutlassFp4GemmRunner', ((8, 2560), (2560, 34816)), ())"
+        stamp = dict(self.stamp, gpu=self.RTX5090)
+        first = {'_metadata': stamp, cutlass: ['CutlassFp4GemmRunner', 3]}
+        # A later run re-tunes the shape twice (another tactic, another runner)
+        # and adds a shape of its own.
+        later = {'_metadata': stamp, cudnn: ['CudnnFp4GemmRunner', 1], other: ['CutlassFp4GemmRunner', 5]}
+        again = {'_metadata': stamp, cutlass: ['CutlassFp4GemmRunner', 4]}
+        caches, dropped = keep_first_winners([('first', first), ('later', later), ('again', again)])
+        merged = merge_caches(caches)
+        self.assertEqual({k: v for k, v in merged.items() if k != '_metadata'},
+                         {cutlass: ['CutlassFp4GemmRunner', 3], other: ['CutlassFp4GemmRunner', 5]})
+        self.assertEqual([(d['dropped'], d['dropped_from'], d['kept_from']) for d in dropped],
+                         [(['CudnnFp4GemmRunner', 1], 'later', 'first'),
+                          (['CutlassFp4GemmRunner', 4], 'again', 'first')])
+        self.assertIn(cudnn, later, 'the inputs are not modified')
+        # A repeat of the same winner is not a conflict.
+        self.assertEqual(keep_first_winners([('a', first), ('b', dict(first))])[1], [])
+
     def test_triton_boolean_key_dimensions_are_integers(self):
         # SGLang's KDA kernels key on boolean constexprs (USE_GATE_LOWER_BOUND,
         # fused paths); the native table stops at the first non-number, so a

@@ -791,7 +791,14 @@ python3 tools/upstream_reference/merge_flashinfer_caches.py \
 
 The inputs must carry the same `_metadata` stamp, and an entry present in
 several inputs must select the same runner and tactic; otherwise the merge
-fails and names the key. The merged file is an ordinary FlashInfer cache:
+fails and names the key. Separately tuned runs of one model (other layouts,
+or a run that tunes shapes the reference servers do not reach) can time a
+shape again and pick another winner. `--first-wins` merges such runs in the
+given order: a shape keeps the first input's winner, compared without the
+winning runner, and `--conflicts FILE` lists the dropped winners. The SM103
+tables were merged this way, with `--compact` (one-line output), in the order
+of their `provenance.flashinfer_autotune.sources`, which reproduces the cache
+SHA-256 each table records. The merged file is an ordinary FlashInfer cache:
 import it as above, and seed it into a reference server's cache directories
 to record references that bind to its SHA-256.
 
