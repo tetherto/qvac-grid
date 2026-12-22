@@ -33,6 +33,22 @@ cpu_test(qvac_grid_qsa_decode_schedule_smoke kernels/qsa_decode_schedule_smoke.c
 cpu_test(qvac_grid_server_environment_smoke runtime/server_environment_smoke.cpp)
 cpu_test(qvac_grid_decode_graph_schedule_smoke runtime/decode_graph_schedule_smoke.cpp
   "${PROJECT_SOURCE_DIR}/src/model_executor/decode_graph_schedule.cpp")
+# The committed SM103 DeepSeek V4.1 HC projection policies, TP4 and TP8.
+add_executable(qvac_grid_deepseek_v41_hc_projection_policy
+  "${PROJECT_SOURCE_DIR}/tests/deepseek/deepseek_v41_hc_projection_policy.cpp"
+  "${PROJECT_SOURCE_DIR}/src/models/deepseek_v4/deepseek_v4_hc_projection_policy.cpp")
+target_include_directories(qvac_grid_deepseek_v41_hc_projection_policy PRIVATE
+  "${PROJECT_SOURCE_DIR}/include")
+foreach(tp IN ITEMS 4 8)
+  set(name qvac_grid_deepseek_v41_hc_projection_policy)
+  if(tp EQUAL 8)
+    string(APPEND name _tp8)
+  endif()
+  add_test(NAME ${name} COMMAND qvac_grid_deepseek_v41_hc_projection_policy
+    "${PROJECT_SOURCE_DIR}/kernels/packages/sm103/deepseek_v41_tp${tp}/mhc_projection_policy.json")
+  # A missing policy file exits 77; in CI that is a failure, not a skip.
+  set_tests_properties(${name} PROPERTIES LABELS "cpu;ci_cpu" TIMEOUT 60)
+endforeach()
 
 foreach(pair IN ITEMS
     "environment_policy|runtime/environment_policy_test.py"
@@ -43,7 +59,10 @@ foreach(pair IN ITEMS
     "campaign_adapter|runtime/campaign_adapter_test.py"
     "tilelang_compile_server|runtime/tilelang_compile_server_test.py"
     "benchmark_gate_http_tool|runtime/benchmark_gate_http_test.py"
-    "build_package_tool|kernels/build_package_test.py")
+    "build_package_tool|kernels/build_package_test.py"
+    "package_templates|kernels/package_templates_test.py"
+    "autotune_package|runtime/autotune_package_test.py"
+    "target_kernel_profile|kernels/target_profile_test.py")
   string(REPLACE "|" ";" fields "${pair}")
   list(GET fields 0 name)
   list(GET fields 1 source)
@@ -52,6 +71,9 @@ foreach(pair IN ITEMS
   set_tests_properties(qvac_grid_${name} PROPERTIES LABELS "cpu;ci_fast" TIMEOUT 120
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
 endforeach()
+# The committed production templates, not an opt-in recipe directory.
+set_tests_properties(qvac_grid_package_templates PROPERTIES ENVIRONMENT
+  "PYTHONDONTWRITEBYTECODE=1;QVAC_GRID_KERNEL_SPECS_DIR=${PROJECT_SOURCE_DIR}/kernels/specs")
 add_test(NAME qvac_grid_ci_runner
   COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/cpu/ci_runner_test.py")
 set_tests_properties(qvac_grid_ci_runner PROPERTIES LABELS "cpu;ci_fast" TIMEOUT 60

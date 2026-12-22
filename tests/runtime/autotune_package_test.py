@@ -10,7 +10,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/aot'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/upstream_reference'))
 from clone_autotune_package import add_device_table, package_flashinfer_rows, pinned_version
-from normalize_autotune import flashinfer_rows, flashinfer_moe_rows, trtllm_moe_rows
+from normalize_autotune import flashinfer_rows, flashinfer_moe_rows, triton_rows, trtllm_moe_rows
 
 
 class PackageRunners(unittest.TestCase):
@@ -249,6 +249,22 @@ class DeviceTables(unittest.TestCase):
                                     allow_missing_moe=True)
         self.assertEqual(table['flashinfer_trtllm_moe'], [])
 
+    def test_moe_rows_with_one_package_key_are_rejected(self):
+        # The routing inputs are part of upstream's cache key but not of the
+        # package's, so logits-routed and precomputed-routing winners of one
+        # shape and bucket collide; AutotuneTable refuses duplicate rows.
+        shape = dict(op='flashinfer::trtllm_fp8_block_scale_moe', m_bucket=8, hidden_size=4096,
+                     intermediate_size=2048, num_experts=288, num_local_experts=36, top_k=8,
+                     output_width=4096)
+        legacy = dict(self.legacy, flashinfer_trtllm_moe=[dict(shape, tactic=[32, 20])])
+        moe = [dict(shape, tactic=[16, 8]), dict(shape, tactic=[8, 2])]
+        with self.assertRaisesRegex(ValueError, 'ambiguous package MoE tactic keys'):
+            add_device_table(legacy, self.stamp, {}, [self.row], [], '0.6.18', self.RTX5090,
+                             observed_moe=moe)
+        _, table = add_device_table(legacy, self.stamp, {}, [self.row], [], '0.6.18',
+                                    self.RTX5090, observed_moe=moe[:1] + [dict(moe[1], m_bucket=16)])
+        self.assertEqual(len(table['flashinfer_trtllm_moe']), 2)
+
     def test_metadata_and_cache_identity_survive_normalization(self):
         from normalize_autotune import flashinfer_metadata, flashinfer_source
         import hashlib
@@ -322,6 +338,49 @@ class DeviceTables(unittest.TestCase):
             merge_caches([('a', target), ('b', dict(target, _metadata=self.stamp))])
         with self.assertRaisesRegex(ValueError, 'no FlashInfer _metadata'):
             merge_caches([('a', {tp1: ['CutlassFp4GemmRunner', 5]})])
+
+    def test_first_wins_merge_keeps_the_first_runs_winner_per_shape(self):
+        from merge_flashinfer_caches import keep_first_winners, merge_caches
+        shape = "((8, 2560), (2560, 17408)), ())"
+        cutlass = f"('fp4_gemm', 'CutlassFp4GemmRunner', {shape}"
+        cudnn = f"('fp4_gemm', 'CudnnFp4GemmRunner', {shape}"
+        other = "('fp4_gemm', 'CutlassFp4GemmRunner', ((8, 2560), (2560, 34816)), ())"
+        stamp = dict(self.stamp, gpu=self.RTX5090)
+        first = {'_metadata': stamp, cutlass: ['CutlassFp4GemmRunner', 3]}
+        # A later run re-tunes the shape twice (another tactic, another runner)
+        # and adds a shape of its own.
+        later = {'_metadata': stamp, cudnn: ['CudnnFp4GemmRunner', 1], other: ['CutlassFp4GemmRunner', 5]}
+        again = {'_metadata': stamp, cutlass: ['CutlassFp4GemmRunner', 4]}
+        caches, dropped = keep_first_winners([('first', first), ('later', later), ('again', again)])
+        merged = merge_caches(caches)
+        self.assertEqual({k: v for k, v in merged.items() if k != '_metadata'},
+                         {cutlass: ['CutlassFp4GemmRunner', 3], other: ['CutlassFp4GemmRunner', 5]})
+        self.assertEqual([(d['dropped'], d['dropped_from'], d['kept_from']) for d in dropped],
+                         [(['CudnnFp4GemmRunner', 1], 'later', 'first'),
+                          (['CutlassFp4GemmRunner', 4], 'again', 'first')])
+        self.assertIn(cudnn, later, 'the inputs are not modified')
+        # A repeat of the same winner is not a conflict.
+        self.assertEqual(keep_first_winners([('a', first), ('b', dict(first))])[1], [])
+
+    def test_triton_boolean_key_dimensions_are_integers(self):
+        # SGLang's KDA kernels key on boolean constexprs (USE_GATE_LOWER_BOUND,
+        # fused paths); the native table stops at the first non-number, so a
+        # true/false key would lose those dimensions and never be looked up.
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'kda_gate_chunk_cumsum_vector_kernel.autotune.json'
+            best = {'kwargs': {'BS': 64}, 'num_warps': 8, 'num_ctas': 1, 'num_stages': 3}
+            slow = {'kwargs': {'BS': 32}, 'num_warps': 2, 'num_ctas': 1, 'num_stages': 3}
+            path.write_text(json.dumps({
+                'key': [16, 128, 64, True, False, 'torch.bfloat16', 'torch.float32'],
+                'configs_timings': [[slow, [2.0, 1.9, 2.1]], [best, [1.0, 0.9, 1.1]]]}))
+            row, = triton_rows([path])
+        self.assertEqual(row['key'][:5], [16, 128, 64, 1, 0])
+        self.assertIs(type(row['key'][3]), int)
+        self.assertEqual(row['config'], {'BS': 64, 'num_warps': 8, 'num_stages': 3, 'num_ctas': 1})
+        self.assertEqual(add_device_table(
+            {'tables': []}, {'gpu': 'G', 'flashinfer_version': '1'}, {}, [], [row], '1')[1]['triton'][0]['key'],
+            [16, 128, 64, 1, 0])
 
     def test_pinned_version_reads_the_lock(self):
         lock = 'einops==0.8.2 \\\n    --hash=sha256:00\nflashinfer-python==0.6.18 \\\n'

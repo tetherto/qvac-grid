@@ -1,47 +1,148 @@
 {
  "provenance": {
-  "upstream_sglang_commit": "390acf84e31d3b63dac64e021911d94770e55a8c",
+  "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
   "target": "sm103",
   "gpu": "NVIDIA B300 SXM6 AC",
-  "evidence": "b300-host:<work>/qvac-grid-glmb/runs/run104/kda-singleton-fixture",
-  "command": "scratch/b2-singletons104.sh fixture",
-  "sources": [
-   {
-    "file": "cases.json",
-    "sha256": "ea498c06698d2d60aec6acc874d450c632285c3ebd501fcbdeab341ad97e155d"
-   },
-   {
-    "file": "identity.json",
-    "sha256": "dad89b69b5543d36c439ef5595ebe7a391bf04d63a0eef802e9d1b9eba839ae6"
-   }
-  ],
+  "evidence": "b300-host:<work>/sm103/runs",
   "flashinfer_autotune": {
-   "description": "Pinned upstream TP2 serving FlashInfer 0.7.2 cache (SM103), both ranks identical. TRT-LLM FP4 MoE and all 36 CuTe DSL mm_fp4 winners replayed; missing GEMM buckets use the upstream default selector.",
-   "evidence": "b300-host:<work>/qvac-grid-glmb/runs/run-b3t35-tuning",
-   "command": "python3 -I tools/upstream_reference/normalize_autotune.py --flashinfer autotune-rank_tp0.json --output normalized.json",
+   "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. For TRT-LLM MoE operations the package key has no routing inputs, so a shape tuned both from router logits and from precomputed top-k ids is one key: the first source's winner is kept. GLM-5.3-Flash: NVFP4 at TP2 with NEXTN (3 steps, top-k 1, 4 draft tokens; its cache directory also holds the plain TP2 run's entries), block FP8 with attention DP4 + EP4 and DP8 + EP8 (sharing the NVFP4 runs' cache directories, so their caches hold both precisions), NVFP4 at TP8, then NVFP4 and FP8 with EP8 and with EP4 without attention DP and 65536-token chunks. Upstream skips prefill autotuning for this model under attention DP, so the last four runs record the expert-parallel MoE buckets above 512 rows. FP8 MoE buckets whose winner is the fallback tactic have no row. The NEXTN draft layer's BF16 MoE (trtllm_bf16_moe) has no rows in the package table, as before, and runs the default tactic.",
    "sources": [
     {
-     "file": "autotune-rank_tp0.json",
-     "sha256": "41ef988d1e9f41f595b879108c04567412865a04808e1450c55c9e84ed05dee5"
+     "file": "glm5-tp2-nextn/autotune/0c2bad5dd70a0db7-rank_tp0_pp0_dp0.json",
+     "sha256": "e1a20e31febe4198f9d22a6cb85d6f9df898cc2d86d013966ef954e96bf5624f"
     },
     {
-     "file": "autotune-rank_tp1.json",
-     "sha256": "41ef988d1e9f41f595b879108c04567412865a04808e1450c55c9e84ed05dee5"
+     "file": "glm5-tp2-nextn/autotune/eecb212f8eb43638-rank_tp0_pp0_dp0.json",
+     "sha256": "65f32c4804e885916f87b6a48786a43cf826c44497846f03a74c6835be48680b"
+    },
+    {
+     "file": "glm5-fp8-dp4ep4/autotune/5a9cc5c6404269ac-rank_tp0_pp0_dp0.json",
+     "sha256": "d335271c87ce0967d28f64ddf9651206d37730c89eb07a61cbee20e6aaac009a"
+    },
+    {
+     "file": "glm5-fp8-dp4ep4/autotune/78e2ee110a17e161-rank_tp0_pp0_dp0.json",
+     "sha256": "a9441d114df1c9f0777058ec1f81c7a021a1c98b469d87fef30c8ccbaaa21b05"
+    },
+    {
+     "file": "glm5-fp8-dp8ep8/autotune/7c115ddcd0312077-rank_tp0_pp0_dp0.json",
+     "sha256": "a7c9bb7b22ba6956340ac936b26a1485cf3a1f6d62809905bc9c423cace8af9f"
+    },
+    {
+     "file": "glm5-fp8-dp8ep8/autotune/844bd009916a873d-rank_tp0_pp0_dp0.json",
+     "sha256": "989a8b504754e6d4bf66bedf575ba69e000f068abd8509519078221bfd01ce00"
+    },
+    {
+     "file": "glm5-nvfp4-tp8/autotune/e2decd7657b53f2a-rank_tp0_pp0_dp0.json",
+     "sha256": "bdaf31b9ad7d9f273b8316256a137d11f760eeff86d8bd66daa9f7630517e599"
+    },
+    {
+     "file": "glm5-nvfp4-tp8ep8/autotune/b888bbdf636830c4-rank_tp0_pp0_dp0.json",
+     "sha256": "2319379a08e5f5a759883417b60b5a374ad3aaf03c684e8276fa64c64996ba47"
+    },
+    {
+     "file": "glm5-fp8-tp8ep8/autotune/97c4dced88763d5e-rank_tp0_pp0_dp0.json",
+     "sha256": "b138b43dfadec7d30a805722fbff20c6061a32289417a932ff64d303e08b5661"
+    },
+    {
+     "file": "glm5-nvfp4-tp4ep4/autotune/eb91788b8e07e5dd-rank_tp0_pp0_dp0.json",
+     "sha256": "40f4b9ff6f18001090db40d7d85592b2336f40428c32da8b7fb3ab7f738c8ec4"
+    },
+    {
+     "file": "glm5-fp8-tp4ep4/autotune/145c42bd804b34b1-rank_tp0_pp0_dp0.json",
+     "sha256": "3ad8b3059e189e202ddff4ee5a9edec32d7252de492516f4476c40d7879d1ecd"
     }
    ]
   },
-  "flashinfer_autotune_bf16_moe": {
-   "description": "trtllm_bf16_moe (NEXTN draft-layer BF16 MoE) winners from pinned upstream TP2 NEXTN serving (steps/top-k/draft 3/1/4), FlashInfer 0.7.2 autotune cache sm103/7dadd36dd14ad0a7, both ranks identical. Only these 9 rows are taken from this cache; FP4 rows above are unchanged.",
-   "evidence": "b300-host:<work>/b3s/runs/serve12/tuning",
-   "command": "python3 -I tools/upstream_reference/normalize_autotune.py --flashinfer autotune-nextn-rank_tp0.json --output normalized.json",
+  "triton_autotune": {
+   "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+   "description": "Triton autotune results of SGLang's KDA prefill (sglang.kernels.ops.attention.fla.kda.chunk_kda, called as TritonKDAKernel.extend does: raw beta, in-kernel L2 norm, gate lower bound -5) at the rank-local head counts 16 and 32, for a 64-token sequence (fused small-grid path) and 8192-token sequences with and without the safe gate, run with TRITON_CACHE_AUTOTUNING=1 on one B300. Boolean key dimensions are recorded as 1 and 0.",
    "sources": [
     {
-     "file": "autotune-nextn-rank_tp0.json",
-     "sha256": "71c1be33d34681f9cea12923dc0e982133232030453c89582639621426c6fa81"
+     "file": "kda-fixture/triton-cache/7WR6XRPXIWINBTEDSQCKTOMUR27RM4QNTSFDAXTRUVMOHXVGYFWA/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "da9cdab01702a6c54707620a9328938c6a29de00291339a042dcbd42eafdf642"
     },
     {
-     "file": "autotune-nextn-rank_tp1.json",
-     "sha256": "71c1be33d34681f9cea12923dc0e982133232030453c89582639621426c6fa81"
+     "file": "kda-fixture/triton-cache/EJ2H4QDTNBH77DZPPLVDG6JWWO6SW3VFAT7MENQYIJELB3K4I6SA/chunk_gla_fwd_kernel_o.autotune.json",
+     "sha256": "10a81435879b217b60efc2bf4d5ea590ab561f614e81fd9bee4fe23561b9182a"
+    },
+    {
+     "file": "kda-fixture/triton-cache/G72CPQ66C2F6U4G2OGZJUFLDRWAKUAIG73BVQHY64NAEKE4HOQEQ/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "d6f3edd54454d328e13c552166e41276f9177b7f450d7b8c0f72a53bdb768ea3"
+    },
+    {
+     "file": "kda-fixture/triton-cache/H2KYEHFX6KVPNJYLT5KDFQBOLCMKN6OBUGW6XMTBGFI3733ZFURA/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "6621a0e235183f9c748f41326b1d1b78219c98dfbbd4cac1bce04ee6061f9eef"
+    },
+    {
+     "file": "kda-fixture/triton-cache/JEH34F6TI5BA2GFUEDQO2TY46MITZY5RKJ42GBRXO4WFOSOYSX6A/chunk_kda_fwd_kernel_intra_sub_chunk.autotune.json",
+     "sha256": "edcebef2809d3d8746c955722cf3776e8baf2418d35b3047dcb453e34471654f"
+    },
+    {
+     "file": "kda-fixture/triton-cache/MW6IE77QFNKT72CLINX3CBPKR7CQTN767X4QZSJ54DTCVAG2YZ6Q/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "eb795247f8e54ed1f75b71339750486680bc3058097004fe628ae74eeb91d731"
+    },
+    {
+     "file": "kda-fixture/triton-cache/RLSJAEHHM3GBPWGKOIWNONUGJ2ATGR7GLRWHGFIU44UBPNMOJINA/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "b7f9cd9e895b628cb655736baaec1ab46f2c1e8e7c016b697773ba2e3000b5f1"
+    },
+    {
+     "file": "kda-fixture/triton-cache/TLBDWKWMC4ABBARKSSPFNXCHASADAXOXG2YMJMURDXEJYMBGGZ3Q/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "9262b2eba14b55756be4650774ef240174d1ddafe474ed9b5bb8c9e2eb3aa3b8"
+    },
+    {
+     "file": "kda-fixture/triton-cache/X3A5NSLCNUPN6FXZZIZILHFZY23ROGOPJJ5E27KN44CGM2GTMGFQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "d8ae67e9c289d9bdcd3a6027c97fe3f74cee6f9257552fbd8c99eb9f343b0665"
+    },
+    {
+     "file": "kda-fixture/triton-cache/XBMG4GQT5WLY6Z3RQN2AMJULGSKVGHKQGKIP75U3Y43QTIQBL3TQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "eb61a80eb796118d349c9e7fd21af1e022bcc40d6239a4b9d53accd233c47db7"
+    }
+   ]
+  },
+  "triton_autotune_attention_dp_tp8": {
+   "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+   "gpu": "NVIDIA B300 SXM6 AC",
+   "evidence": "b300-host:<work>/kda-record",
+   "command": "KDA_HEADS=64,8 TRITON_CACHE_AUTOTUNING=1 python kda_fixture.py identity.json",
+   "scope": "Additional rank-local head keys only; existing keys retain their recorded choices.",
+   "description": "The same KDA prefill fixture as triton_autotune, at 64 rank-local heads (attention DP, TP1) and 8 (TP8). An all-single-token extend runs these Triton kernels instead of FlashInfer's KDA prefill. The _recompute_w_u_fwd_kernel rows for 64 and 8 heads are upstream's fixed SM103 launch (_K3_RECOMPUTE_W_U_CONFIGS[(10, 3)] in sglang/kernels/ops/attention/fla/kda.py), which upstream uses at every head count for K = V = 128, as for the 16- and 32-head rows.",
+   "sources": [
+    {
+     "file": "kda-record/identity.json",
+     "sha256": "8fb87c786ee0abfdd3427917f8ceb4dbfc4a8887c86457bdfeeb865749a5fb32"
+    },
+    {
+     "file": "kda-record/triton-cache/35RRHUCPZFHN2Q6G6GPGZ6JJ6B7RDBDM4UJF45WRUWBBPJAY46TQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "66418a214d1f2a04e55e70bdf4f848461ad54a28c52a9f6d98917f98df719979"
+    },
+    {
+     "file": "kda-record/triton-cache/6I3L5MEBTK4MRNCUM34IFHIMBGIPU325ZIT2UK3RPJKMSDKH5XEA/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "044ca39b30fc5fa6381a433a42d014586d03b2c6b807a4a65599041192afe386"
+    },
+    {
+     "file": "kda-record/triton-cache/7QR6BNE6KKSO6BUBTU4J7UZCXZ6VO6ZNCKDOBT3NIJ25YGM5WICQ/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "d10ad20cd970ab044898e850dbe04854d6a6d1418577fe49ea0959d41a076ca1"
+    },
+    {
+     "file": "kda-record/triton-cache/H3QT5SMX5OEXN6QW4UMWLSZZLW5D437DXUXWD6ZYO3FRAWMYAINQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "b5cf19f73398d1c074a971b65c2265ac6c97fe5e316122da3b4f0c5d74c2abb7"
+    },
+    {
+     "file": "kda-record/triton-cache/IPH6Q7BYT5EERFQZ4SFVS3SCFH6RNY2T44PWSEOJVN2WFDQFYHIA/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "ced766f3b174d87d0b08ff8738858ee5c520f7ee6f2f611c49a9a202f852cdd8"
+    },
+    {
+     "file": "kda-record/triton-cache/SBV4HLO4RF4DYSZH3X3EXQ25OJFZUGXMPXOJFERGKPC3C6JRKE5Q/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "1bb59e4398951d253e49d7bddf99a948d3e131e5c7b3c5c6fc6d9c49de9a0d75"
+    },
+    {
+     "file": "kda-record/triton-cache/VQEDZPTYRCBINFTDQSFINAMBNZR3MNZWJI2SHK24O7ITTT4MQR4Q/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "bed7d08e24692dd81465b53fbba2320c3043c38cb946e797e699d2b31fb3a5fc"
+    },
+    {
+     "file": "kda-record/triton-cache/ZYKDUQD34WGIKMUMRUK7XMCDZEID2Y574Y4UYJAFSVQ3WAJC24QA/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "2c0e0b60f392761274b6af4f94560f076696515525566c9f410a3550f22dd39c"
     }
    ]
   }
@@ -53,464 +154,24 @@
     "cuda_version": "13.0",
     "cublas_version": "13.1.1",
     "cudnn_version": "92400",
-    "cudnn_frontend_version": "1.32.3",
-    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:cf290d041f7ea14f4d9ebd335408eadf57c8cdf3ad01df784d0d955cc5a3844d;nvidia-cutlass-dsl-libs-base==4.8.0:217af456c26e88a0191173ac475d0d6afd3a184ed42d31de245b2fa38b07a347;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu130:a26cc27b99b17ce3b22e2035ab4cee22e9d61046ea659a9f7d0c3d021e8c4941",
+    "cudnn_frontend_version": "1.32.1",
+    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:0f4e32753c3712c2fdc56593bc859d4000253ff42d770ea6aabeed97a9432f46;nvidia-cutlass-dsl-libs-base==4.8.0:2b61aa3eb0bbe28c6ff12ab425f8519c66e2c952afee9358bd7e589e2bc664e3;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu130:d243cfda1c52e86b9e90b6e0d78e81ca5523b140feb4b3a19ce6148421587e7e",
     "gpu": "NVIDIA B300 SXM6 AC"
    },
    "_source": {
-    "flashinfer_cache_sha256": "4a19d89f6748e793b0ec81c915b533cd06f37e96b63d4173b38a26542fe47a78"
+    "flashinfer_cache_sha256": "247a77f125555b27ac9ff839911e68f43eb48da143b8d061145a6ae53aad29dc"
    },
    "flashinfer": [
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 2,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      4
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 4,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      2
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 16,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      4
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 32,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      4
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 64,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 128,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 256,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 512,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 1024,
-     "n": 512,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 1,
-     "n": 3072,
+     "n": 512,
      "k": 4096,
      "tactic": [
       [
        128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      2
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 2,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      4
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 4,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      2
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 8,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      4
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 16,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100sk",
-      2
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 32,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 64,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       4
-      ],
-      true,
-      true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 128,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       4
-      ],
-      true,
-      true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 256,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       2
-      ],
-      true,
-      true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 512,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 3072,
-     "k": 4096,
-     "tactic": [
-      [
-       256,
-       128
+       32
       ],
       [
        2,
@@ -526,13 +187,233 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 1,
-     "n": 4096,
-     "k": 256,
+     "m_bucket": 2,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 512,
+     "k": 4096,
      "tactic": [
       [
        128,
        8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100sk",
+      4
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       1
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       1
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 512,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 768,
+     "n": 512,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
       ],
       [
        1,
@@ -549,8 +430,184 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 2,
-     "n": 4096,
-     "k": 256,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 1024,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 2048,
+     "k": 4096,
      "tactic": [
       [
        128,
@@ -571,12 +628,100 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 4,
-     "n": 4096,
-     "k": 256,
+     "n": 2048,
+     "k": 4096,
      "tactic": [
       [
        128,
        8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
       ],
       [
        1,
@@ -592,7 +737,381 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 2048,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100sk",
+      4
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       4,
+       2
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 512,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 768,
+     "n": 3072,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 8,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
      "n": 4096,
      "k": 256,
      "tactic": [
@@ -614,9 +1133,999 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 16,
+     "m_bucket": 64,
      "n": 4096,
      "k": 256,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       4
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 512,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       4,
+       1
+      ],
+      false,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 768,
+     "n": 4096,
+     "k": 256,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 512,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100sk",
+      4
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       4
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 1024,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       1
+      ],
+      false,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100sk",
+      2
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 512,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 768,
+     "n": 4096,
+     "k": 1536,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 3072,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      true,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 6144,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 6144,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 6144,
+     "tactic": [
+      [
+       128,
+       32
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 6144,
      "tactic": [
       [
        128,
@@ -636,9 +2145,31 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 6144,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 32,
      "n": 4096,
-     "k": 256,
+     "k": 6144,
      "tactic": [
       [
        128,
@@ -660,15 +2191,15 @@
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 64,
      "n": 4096,
-     "k": 256,
+     "k": 6144,
      "tactic": [
       [
        128,
        64
       ],
       [
-       1,
-       1
+       4,
+       4
       ],
       true,
       false,
@@ -682,18 +2213,18 @@
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 128,
      "n": 4096,
-     "k": 256,
+     "k": 6144,
      "tactic": [
       [
        128,
        64
       ],
       [
-       1,
-       1
+       2,
+       2
       ],
-      true,
       false,
+      true,
       "sm100",
       null
      ],
@@ -704,84 +2235,18 @@
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 256,
      "n": 4096,
-     "k": 256,
+     "k": 6144,
      "tactic": [
       [
        128,
        64
       ],
       [
-       1,
-       1
+       4,
+       4
       ],
       true,
       true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 512,
-     "n": 4096,
-     "k": 256,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 4096,
-     "k": 256,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 1024,
-     "n": 4096,
-     "k": 256,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
       "sm100",
       null
      ],
@@ -791,15 +2256,15 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 1,
-     "n": 4096,
-     "k": 1536,
+     "n": 6144,
+     "k": 4096,
      "tactic": [
       [
        128,
-       32
+       16
       ],
       [
-       2,
+       1,
        1
       ],
       true,
@@ -813,12 +2278,34 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 2,
-     "n": 4096,
-     "k": 1536,
+     "n": 6144,
+     "k": 4096,
      "tactic": [
       [
        128,
        8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 4,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       32
       ],
       [
        1,
@@ -834,9 +2321,185 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 8,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 16,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 64,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       1
+      ],
+      false,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 128,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      true,
+      false,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 6144,
+     "k": 4096,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 1,
+     "n": 12288,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      null
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 2,
+     "n": 12288,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 4,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        128,
@@ -857,21 +2520,21 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 8,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        128,
-       32
+       8
       ],
       [
-       1,
+       2,
        1
       ],
       true,
-      false,
+      true,
       "sm100",
-      null
+      8
      ],
      "extras": []
     },
@@ -879,15 +2542,37 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 16,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
+     "tactic": [
+      [
+       128,
+       16
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      true,
+      "sm100",
+      8
+     ],
+     "extras": []
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CuteDSLFp4GemmRunner",
+     "m_bucket": 32,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        128,
        8
       ],
       [
-       1,
+       4,
        1
       ],
       true,
@@ -900,31 +2585,9 @@
     {
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 32,
-     "n": 4096,
-     "k": 1536,
-     "tactic": [
-      [
-       128,
-       32
-      ],
-      [
-       4,
-       1
-      ],
-      true,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 64,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        256,
@@ -932,10 +2595,10 @@
       ],
       [
        2,
-       1
+       2
       ],
       true,
-      false,
+      true,
       "sm100",
       null
      ],
@@ -945,16 +2608,16 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 128,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        128,
-       64
+       192
       ],
       [
        1,
-       1
+       2
       ],
       false,
       false,
@@ -967,82 +2630,16 @@
      "op": "fp4_gemm",
      "runner": "CuteDSLFp4GemmRunner",
      "m_bucket": 256,
-     "n": 4096,
-     "k": 1536,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       2
-      ],
-      true,
-      true,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 512,
-     "n": 4096,
-     "k": 1536,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       1,
-       2
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 4096,
-     "k": 1536,
+     "n": 12288,
+     "k": 4096,
      "tactic": [
       [
        128,
        192
       ],
       [
-       1,
-       1
-      ],
-      false,
-      false,
-      "sm100",
-      null
-     ],
-     "extras": []
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CuteDSLFp4GemmRunner",
-     "m_bucket": 1024,
-     "n": 4096,
-     "k": 1536,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       4,
-       1
+       2,
+       2
       ],
       false,
       false,
@@ -1053,6 +2650,22 @@
     }
    ],
    "triton": [
+    {
+     "kernel": "_recompute_w_u_fwd_kernel",
+     "key": [
+      8,
+      128,
+      128,
+      64,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 128,
+      "num_warps": 8,
+      "num_stages": 2
+     }
+    },
     {
      "kernel": "_recompute_w_u_fwd_kernel",
      "key": [
@@ -1073,6 +2686,22 @@
      "kernel": "_recompute_w_u_fwd_kernel",
      "key": [
       32,
+      128,
+      128,
+      64,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 128,
+      "num_warps": 8,
+      "num_stages": 2
+     }
+    },
+    {
+     "kernel": "_recompute_w_u_fwd_kernel",
+     "key": [
+      64,
       128,
       128,
       64,
@@ -1093,9 +2722,46 @@
      ],
      "config": {
       "BK": 64,
-      "BV": 128,
-      "num_warps": 8,
-      "num_stages": 3
+      "BV": 64,
+      "num_warps": 2,
+      "num_stages": 4,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      8,
+      128,
+      16,
+      0,
+      0,
+      0
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 64,
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      8,
+      128,
+      16,
+      128,
+      1,
+      1
+     ],
+     "config": {
+      "BK": 32,
+      "BV": 64,
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1111,8 +2777,9 @@
      "config": {
       "BK": 32,
       "BV": 64,
-      "num_warps": 1,
-      "num_stages": 3
+      "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1126,10 +2793,11 @@
       1
      ],
      "config": {
-      "BK": 64,
+      "BK": 32,
       "BV": 64,
       "num_warps": 1,
-      "num_stages": 3
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1143,10 +2811,11 @@
       0
      ],
      "config": {
-      "BK": 64,
+      "BK": 32,
       "BV": 64,
       "num_warps": 1,
-      "num_stages": 3
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1160,10 +2829,47 @@
       1
      ],
      "config": {
+      "BK": 64,
+      "BV": 64,
+      "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      64,
+      128,
+      16,
+      0,
+      0,
+      0
+     ],
+     "config": {
       "BK": 32,
       "BV": 64,
       "num_warps": 1,
-      "num_stages": 3
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      64,
+      128,
+      16,
+      128,
+      1,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 64,
+      "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1173,8 +2879,22 @@
       16
      ],
      "config": {
-      "num_warps": 1,
-      "num_stages": 3
+      "num_warps": 2,
+      "num_stages": 4,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+     "key": [
+      128,
+      8
+     ],
+     "config": {
+      "BH": 1,
+      "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1184,9 +2904,10 @@
       16
      ],
      "config": {
-      "BH": 2,
-      "num_warps": 4,
-      "num_stages": 3
+      "BH": 4,
+      "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1198,7 +2919,37 @@
      "config": {
       "BH": 2,
       "num_warps": 1,
-      "num_stages": 3
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+     "key": [
+      128,
+      64
+     ],
+     "config": {
+      "BH": 4,
+      "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+     "key": [
+      8,
+      128,
+      64,
+      1,
+      1
+     ],
+     "config": {
+      "BS": 64,
+      "num_warps": 8,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1211,9 +2962,10 @@
       1
      ],
      "config": {
-      "BS": 32,
-      "num_warps": 4,
-      "num_stages": 3
+      "BS": 64,
+      "num_warps": 8,
+      "num_stages": 3,
+      "num_ctas": 1
      }
     },
     {
@@ -1226,9 +2978,26 @@
       1
      ],
      "config": {
-      "BS": 32,
+      "BS": 64,
+      "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+     "key": [
+      64,
+      128,
+      64,
+      1,
+      1
+     ],
+     "config": {
+      "BS": 64,
       "num_warps": 8,
-      "num_stages": 3
+      "num_stages": 3,
+      "num_ctas": 1
      }
     }
    ],
@@ -1243,8 +3012,8 @@
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      323
+      32,
+      157
      ],
      "extras": [
       "Module",
@@ -1276,7 +3045,7 @@
      "output_width": 4096,
      "tactic": [
       8,
-      172
+      256
      ],
      "extras": [
       "Module",
@@ -1308,7 +3077,7 @@
      "output_width": 4096,
      "tactic": [
       8,
-      170
+      317
      ],
      "extras": [
       "Module",
@@ -1340,7 +3109,7 @@
      "output_width": 4096,
      "tactic": [
       8,
-      200
+      196
      ],
      "extras": [
       "Module",
@@ -1371,8 +3140,8 @@
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      82
+      32,
+      16
      ],
      "extras": [
       "Module",
@@ -1403,519 +3172,7 @@
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      83
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 64,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      202
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 128,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      16,
-      124
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 256,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      16,
-      93
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 512,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
       32,
-      61
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 768,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      67
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1024,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      67
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1280,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      67
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1536,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      62
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1792,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      54
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 2048,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      54
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 2560,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      62
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 3072,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      62
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 3584,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      62
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 4096,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      54
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 8192,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      62
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "288",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "256",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 16384,
-     "hidden_size": 4096,
-     "intermediate_size": 256,
-     "num_experts": 288,
-     "num_local_experts": 288,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
       94
      ],
      "extras": [
@@ -1938,1622 +3195,662 @@
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      2
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      2
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 4,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      0
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 8,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      0
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 16,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 32,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      16,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 64,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 256,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      5
+      32,
+      154
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "256",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 128,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 256,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      5
+      32,
+      29
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "256",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 256,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 256,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      16,
-      5
+      8,
+      173
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "256",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 512,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 256,
      "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      32,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 768,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      32,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1024,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1280,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1792,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2048,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2560,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 3072,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 3584,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 4096,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 8192,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 16384,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 32768,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 65536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      8
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       16,
-      0
+      28
      ],
      "extras": [
       "Module",
       "8",
-      "72",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "256",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 4,
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 256,
      "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      58
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      31
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      62
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2560,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3072,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      62
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3584,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      54
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 8192,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      62
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16384,
+     "hidden_size": 4096,
+     "intermediate_size": 256,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      78
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "256",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       8,
-      0
+      1
      ],
      "extras": [
       "Module",
       "8",
-      "72",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      273
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      92
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 8,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 16,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       16,
-      5
+      150
      ],
      "extras": [
       "Module",
       "8",
-      "72",
+      "288",
       "288",
       "0",
-      "1050629",
-      "1050629",
-      "1",
+      "17826818",
+      "17826818",
+      "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
-      "2",
+      "0",
       "False",
       "False"
      ]
     },
     {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 32,
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 64,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 128,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 256,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       32,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 512,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      7
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 768,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1024,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1280,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 1792,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2048,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 2560,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 3072,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 3584,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 4096,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 8192,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 16384,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 32768,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      13
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 65536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      5
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
-      "288",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "2",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      30
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 2,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      16,
-      65
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 4,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
       79
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3561,71 +3858,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 8,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      109
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 16,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      314
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -3637,201 +3870,9 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 32,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      194
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 64,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      194
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 128,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      8,
-      186
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 256,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      32,
-      114
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 512,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      32,
-      211
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 768,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      32,
-      199
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1024,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
@@ -3841,7 +3882,7 @@
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3849,7 +3890,199 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      309
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      93
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      320
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      87
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      102
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      86
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
       "3",
       "True",
       "0",
@@ -3861,19 +4094,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1280,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       64,
-      21
+      71
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3881,7 +4114,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -3893,19 +4126,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1536,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       64,
-      21
+      22
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3913,7 +4146,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -3925,19 +4158,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1792,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       64,
-      68
+      22
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3945,7 +4178,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -3957,19 +4190,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 2048,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      64,
-      68
+      128,
+      51
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -3977,7 +4210,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -3989,105 +4222,9 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 2560,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      51
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 3072,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      51
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 3584,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      128,
-      57
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 4096,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
@@ -4097,7 +4234,7 @@
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -4105,7 +4242,103 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3072,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      52
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3584,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      49
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 1024,
+     "num_experts": 288,
+     "num_local_experts": 288,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      49
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "288",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "1024",
       "3",
       "True",
       "0",
@@ -4117,19 +4350,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 8192,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       256,
-      4
+      6
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -4137,7 +4370,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -4149,19 +4382,19 @@
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 16384,
      "hidden_size": 4096,
-     "intermediate_size": 2048,
+     "intermediate_size": 1024,
      "num_experts": 288,
-     "num_local_experts": 36,
+     "num_local_experts": 288,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       256,
-      4
+      6
      ],
      "extras": [
       "Module",
       "8",
-      "36",
+      "288",
       "288",
       "0",
       "17826818",
@@ -4169,7 +4402,7 @@
       "0",
       "4096",
       "4096",
-      "2048",
+      "1024",
       "3",
       "True",
       "0",
@@ -4179,7 +4412,7 @@
     },
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 32768,
+     "m_bucket": 1,
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
@@ -4187,40 +4420,8 @@
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      256,
-      4
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "36",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 65536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 36,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      256,
-      4
+      8,
+      8
      ],
      "extras": [
       "Module",
@@ -4252,7 +4453,7 @@
      "output_width": 4096,
      "tactic": [
       8,
-      242
+      24
      ],
      "extras": [
       "Module",
@@ -4279,12 +4480,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      150
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      16,
-      80
+      8,
+      90
      ],
      "extras": [
       "Module",
@@ -4311,12 +4544,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      80
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       8,
-      199
+      17
      ],
      "extras": [
       "Module",
@@ -4343,12 +4608,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      289
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      110
+      16,
+      106
      ],
      "extras": [
       "Module",
@@ -4375,12 +4672,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      305
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       8,
-      323
+      46
      ],
      "extras": [
       "Module",
@@ -4407,12 +4736,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 36,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       8,
-      109
+      59
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      292
      ],
      "extras": [
       "Module",
@@ -4439,12 +4800,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      29
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      203
+      16,
+      28
      ],
      "extras": [
       "Module",
@@ -4471,12 +4864,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      32
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      8,
-      189
+      64,
+      91
      ],
      "extras": [
       "Module",
@@ -4503,12 +4928,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      32
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      16,
-      206
+      64,
+      43
      ],
      "extras": [
       "Module",
@@ -4535,12 +4992,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      3
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      32,
-      326
+      64,
+      43
      ],
      "extras": [
       "Module",
@@ -4567,12 +5056,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      32
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       32,
-      202
+      43
      ],
      "extras": [
       "Module",
@@ -4596,6 +5117,166 @@
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1024,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      32
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      218
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      39
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      71
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      45
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
@@ -4627,53 +5308,21 @@
     },
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1280,
+     "m_bucket": 1792,
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 36,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      64,
-      22
+      128,
+      94
      ],
      "extras": [
       "Module",
       "8",
-      "72",
-      "288",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "4096",
-      "4096",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1536,
-     "hidden_size": 4096,
-     "intermediate_size": 2048,
-     "num_experts": 288,
-     "num_local_experts": 72,
-     "top_k": 8,
-     "output_width": 4096,
-     "tactic": [
-      64,
-      22
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "72",
+      "36",
       "288",
       "0",
       "17826818",
@@ -4700,12 +5349,44 @@
      "output_width": 4096,
      "tactic": [
       64,
-      68
+      21
      ],
      "extras": [
       "Module",
       "8",
       "72",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      63
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
       "288",
       "0",
       "17826818",
@@ -4759,12 +5440,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      33
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2560,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       128,
-      52
+      49
      ],
      "extras": [
       "Module",
@@ -4791,12 +5504,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      91
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3072,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       128,
-      49
+      61
      ],
      "extras": [
       "Module",
@@ -4823,6 +5568,102 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      89
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 3584,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      60
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      256,
+      4
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
@@ -4851,21 +5692,21 @@
     },
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 4096,
+     "m_bucket": 8192,
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
-     "num_local_experts": 72,
+     "num_local_experts": 36,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      128,
-      51
+      256,
+      4
      ],
      "extras": [
       "Module",
       "8",
-      "72",
+      "36",
       "288",
       "0",
       "17826818",
@@ -4891,8 +5732,8 @@
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
-      128,
-      52
+      256,
+      4
      ],
      "extras": [
       "Module",
@@ -4919,17 +5760,81 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      256,
+      4
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16384,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       256,
-      6
+      4
      ],
      "extras": [
       "Module",
       "8",
       "72",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 32768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      256,
+      4
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
       "288",
       "0",
       "17826818",
@@ -4983,12 +5888,44 @@
      "hidden_size": 4096,
      "intermediate_size": 2048,
      "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      256,
+      4
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 65536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
      "num_local_experts": 72,
      "top_k": 8,
      "output_width": 4096,
      "tactic": [
       256,
-      6
+      4
      ],
      "extras": [
       "Module",
@@ -5004,6 +5941,1414 @@
       "2048",
       "3",
       "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      2
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      14
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      7
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      9
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      1
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      15
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      9
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      8
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      0
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      9
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      9
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      6
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      8,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      15
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      16,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      32,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      64,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2560,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      7
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 2560,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 3072,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 3072,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 3584,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 3584,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 4096,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 8192,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 8192,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 16384,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 16384,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 32768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 32768,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 65536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 36,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      5
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "36",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 65536,
+     "hidden_size": 4096,
+     "intermediate_size": 2048,
+     "num_experts": 288,
+     "num_local_experts": 72,
+     "top_k": 8,
+     "output_width": 4096,
+     "tactic": [
+      128,
+      13
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "72",
+      "288",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "4096",
+      "4096",
+      "2048",
+      "3",
+      "False",
       "0",
       "False",
       "False"

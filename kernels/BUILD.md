@@ -69,11 +69,11 @@ Every record that depends on the SGLang commit names it:
   SGLang revision, before writing any output. The server refuses a manifest
   whose `upstream_sglang_commit` is not the revision it was built for.
 
-The SM90, SM120 and SM121 templates record the build's SGLang commit. The
-SM103 templates (`glm5_next`, `glm_moe_dsa`, `deepseek_v41_tp4` and
-`deepseek_v41_tp8`) require preparation. To build
-one of these targets, prepare a template for the build's commit with
-`tools/aot/target_profile.py` and configure the build to use it:
+The SM90, SM103, SM120 and SM121 templates record the build's SGLang
+commit. When the pin moves, a target's templates require preparation until
+they are qualified again. To build such a target, prepare a template for the
+build's commit with `tools/aot/target_profile.py` and configure the build to
+use it (shown for SM103):
 
 ```bash
 python3 tools/aot/target_profile.py \
@@ -94,11 +94,10 @@ target that the template does not list gets a record with placeholder hashes,
 which `build_package.py` replaces from the actual build output and its
 provenance.
 The outputs must be separate from `kernels/specs` and `kernels/packages`.
-The tool does not re-record autotune tables or reference data: the tables of
-these templates carry an older FlashInfer stamp, which the server rejects,
-so record them again on the target GPU
-([Per-GPU autotune tables](#per-gpu-autotune-tables)) before serving. Never
-edit a stamp by hand. `--registry-output <file> --upstream-source <tree>`
+The tool does not re-record autotune tables or reference data: record them
+again on the target GPU at the build's commit
+([Per-GPU autotune tables](#per-gpu-autotune-tables)) before promoting the
+template. Never edit a stamp by hand. `--registry-output <file> --upstream-source <tree>`
 also writes a matching model registry.
 
 #### SM90 references at the current revision
@@ -320,9 +319,6 @@ cubin is refused.
 | `sm120/qwen3_5` | Qwen3.5 NVFP4, TP1 and TP2 | tvm-ffi modules; FlashInfer prefill, FP4 GEMM and quantization, `gemm`, `sampling`, `quantization`, `trtllm_comm`, globaltimer, `topk` and `cascade` recipes |
 | `sm121/qwen3_5` | Qwen3.5 NVFP4, TP1 | as `sm120/qwen3_5`, without the SM120-only KDA kernels |
 
-The SM103 templates need preparation for the build's SGLang
-commit before they build ([Revision records](#revision-records)).
-
 Every `sm90/qwen4_exp` record is TP-independent (no rank count in its ABI),
 so the package serves any TP size whose rank-local GDN KKT key its
 `tuning.json` holds: TP1, TP2 and TP4, and the attention-TP sizes of their
@@ -365,8 +361,7 @@ that reports other values is rejected, naming them.
 
 `cmake --preset release-sm103` and `cmake --build --preset release-sm103
 --target qvac_grid_packages` build `artifacts/sm103/glm5_next` from the same
-tooling, once its template is prepared for the build's SGLang commit
-([Revision records](#revision-records)). Set the dependency-root
+tooling. Set the dependency-root
 environment variables as for SM90. For split CUDA installations, include
 the pip CUDA library directory in `CMAKE_LIBRARY_PATH` so the `common_ops`
 sub-build finds cuBLAS and cuBLASLt.
@@ -468,15 +463,15 @@ fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
 13.1 or newer, so build the image with a CUDA 13.2 base
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
-autotune winners for both, recorded with FlashInfer 0.7.4 at another SGLang
-commit; re-record them at the build's commit before SM103 serving relies on
-them. No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
+autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
+SGLang commit (see the table's `provenance`). No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
 mHC and low-ratio stream policies carry SM100's row limits: the side streams
 run at every decode and verify row count, and the DSpark draft captures its
 separate QKV stream up to 128 rows.
 `mhc_projection_policy.json` records the SM100 mHC projection dispatch
-(DeepGEMM TF32 `hc_prenorm` from 32 rows, bf16x3 from 4096 to 65536 rows)
-and that the fused HC combine and RMSNorm runs at every row count.
+(bf16x3 with 64 K slices and BLOCK_M 64 for 32 to 256 rows, DeepGEMM TF32
+`hc_prenorm` for 257 to 4095, bf16x3 for 4096 to 65536, then TF32) and that
+the fused HC combine and RMSNorm runs at every row count.
 The attention uses the fused Q RoPE, inverse RoPE + WO-A, c1/c2 compressor
 and index-K store kernels from the package.
 
@@ -796,7 +791,14 @@ python3 tools/upstream_reference/merge_flashinfer_caches.py \
 
 The inputs must carry the same `_metadata` stamp, and an entry present in
 several inputs must select the same runner and tactic; otherwise the merge
-fails and names the key. The merged file is an ordinary FlashInfer cache:
+fails and names the key. Separately tuned runs of one model (other layouts,
+or a run that tunes shapes the reference servers do not reach) can time a
+shape again and pick another winner. `--first-wins` merges such runs in the
+given order: a shape keeps the first input's winner, compared without the
+winning runner, and `--conflicts FILE` lists the dropped winners. The SM103
+tables were merged this way, with `--compact` (one-line output), in the order
+of their `provenance.flashinfer_autotune.sources`, which reproduces the cache
+SHA-256 each table records. The merged file is an ordinary FlashInfer cache:
 import it as above, and seed it into a reference server's cache directories
 to record references that bind to its SHA-256.
 

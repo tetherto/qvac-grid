@@ -315,8 +315,8 @@
     {
       "aot_manifest_id": "deepseek-v41-sm90-tp8-999a6fa3d",
       "aot_manifest_ids": [
-        "deepseek-v41-sm103-tp4-390acf84e",
-        "deepseek-v41-sm103-tp8-390acf84e"
+        "deepseek-v41-sm103-tp4-999a6fa3d",
+        "deepseek-v41-sm103-tp8-999a6fa3d"
       ],
       "architecture": "DeepseekV41ForCausalLM",
       "capability": "text_generation",
