@@ -1,16 +1,24 @@
 #include "qvac_grid/entrypoints/server_args.h"
 #include "qvac_grid/managers/scheduler_loop.h"
 #include "qvac_grid/managers/finish_state.h"
+#include "qvac_grid/mem_cache/request_to_token_pool.h"
 #include "qvac_grid/model_executor/model_adapter.h"
 
+#include <unistd.h>
+
 #include <array>
+#include <chrono>
 #include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <iostream>
 #include <limits>
 #include <memory>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -809,6 +817,272 @@ void test_protocol_sampling_is_explicit() {
          "wire values were incorrectly replaced by model defaults");
 }
 
+struct TempTokenizerFixture {
+  std::filesystem::path directory;
+
+  TempTokenizerFixture() {
+    const auto stamp =
+        std::chrono::steady_clock::now().time_since_epoch().count();
+    directory = std::filesystem::temp_directory_path() /
+                ("qvac-grid-scheduler-loop-smoke-" + std::to_string(::getpid()) +
+                 "-" + std::to_string(stamp));
+    std::filesystem::create_directories(directory);
+
+    std::ostringstream vocab;
+    vocab << "{";
+    for (int i = 0; i < 128; ++i) {
+      if (i > 0) vocab << ",";
+      if (i >= 32 && i < 127) {
+        vocab << "\"";
+        const char ch = static_cast<char>(i);
+        if (ch == '"' || ch == '\\') vocab << '\\';
+        vocab << ch << "\":" << i;
+      } else {
+        vocab << "\"<unused" << i << ">\":" << i;
+      }
+    }
+    vocab << "}";
+
+    const auto write_file = [&](const char *name, const std::string &content) {
+      std::ofstream out(directory / name);
+      out << content;
+      expect(out.good(), std::string("failed to write fixture ") + name);
+    };
+
+    write_file(
+        "tokenizer.json",
+        std::string(
+            "{\"version\":\"1.0\",\"truncation\":null,\"padding\":null,"
+            "\"added_tokens\":[],\"normalizer\":{\"type\":\"NFC\"},"
+            "\"pre_tokenizer\":{\"type\":\"Sequence\",\"pretokenizers\":["
+            "{\"type\":\"Split\",\"pattern\":{\"Regex\":\"\\\\p{N}|[^\\\\s]+\"},"
+            "\"behavior\":\"Isolated\",\"invert\":false},"
+            "{\"type\":\"ByteLevel\",\"add_prefix_space\":false,"
+            "\"trim_offsets\":true,\"use_regex\":false}]},"
+            "\"post_processor\":null,\"decoder\":{\"type\":\"ByteLevel\","
+            "\"add_prefix_space\":false,\"trim_offsets\":true,"
+            "\"use_regex\":true},\"model\":{\"type\":\"BPE\",\"vocab\":") +
+            vocab.str() +
+            ",\"merges\":[],\"dropout\":null,\"unk_token\":null,"
+            "\"continuing_subword_prefix\":null,\"end_of_word_suffix\":null,"
+            "\"fuse_unk\":false,\"byte_fallback\":false}}");
+    write_file("tokenizer_config.json",
+               "{\"tokenizer_class\":\"PreTrainedTokenizerFast\"}");
+    write_file("config.json", "{\"vocab_size\":128}");
+    write_file("generation_config.json", "{}");
+  }
+
+  ~TempTokenizerFixture() {
+    std::error_code ignored;
+    std::filesystem::remove_all(directory, ignored);
+  }
+};
+
+class SlowPrefillCpuWorker final : public qvac_grid::TpModelWorker {
+ public:
+  explicit SlowPrefillCpuWorker(std::chrono::milliseconds step_delay)
+      : step_delay_(step_delay), pool_(8, 512, at::kCPU) {
+    info_.vocab_size = 128;
+    info_.kv_page_size = 1;
+    info_.kv_page_count = 4096;
+    info_.max_running_requests = 8;
+  }
+
+  const Info &info() const noexcept override { return info_; }
+  qvac_grid::RequestToTokenPool &request_to_token_pool() override { return pool_; }
+
+  qvac_grid::ModelRunnerOutput forward(qvac_grid::ForwardBatch &batch) override {
+    std::this_thread::sleep_for(step_delay_);
+    qvac_grid::ModelRunnerOutput out;
+    out.logits_output.next_token_logits =
+        at::zeros({batch.batch_size, info_.vocab_size}, at::kFloat);
+    if (batch.batch_size > 0)
+      out.logits_output.next_token_logits.select(1, 65).fill_(1.0F);
+    return out;
+  }
+
+  std::unique_ptr<qvac_grid::Sampler::Pending>
+  launch_sample(at::Tensor &logits, const qvac_grid::SamplingBatchInfo &) override {
+    auto pending = std::make_unique<qvac_grid::Sampler::Pending>();
+    pending->host_ids = logits.argmax(-1);
+    pending->token_ids = pending->host_ids;
+    return pending;
+  }
+
+  std::vector<qvac_grid::SampledToken>
+  collect_sample(qvac_grid::Sampler::Pending &pending) override {
+    std::vector<qvac_grid::SampledToken> result;
+    const auto *ids = pending.host_ids.data_ptr<std::int64_t>();
+    for (std::int64_t i = 0; i < pending.host_ids.numel(); ++i)
+      result.push_back({static_cast<std::uint32_t>(ids[i])});
+    return result;
+  }
+
+  void begin_external_sequence(std::int64_t, std::int64_t, std::int64_t) override {}
+  void assign_kv_locations(std::int64_t, std::int64_t,
+                           std::span<const std::int32_t>) override {}
+  void end_kv_sequence(std::int64_t) override {}
+  std::int64_t kv_sequence_length(std::int64_t) const override { return 0; }
+  std::int64_t kv_page_table_entries() const override { return 0; }
+  void copy_recurrent_slot(std::int64_t, std::int64_t) override {}
+  void clear_recurrent_slot(std::int64_t) override {}
+  std::optional<qvac_grid::DecodeStep> launch_decode_step(
+      std::span<const std::int64_t>, std::span<const std::int64_t>,
+      std::span<const std::int64_t>, std::span<const std::int64_t>,
+      const qvac_grid::SamplingBatchInfo *) override {
+    return std::nullopt;
+  }
+  void sample_decode_step(qvac_grid::DecodeStep &,
+                          const qvac_grid::SamplingBatchInfo &) override {}
+  std::vector<qvac_grid::SampledToken>
+  collect_decode_step(qvac_grid::DecodeStep &) override {
+    return {};
+  }
+  std::int64_t max_decode_step_batch() const override { return 0; }
+  std::optional<qvac_grid::SpeculativeStep> launch_speculative_step(
+      std::span<const std::int64_t>, std::size_t, std::span<const std::int64_t>,
+      std::int64_t) override {
+    return std::nullopt;
+  }
+  std::vector<qvac_grid::SpeculativeModelOutput> collect_speculative_step(
+      const qvac_grid::SpeculativeStep &,
+      std::span<const qvac_grid::SpeculativeDecodeRequest>) override {
+    return {};
+  }
+  std::int64_t max_speculative_step_batch() const override { return 0; }
+  std::vector<qvac_grid::SpeculativeModelOutput> speculative_decode_greedy_batch(
+      std::span<const qvac_grid::SpeculativeDecodeRequest>, std::size_t,
+      std::span<const std::int64_t>, std::int64_t) override {
+    return {};
+  }
+  void extend_speculative_sequence(std::int64_t, std::int64_t,
+                                   const at::Tensor &, const at::Tensor &,
+                                   const at::Tensor &, const at::Tensor &,
+                                   bool) override {}
+  void end_speculative_sequence(std::int64_t) override {}
+  qvac_grid::DecodeGraphState decode_cuda_graph_state() const override {
+    return {};
+  }
+  std::size_t decode_cuda_graph_node_count(
+      const qvac_grid::DecodeGraphKey &) const override {
+    return 0;
+  }
+  void invalidate_decode_cuda_graphs() override {}
+  bool flashinfer_allreduce_enabled() const override { return false; }
+  std::uint64_t flashinfer_allreduce_calls() const override { return 0; }
+  void shutdown_collectives() override {}
+
+ private:
+  Info info_;
+  std::chrono::milliseconds step_delay_;
+  qvac_grid::RequestToTokenPool pool_;
+};
+
+// Overlapped chunked prefills must not double-count launch overlap across
+// deferred chunks or violate makespan_seconds >= ttft_seconds when aborted
+// before producing the first token.
+void test_overlapped_chunked_prefill_abort_metrics() {
+  TempTokenizerFixture fixture;
+  qvac_grid::SchedulerLoopConfig config;
+  config.model_directory = fixture.directory;
+  config.device = -1;
+  config.max_sequence_length = 512;
+  config.chunked_prefill_size = 16;
+  config.schedule.disable_overlap_schedule = false;
+  config.schedule.disable_cuda_graph = true;
+
+  qvac_grid::SchedulerLoop loop(
+      std::make_unique<SlowPrefillCpuWorker>(std::chrono::milliseconds(5)),
+      config);
+
+  std::uint64_t epoch = 1;
+
+  // Sub-case 1: abort mid-prefill after two overlapped chunks (no first token).
+  qvac_grid::scheduler_ipc::TokenizedGenerateReqInput aborted_req;
+  aborted_req.request_id = "chunked-abort";
+  aborted_req.prompt_token_ids.assign(64, 65);
+  aborted_req.sampling.max_new_tokens = 4;
+  aborted_req.sampling.ignore_eos = true;
+  aborted_req.sampling.temperature = 0.0;
+  aborted_req.stream = true;
+  expect(loop.submit(aborted_req), "chunked abort request was refused");
+
+  // Epoch 1 launches chunk 1 (deferred); epoch 2 launches chunk 2 and collects
+  // chunk 1 while overlapping with chunk 2's launch window.
+  (void)loop.execute_epoch({epoch++, {}}, {});
+  (void)loop.execute_epoch({epoch++, {}}, {});
+
+  // Client disconnects before chunk 2 finishes or any token is emitted.
+  bool saw_abort = false;
+  std::size_t abort_tokens = 0;
+  qvac_grid::scheduler_ipc::RequestMetrics abort_metrics;
+  const auto observe_abort = [&](const qvac_grid::RankExecution::StepResult &step) {
+    if (!step.output) return;
+    qvac_grid::scheduler_ipc::validate(*step.output);
+    for (std::size_t i = 0; i < step.output->request_ids.size(); ++i) {
+      if (step.output->request_ids[i] != aborted_req.request_id) continue;
+      abort_tokens += step.output->output_token_ids[i].size();
+      if (step.output->finish_reasons[i]) {
+        expect(step.output->finish_reasons[i]->kind ==
+                   qvac_grid::scheduler_ipc::FinishReasonKind::Abort,
+               "aborted chunked prefill reported unexpected finish reason");
+        abort_metrics = step.output->metrics[i];
+        saw_abort = true;
+      }
+    }
+  };
+  observe_abort(loop.abort({aborted_req.request_id, false, "HTTP client disconnected"}));
+  for (int i = 0; i < 8 && !saw_abort; ++i)
+    observe_abort(loop.execute_epoch({epoch++, {}}, {}));
+  expect(saw_abort && abort_tokens == 0 && loop.active_request_count() == 0,
+         "overlapped chunked prefill did not terminate cleanly on abort");
+  expect(abort_metrics.prefill_seconds > 0.0 &&
+             abort_metrics.queue_seconds <= abort_metrics.ttft_seconds &&
+             abort_metrics.ttft_seconds <= abort_metrics.makespan_seconds &&
+             abort_metrics.queue_seconds + abort_metrics.prefill_seconds <=
+                 abort_metrics.makespan_seconds + 1e-6,
+         "aborted overlapped prefill double-counted prefill time or violated TTFT bounds");
+
+  // Sub-case 2: a completed multi-chunk overlapped prefill also avoids
+  // double-counting prefill time across deferred chunks.
+  qvac_grid::scheduler_ipc::TokenizedGenerateReqInput completed_req;
+  completed_req.request_id = "chunked-complete";
+  completed_req.prompt_token_ids.assign(64, 66);
+  completed_req.sampling.max_new_tokens = 2;
+  completed_req.sampling.ignore_eos = true;
+  completed_req.sampling.temperature = 0.0;
+  completed_req.stream = true;
+  expect(loop.submit(completed_req), "chunked complete request was refused");
+
+  bool saw_complete = false;
+  std::size_t completed_tokens = 0;
+  qvac_grid::scheduler_ipc::RequestMetrics complete_metrics;
+  for (int i = 0; i < 16 && !saw_complete; ++i) {
+    const auto step = loop.execute_epoch({epoch++, {}}, {});
+    if (!step.output) continue;
+    qvac_grid::scheduler_ipc::validate(*step.output);
+    for (std::size_t row = 0; row < step.output->request_ids.size(); ++row) {
+      if (step.output->request_ids[row] != completed_req.request_id) continue;
+      completed_tokens += step.output->output_token_ids[row].size();
+      if (step.output->finish_reasons[row]) {
+        expect(step.output->finish_reasons[row]->kind ==
+                   qvac_grid::scheduler_ipc::FinishReasonKind::Length,
+               "completed chunked prefill reported unexpected finish reason");
+        complete_metrics = step.output->metrics[row];
+        saw_complete = true;
+      }
+    }
+  }
+  expect(saw_complete && completed_tokens == 2 && loop.active_request_count() == 0,
+         "overlapped chunked prefill did not complete normally");
+  expect(complete_metrics.prefill_seconds > 0.0 &&
+             complete_metrics.queue_seconds <= complete_metrics.ttft_seconds &&
+             complete_metrics.ttft_seconds <= complete_metrics.makespan_seconds &&
+             complete_metrics.queue_seconds + complete_metrics.prefill_seconds <=
+                 complete_metrics.makespan_seconds + 1e-6,
+         "completed overlapped prefill double-counted prefill time");
+}
+
 } // namespace
 
 int main() {
@@ -827,6 +1101,7 @@ int main() {
     test_optional_wire_and_result_digest();
     test_plan_callback_propagates();
     test_protocol_sampling_is_explicit();
+    test_overlapped_chunked_prefill_abort_metrics();
   } catch (const std::exception &error) {
     std::cerr << "scheduler_loop_smoke failure: " << error.what() << '\n';
     return 1;
@@ -846,6 +1121,7 @@ int main() {
             << "plan_callback_propagates=true\n"
             << "composite_checkpoint=true\n"
             << "protocol_sampling=true\n"
+            << "overlapped_prefill_abort_metrics=true\n"
             << "priority_preemption_configured=true\n"
             << "idle_model_call=false\n";
   return 0;

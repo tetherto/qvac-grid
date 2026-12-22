@@ -1003,6 +1003,7 @@ public:
     Clock::time_point wait_queue_entry;
     std::optional<Clock::time_point> first_scheduled;
     std::optional<Clock::time_point> first_token;
+    std::optional<Clock::time_point> last_model_end;
     double prefill_seconds = 0.0;
     double decode_seconds = 0.0;
     bool speculative_ready = false;
@@ -2478,23 +2479,26 @@ public:
         metrics.cached_tokens_host = runtime.cached_tokens_host;
         metrics.cached_tokens_storage = runtime.cached_tokens_storage;
         metrics.storage_backend = hicache_storage_backend_type_;
+        const auto now = Clock::now();
+        metrics.makespan_seconds = std::max(
+            0.0, std::chrono::duration<double>(now - runtime.arrival).count());
         if (runtime.first_scheduled) {
-          metrics.queue_seconds =
+          metrics.queue_seconds = std::clamp(
               std::chrono::duration<double>(*runtime.first_scheduled -
                                             runtime.arrival)
-                  .count();
+                  .count(),
+              0.0, metrics.makespan_seconds);
         }
-        metrics.prefill_seconds = runtime.prefill_seconds;
-        metrics.decode_seconds = runtime.decode_seconds;
-        metrics.ttft_seconds =
+        metrics.prefill_seconds = std::max(0.0, runtime.prefill_seconds);
+        metrics.decode_seconds = std::max(0.0, runtime.decode_seconds);
+        const double raw_ttft =
             runtime.first_token
                 ? std::chrono::duration<double>(*runtime.first_token -
                                                 runtime.arrival)
                       .count()
                 : metrics.queue_seconds + metrics.prefill_seconds;
-        metrics.makespan_seconds =
-            std::chrono::duration<double>(Clock::now() - runtime.arrival)
-                .count();
+        metrics.ttft_seconds =
+            std::clamp(raw_ttft, metrics.queue_seconds, metrics.makespan_seconds);
         // Ownership is reported once the request holds both its request row
         // and its recurrent slot (taken at its first extend); a request that
         // fails between admission and placement reports none, so the failure
@@ -3962,16 +3966,32 @@ public:
       else
         pending_results_.push_back({req->rid, false, {}, {}, false});
     }
-    const double row_seconds =
-        original.reqs.empty() ? 0.0
-                              : result.metrics.model_seconds /
-                                    static_cast<double>(original.reqs.size());
-    for (std::size_t row = 0; row < original.reqs.size(); ++row) {
-      Runtime &runtime = runtimes_.at(original.reqs[row]->rid);
-      if (row < original.num_prefill_reqs) {
-        runtime.prefill_seconds += row_seconds;
-      } else {
-        runtime.decode_seconds += row_seconds;
+    if (!original.reqs.empty()) {
+      // Deferred extends overlap the next batch's launch; credit each request
+      // only the non-overlapping window so prefill_seconds never exceeds
+      // elapsed wall time across chunked prefills.
+      const auto batch_end = Clock::now();
+      const double inv_batch_size =
+          1.0 / static_cast<double>(original.reqs.size());
+      for (std::size_t row = 0; row < original.reqs.size(); ++row) {
+        Runtime &runtime = runtimes_.at(original.reqs[row]->rid);
+        const auto window_begin =
+            runtime.last_model_end
+                ? std::max(c.model_begin, *runtime.last_model_end)
+                : c.model_begin;
+        const double row_seconds =
+            batch_end > window_begin
+                ? std::chrono::duration<double>(batch_end - window_begin)
+                          .count() *
+                      inv_batch_size
+                : 0.0;
+        if (!runtime.last_model_end || batch_end > *runtime.last_model_end)
+          runtime.last_model_end = batch_end;
+        if (row < original.num_prefill_reqs) {
+          runtime.prefill_seconds += row_seconds;
+        } else {
+          runtime.decode_seconds += row_seconds;
+        }
       }
     }
     std::int64_t generated = original.reqs.size();
