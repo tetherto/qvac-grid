@@ -294,6 +294,16 @@ class PackageTemplates(unittest.TestCase):
         keys = [(r["kernel"], tuple(r["key"])) for r in tuning["tables"][0]["triton"]]
         self.assertTrue(keys, "default single-token KDA reroute needs recorded tuning")
         self.assertEqual(len(keys), len(set(keys)), "ambiguous Triton tuning key")
+        # GLM's 64 KDA heads are 64, 32, 16 or 8 per rank (attention DP, TP2,
+        # TP4, TP8). Both small fused grids and large unfused prefills need
+        # the tuned choices at each; a missing row stalls the first request.
+        required = {key for h in (8, 16, 32, 64) for key in (
+            ("kda_gate_chunk_cumsum_vector_kernel", (h, 128, 64, 1, 1)),
+            ("chunk_kda_fwd_kernel_inter_solve_fused", (h, 128, 16, 128, 1, 1)),
+            ("chunk_kda_fwd_kernel_inter_solve_fused", (h, 128, 16, 0, 0, 0)),
+            ("_recompute_w_u_fwd_kernel", (h, 128, 128, 64, 1)),
+            ("chunk_kda_fwd_kernel_intra_token_parallel", (128, h)))}
+        self.assertEqual(required - set(keys), set(), "missing rank-local KDA tuning")
         # Selection of the router GEMM's split stays device-derived.
         router = [r for r in manifest["kernels"] if r["selectors"].get("n") == "288"
                   and r["selectors"].get("k") == "4096"]
