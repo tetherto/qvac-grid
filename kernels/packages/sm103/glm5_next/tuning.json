@@ -99,6 +99,52 @@
      "sha256": "eb61a80eb796118d349c9e7fd21af1e022bcc40d6239a4b9d53accd233c47db7"
     }
    ]
+  },
+  "triton_autotune_attention_dp_tp8": {
+   "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
+   "gpu": "NVIDIA B300 SXM6 AC",
+   "evidence": "b300-host:<work>/kda-record",
+   "command": "KDA_HEADS=64,8 TRITON_CACHE_AUTOTUNING=1 python kda_fixture.py identity.json",
+   "scope": "Additional rank-local head keys only; existing keys retain their recorded choices.",
+   "description": "The same KDA prefill fixture as triton_autotune, at 64 rank-local heads (attention DP, TP1) and 8 (TP8). An all-single-token extend runs these Triton kernels instead of FlashInfer's KDA prefill. The _recompute_w_u_fwd_kernel rows for 64 and 8 heads are upstream's fixed SM103 launch (_K3_RECOMPUTE_W_U_CONFIGS[(10, 3)] in sglang/kernels/ops/attention/fla/kda.py), which upstream uses at every head count for K = V = 128, as for the 16- and 32-head rows.",
+   "sources": [
+    {
+     "file": "kda-record/identity.json",
+     "sha256": "8fb87c786ee0abfdd3427917f8ceb4dbfc4a8887c86457bdfeeb865749a5fb32"
+    },
+    {
+     "file": "kda-record/triton-cache/35RRHUCPZFHN2Q6G6GPGZ6JJ6B7RDBDM4UJF45WRUWBBPJAY46TQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "66418a214d1f2a04e55e70bdf4f848461ad54a28c52a9f6d98917f98df719979"
+    },
+    {
+     "file": "kda-record/triton-cache/6I3L5MEBTK4MRNCUM34IFHIMBGIPU325ZIT2UK3RPJKMSDKH5XEA/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "044ca39b30fc5fa6381a433a42d014586d03b2c6b807a4a65599041192afe386"
+    },
+    {
+     "file": "kda-record/triton-cache/7QR6BNE6KKSO6BUBTU4J7UZCXZ6VO6ZNCKDOBT3NIJ25YGM5WICQ/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "d10ad20cd970ab044898e850dbe04854d6a6d1418577fe49ea0959d41a076ca1"
+    },
+    {
+     "file": "kda-record/triton-cache/H3QT5SMX5OEXN6QW4UMWLSZZLW5D437DXUXWD6ZYO3FRAWMYAINQ/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "b5cf19f73398d1c074a971b65c2265ac6c97fe5e316122da3b4f0c5d74c2abb7"
+    },
+    {
+     "file": "kda-record/triton-cache/IPH6Q7BYT5EERFQZ4SFVS3SCFH6RNY2T44PWSEOJVN2WFDQFYHIA/chunk_kda_fwd_kernel_intra_token_parallel.autotune.json",
+     "sha256": "ced766f3b174d87d0b08ff8738858ee5c520f7ee6f2f611c49a9a202f852cdd8"
+    },
+    {
+     "file": "kda-record/triton-cache/SBV4HLO4RF4DYSZH3X3EXQ25OJFZUGXMPXOJFERGKPC3C6JRKE5Q/chunk_kda_fwd_kernel_inter_solve_fused.autotune.json",
+     "sha256": "1bb59e4398951d253e49d7bddf99a948d3e131e5c7b3c5c6fc6d9c49de9a0d75"
+    },
+    {
+     "file": "kda-record/triton-cache/VQEDZPTYRCBINFTDQSFINAMBNZR3MNZWJI2SHK24O7ITTT4MQR4Q/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "bed7d08e24692dd81465b53fbba2320c3043c38cb946e797e699d2b31fb3a5fc"
+    },
+    {
+     "file": "kda-record/triton-cache/ZYKDUQD34WGIKMUMRUK7XMCDZEID2Y574Y4UYJAFSVQ3WAJC24QA/kda_gate_chunk_cumsum_vector_kernel.autotune.json",
+     "sha256": "2c0e0b60f392761274b6af4f94560f076696515525566c9f410a3550f22dd39c"
+    }
+   ]
   }
  },
  "tables": [
@@ -2607,6 +2653,22 @@
     {
      "kernel": "_recompute_w_u_fwd_kernel",
      "key": [
+      8,
+      128,
+      128,
+      64,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 128,
+      "num_warps": 8,
+      "num_stages": 2
+     }
+    },
+    {
+     "kernel": "_recompute_w_u_fwd_kernel",
+     "key": [
       16,
       128,
       128,
@@ -2637,6 +2699,22 @@
      }
     },
     {
+     "kernel": "_recompute_w_u_fwd_kernel",
+     "key": [
+      64,
+      128,
+      128,
+      64,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 128,
+      "num_warps": 8,
+      "num_stages": 2
+     }
+    },
+    {
      "kernel": "chunk_gla_fwd_kernel_o",
      "key": [
       64,
@@ -2653,6 +2731,42 @@
     {
      "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
      "key": [
+      8,
+      128,
+      16,
+      0,
+      0,
+      0
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 64,
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      8,
+      128,
+      16,
+      128,
+      1,
+      1
+     ],
+     "config": {
+      "BK": 32,
+      "BV": 64,
+      "num_warps": 4,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
       16,
       128,
       16,
@@ -2723,6 +2837,42 @@
      }
     },
     {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      64,
+      128,
+      16,
+      0,
+      0,
+      0
+     ],
+     "config": {
+      "BK": 32,
+      "BV": 64,
+      "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_inter_solve_fused",
+     "key": [
+      64,
+      128,
+      16,
+      128,
+      1,
+      1
+     ],
+     "config": {
+      "BK": 64,
+      "BV": 64,
+      "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
      "kernel": "chunk_kda_fwd_kernel_intra_sub_chunk",
      "key": [
       64,
@@ -2731,6 +2881,19 @@
      "config": {
       "num_warps": 2,
       "num_stages": 4,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+     "key": [
+      128,
+      8
+     ],
+     "config": {
+      "BH": 1,
+      "num_warps": 2,
+      "num_stages": 3,
       "num_ctas": 1
      }
     },
@@ -2756,6 +2919,35 @@
      "config": {
       "BH": 2,
       "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "chunk_kda_fwd_kernel_intra_token_parallel",
+     "key": [
+      128,
+      64
+     ],
+     "config": {
+      "BH": 4,
+      "num_warps": 1,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+     "key": [
+      8,
+      128,
+      64,
+      1,
+      1
+     ],
+     "config": {
+      "BS": 64,
+      "num_warps": 8,
       "num_stages": 3,
       "num_ctas": 1
      }
@@ -2788,6 +2980,22 @@
      "config": {
       "BS": 64,
       "num_warps": 2,
+      "num_stages": 3,
+      "num_ctas": 1
+     }
+    },
+    {
+     "kernel": "kda_gate_chunk_cumsum_vector_kernel",
+     "key": [
+      64,
+      128,
+      64,
+      1,
+      1
+     ],
+     "config": {
+      "BS": 64,
+      "num_warps": 8,
       "num_stages": 3,
       "num_ctas": 1
      }
