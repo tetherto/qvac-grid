@@ -469,8 +469,9 @@ mHC and low-ratio stream policies carry SM100's row limits: the side streams
 run at every decode and verify row count, and the DSpark draft captures its
 separate QKV stream up to 128 rows.
 `mhc_projection_policy.json` records the SM100 mHC projection dispatch
-(DeepGEMM TF32 `hc_prenorm` from 32 rows, bf16x3 from 4096 to 65536 rows)
-and that the fused HC combine and RMSNorm runs at every row count.
+(bf16x3 with 64 K slices and BLOCK_M 64 for 32 to 256 rows, DeepGEMM TF32
+`hc_prenorm` for 257 to 4095, bf16x3 for 4096 to 65536, then TF32) and that
+the fused HC combine and RMSNorm runs at every row count.
 The attention uses the fused Q RoPE, inverse RoPE + WO-A, c1/c2 compressor
 and index-K store kernels from the package.
 
