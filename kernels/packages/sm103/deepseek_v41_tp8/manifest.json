@@ -1,6 +1,6 @@
 {
   "format_version": 4,
-  "manifest_id": "deepseek-v41-sm103-tp8-390acf84e",
+  "manifest_id": "deepseek-v41-sm103-tp8-999a6fa3d",
   "target": "sm103",
   "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
   "architectures": [
@@ -5385,7 +5385,7 @@
     }
   ],
   "provenance": {
-    "note": "SM103 package for DeepSeek V4.1 Flash TP8: the TP4 package's upstream 390acf84e B300 JIT module set (target-only and DSpark) with the world-size 8 fused collectives, FlashMLA _C_legacy sm_103a, CUDA 13.2."
+    "note": "SM103 package for DeepSeek V4.1 Flash TP8: the TP4 package's upstream 999a6fa3d B300 JIT module set (target-only and DSpark) with the world-size 8 fused collectives, FlashMLA _C_legacy sm_103a, CUDA 13.2."
   },
   "reference_revision": "390acf84e31d3b63dac64e021911d94770e55a8c",
   "preparation_only": false,
