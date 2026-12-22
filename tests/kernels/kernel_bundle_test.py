@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """CPU export/licensing and actual C++ bundle-only protocol tests; no compiler sidecar."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -164,6 +165,26 @@ class BundleTest(unittest.TestCase):
         library.write_bytes(b"wrong vendor kernel")
         with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
             bundle.bind_package(manifest, [installed])
+
+    def test_externalized_package_carries_its_shared_kernels(self):
+        # <target>/<package> whose kernel lives in <target>/_shared/<sha256>/.
+        target = self.root / "sm90"
+        original = target / "pkg"
+        original.mkdir(parents=True)
+        data = b"kernel two packages list"
+        stored = target / "_shared" / hashlib.sha256(data).hexdigest() / "both.so"
+        stored.parent.mkdir(parents=True)
+        stored.write_bytes(data)
+        (original / "manifest.json").write_text(json.dumps(dict(
+            format_version=1, manifest_id="shared-test", target="sm90",
+            architectures=["Qwen4ExpForConditionalGeneration"], upstream_sglang_commit=SGLANG_COMMIT,
+            kernels=[dict(file="both.so", sha256=hashlib.sha256(data).hexdigest(), bytes=len(data),
+                          shared=True)])))
+        destination = self.root / "elsewhere" / "pkg"
+        manifest = bundle.externalize_package(original / "manifest.json", destination,
+                                              bundle.InstalledPackages([]), {})
+        self.assertEqual((destination / "both.so").read_bytes(), data)
+        self.assertNotIn("shared", json.loads(manifest.read_text())["kernels"][0])
 
     def test_corruption_and_escaping_paths(self):
         root = self.export()

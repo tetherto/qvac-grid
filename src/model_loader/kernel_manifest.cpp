@@ -153,6 +153,8 @@ KernelManifest KernelManifest::from_json(std::string_view contents) {
                                "; migrate this manifest to runtime recipes");
     artifact.sha256 = item.at("sha256").string();
     artifact.bytes = static_cast<std::uint64_t>(item.at("bytes").integer());
+    if (const auto shared = item.find("shared"); shared != item.end())
+      artifact.shared = shared->second.boolean();
     const auto symbol = item.find("symbol");
     if (symbol != item.end() && !symbol->second.is_null()) {
       artifact.symbol = symbol->second.string();
@@ -213,6 +215,11 @@ KernelManifest KernelManifest::from_json(std::string_view contents) {
     const std::filesystem::path relative(artifact.file);
     if (artifact.file.empty() || relative.has_parent_path() ||
         artifact.sha256.size() != 64 || artifact.bytes == 0 ||
+        // A shared record's hash is a path component: lowercase hex only.
+        (artifact.shared &&
+         !std::all_of(artifact.sha256.begin(), artifact.sha256.end(), [](char c) {
+           return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
+         })) ||
         !files.insert(artifact.file).second) {
       throw std::runtime_error("Invalid or duplicate kernel artifact record");
     }
@@ -448,10 +455,18 @@ const PackageDataFile& KernelManifest::data_file(std::string_view name) const {
                            std::string(name));
 }
 
+std::filesystem::path KernelManifest::kernel_path(
+    const std::filesystem::path& artifact_directory,
+    const KernelArtifactRecord& artifact) {
+  if (!artifact.shared) return artifact_directory / artifact.file;
+  return artifact_directory / ".." / kSharedKernelDirectory / artifact.sha256 /
+         artifact.file;
+}
+
 void KernelManifest::verify_all(
     const std::filesystem::path& artifact_directory) const {
   for (const auto& artifact : artifacts_) {
-    verify_file(artifact_directory / artifact.file, artifact.bytes,
+    verify_file(kernel_path(artifact_directory, artifact), artifact.bytes,
                 artifact.sha256);
   }
   for (const auto& file : data_files_) {

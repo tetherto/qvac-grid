@@ -967,6 +967,7 @@ endif()
 install(FILES
   tools/aot/triton_compile_sidecar.py
   tools/aot/kernel_bundle.py
+  tools/aot/package_layout.py
   tools/aot/license_inventory.py
   tools/aot/flashinfer_runtime.py
   tools/aot/flashinfer_globaltimer.py

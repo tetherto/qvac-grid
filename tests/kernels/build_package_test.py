@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -238,6 +239,48 @@ class BuildPackage(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((output / "pkg" / "manifest.json").is_file())
         self.assertFalse((output / "gone").exists())
+
+    def test_target_directory_stores_kernels_of_several_packages_once(self):
+        # A second template that lists libk_one but not the cubin.
+        second = self.fx.template.parent / "pkg2"
+        second.mkdir()
+        manifest = json.loads(json.dumps(self.fx.manifest))
+        manifest["manifest_id"] = "test-pkg2"
+        manifest["kernels"] = [r for r in manifest["kernels"] if r["file"] == "libk_one_sm90a.so"]
+        (second / "tuning.json").write_bytes((self.fx.template / "tuning.json").read_bytes())
+        (second / "manifest.json").write_text(json.dumps(manifest))
+        output = self.fx.root / "out-target"
+        result = self.fx.run("--require-identical", template=self.fx.template.parent, output=output)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+        sys.path.insert(0, str(ROOT / "tools" / "aot"))
+        from package_layout import kernel_path
+        stored = output / "_shared" / sha(KERNELS["libk_one_sm90a.so"]) / "libk_one_sm90a.so"
+        self.assertEqual(stored.read_bytes(), KERNELS["libk_one_sm90a.so"])
+        for package in ("pkg", "pkg2"):
+            records = {r["file"]: r for r in
+                       json.loads((output / package / "manifest.json").read_text())["kernels"]}
+            self.assertTrue(records["libk_one_sm90a.so"]["shared"])
+            self.assertFalse((output / package / "libk_one_sm90a.so").exists())
+            for record in records.values():
+                data = kernel_path(output / package, record).read_bytes()
+                self.assertEqual((record["sha256"], record["bytes"]), (sha(data), len(data)))
+        unshared = json.loads((output / "pkg" / "manifest.json").read_text())["kernels"]
+        cubin = next(r for r in unshared if r["file"] == "deep_gemm_k_two_sm90a.cubin")
+        self.assertNotIn("shared", cubin)
+        self.assertTrue((output / "pkg" / "deep_gemm_k_two_sm90a.cubin").is_file())
+
+        # Once one package lists the kernel, it moves back into that package and
+        # the stale shared copy is removed.
+        shutil.rmtree(second)
+        result = self.fx.run(template=self.fx.template.parent, output=output)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertFalse((output / "_shared").exists())
+        self.assertFalse((output / "pkg2").exists())
+        self.assertEqual((output / "pkg" / "libk_one_sm90a.so").read_bytes(),
+                         KERNELS["libk_one_sm90a.so"])
+        records = json.loads((output / "pkg" / "manifest.json").read_text())["kernels"]
+        self.assertFalse(any(r.get("shared") for r in records))
 
 
 class RefreshTemplates(unittest.TestCase):

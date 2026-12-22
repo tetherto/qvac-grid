@@ -101,6 +101,45 @@ int main() {
     }
     require(abi_rejected, "unsupported AOT ABI was not rejected");
 
+    // A shared record is found in the target's store, <target>/_shared/<sha256>/<file>,
+    // and verified there; nothing needs to be in the package directory.
+    const std::string sha_x =
+        "2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881";
+    std::string shared_text = manifest_text;
+    shared_text.replace(shared_text.find("\"bytes\": 1,"), std::string("\"bytes\": 1,").size(),
+                        "\"bytes\": 1, \"shared\": true,");
+    const auto shared = qvac_grid::KernelManifest::from_json(shared_text);
+    require(shared.artifacts().front().shared, "shared flag was not read");
+    const auto package_directory = directory / "sm90" / "pkg";
+    std::filesystem::create_directories(package_directory);
+    const auto expected = package_directory / ".." / "_shared" / sha_x / "test.so";
+    require(qvac_grid::KernelManifest::kernel_path(package_directory, shared.artifacts().front()) ==
+                expected, "shared kernel path changed");
+    require(qvac_grid::KernelManifest::kernel_path(package_directory, manifest.artifacts().front()) ==
+                package_directory / "test.so", "package kernel path changed");
+    bool missing_rejected = false;
+    try { shared.verify_all(package_directory); }
+    catch (const std::runtime_error&) { missing_rejected = true; }
+    require(missing_rejected, "missing shared kernel was not rejected");
+    std::filesystem::create_directories(expected.parent_path());
+    std::ofstream(expected, std::ios::binary) << 'x';
+    shared.verify_all(package_directory);
+    std::ofstream(expected, std::ios::binary | std::ios::trunc) << 'y';
+    bool shared_corrupt_rejected = false;
+    try { shared.verify_all(package_directory); }
+    catch (const std::runtime_error& error) {
+      shared_corrupt_rejected =
+          std::string(error.what()).find("SHA-256 mismatch") != std::string::npos;
+    }
+    require(shared_corrupt_rejected, "corrupt shared kernel was not rejected");
+    // The hash names a directory: anything but lowercase hex is refused.
+    std::string traversal = shared_text;
+    traversal.replace(traversal.find(sha_x), sha_x.size(), "../" + sha_x.substr(3));
+    bool traversal_rejected = false;
+    try { (void)qvac_grid::KernelManifest::from_json(traversal); }
+    catch (const std::runtime_error&) { traversal_rejected = true; }
+    require(traversal_rejected, "shared record with a path in its hash was accepted");
+
     std::filesystem::remove_all(directory);
     std::cout << "kernel_manifest_integrity_smoke: PASS\n";
     return 0;

@@ -13,7 +13,13 @@ works end to end, see [`BUILD.md`](BUILD.md).
   metadata and the SHA-256 of the validated build) and the data files
   recorded on the target GPU (for example `tuning.json` and
   `serving.json`). The build writes the packages, binaries included, to
-  `<build>/artifacts/<target>/`; no kernel binary is committed.
+  `<build>/artifacts/<target>/`; no kernel binary is committed. A kernel
+  file that several packages of the target list is written once, to
+  `<build>/artifacts/<target>/_shared/<sha256>/<file>`, and those packages'
+  records say `"shared": true`. The server reads and verifies such a file
+  there, against the same size and SHA-256
+  ([`tools/aot/package_layout.py`](../tools/aot/package_layout.py)). Ship
+  `_shared/` along with the package directories.
 - `specs/`: the specializations each package ships (which kernel, which
   template or constexpr arguments, which exported entry points), the
   Triton/TileLang kernels to extract, and the references and recipes of the
