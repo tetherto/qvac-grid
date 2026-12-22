@@ -137,8 +137,8 @@ and `ci-safety` (adds Clang, `Debug`, `QVAC_GRID_SANITIZERS=ON` and
 
 | Stage | Build | CTest label | Tests |
 |---|---|---|---|
-| `fast` | `ci-cpu` | `ci_fast` | Python policy, evidence and packaging tool tests, the TileLang compile server and the CI runner's own test |
-| `cpu` | `ci-cpu` | `ci_cpu` | HTTP socket, event and intake, parallel configuration, worker exit status, QSA and decode graph schedules, server environment |
+| `fast` | `ci-cpu` | `ci_fast` | Python policy, evidence and packaging tool tests, the kernel package template, autotune table and target profile tests, the TileLang compile server and the CI runner's own test |
+| `cpu` | `ci-cpu` | `ci_cpu` | HTTP socket, event and intake, parallel configuration, worker exit status, QSA and decode graph schedules, server environment, the SM103 DeepSeek V4.1 HC projection policies |
 | `safety` | `ci-safety` | `ci_safety` | `qvac_grid_{http,json,stream}_safety` under ASan/UBSan |
 | `fuzz` | `ci-safety` | `ci_fuzz` | `qvac_grid_fuzz_{http,json,stream}_corpus` (seed replay) and `_smoke` (bounded libFuzzer runs) |
 

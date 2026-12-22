@@ -1,4 +1,6 @@
-#include "qvac_grid/models/deepseek_v4/deepseek_v4_hyperconnection.h"
+#include "qvac_grid/models/deepseek_v4/deepseek_v4_hc_projection_policy.h"
+#include <cstdint>
+#include <stdexcept>
 #include <fstream>
 #include <sstream>
 #include <iostream>

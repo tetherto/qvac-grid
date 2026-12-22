@@ -716,6 +716,7 @@ add_library(qvac_grid_libtorch_runtime STATIC
   src/models/deepseek_v4/deepseek_v4_low_ratio_source_layer.cpp
   src/models/deepseek_v41/deepseek_v41_engram.cpp
   src/models/deepseek_v41/deepseek_v41_engram_metadata.cpp
+  src/models/deepseek_v4/deepseek_v4_hc_projection_policy.cpp
   src/models/deepseek_v4/deepseek_v4_hyperconnection_pre_from_previous.cpp
   src/models/qwen3_5/qwen3_5_decoder_layer.cpp
   src/models/qwen3_5/qwen3_5_model.cpp

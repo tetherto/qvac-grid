@@ -18,11 +18,12 @@ STAGES = {
         'environment_policy', 'shared_code_policy', 'qualification_campaign_tool',
         'correctness_matrix', 'serving_evidence_tool', 'campaign_adapter',
         'tilelang_compile_server', 'benchmark_gate_http_tool', 'build_package_tool',
-        'ci_runner']),
+        'package_templates', 'autotune_package', 'target_kernel_profile', 'ci_runner']),
     'cpu': ('ci-cpu', 'ci_cpu', [
         'http_socket_smoke', 'http_event_signal_smoke', 'http_intake_smoke',
         'parallel_config_smoke', 'worker_exit_status_smoke', 'qsa_decode_schedule_smoke',
-        'server_environment_smoke', 'decode_graph_schedule_smoke']),
+        'server_environment_smoke', 'decode_graph_schedule_smoke',
+        'deepseek_v41_hc_projection_policy', 'deepseek_v41_hc_projection_policy_tp8']),
     'safety': ('ci-safety', 'ci_safety', ['http_safety', 'json_safety', 'stream_safety']),
     'fuzz': ('ci-safety', 'ci_fuzz', [f'fuzz_{area}_{mode}'
         for area in ('http', 'json', 'stream') for mode in ('corpus', 'smoke')]),
