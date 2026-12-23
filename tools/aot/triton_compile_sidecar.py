@@ -83,7 +83,9 @@ see a partial package). That source is never imported.
 
 Every cache entry is keyed by what produces it: the request, the target SM,
 the generated kernel package, the tool sources, the installed toolchain
-(ptxas; nvcc; the C++ compiler) and releases, and the interpreter.
+(ptxas; nvcc; the C++ compiler) and releases, and the interpreter. An entry
+is looked up and built under its lock file, so the ranks and servers that
+share a cache directory build it once.
 """
 
 from __future__ import annotations
@@ -92,6 +94,8 @@ import kernel_specs
 
 import argparse
 import atexit
+import contextlib
+import fcntl
 import functools
 import hashlib
 import importlib.metadata
@@ -289,6 +293,19 @@ def write_json_atomically(path: Path, data: dict) -> None:
     partial.replace(path)
 
 
+@contextlib.contextmanager
+def cache_entry_lock(entry: Path):
+    """Hold the cache entry's lock file while it is looked up and built.
+
+    Every rank of a server, and every server sharing the cache directory, runs
+    its own sidecar and asks for the same entries. The first one builds an
+    entry; the others wait here and then read it."""
+    entry.parent.mkdir(parents=True, exist_ok=True)
+    with entry.with_name(entry.name + ".lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 # --------------------------------------------------------------------------
 # compiles
 # --------------------------------------------------------------------------
@@ -301,25 +318,26 @@ def compile_request(request: dict, cache_dir: Path, kernel_root: Path,
     digest = cache_digest(material)
     cubin = cache_dir / "cubins" / f"{digest}.cubin"
     meta_path = cubin.with_suffix(".json")
-    if cubin.exists() and meta_path.exists():
-        meta = json.loads(meta_path.read_text())
-        return dict(meta, provenance=material, cubin=str(cubin), cached=True, seconds=0.0)
-    start = time.monotonic()
-    data = triton_kernels.specialization_from_key(name, key, arch)
-    kernel, options = triton_kernels.compile_specialization(data)
-    metadata = kernel.metadata
-    triton_kernels.check_native_launch(name, data["signature"], metadata)
-    meta = {"kernel": name, "key": key, "arch": arch, "symbol": metadata.name,
-            "num_warps": metadata.num_warps, "shared": metadata.shared,
-            "launch_pdl": bool(metadata.launch_pdl), "cluster_size": metadata.num_ctas,
-            "triton": triton_version, "provenance": material}
-    cubin.parent.mkdir(parents=True, exist_ok=True)
-    # Write then rename, so a concurrent server never reads a partial file.
-    partial = cubin.with_suffix(f".{os.getpid()}.partial")
-    partial.write_bytes(kernel.asm["cubin"])
-    partial.replace(cubin)
-    write_json_atomically(meta_path, meta)
-    return dict(meta, cubin=str(cubin), cached=False, seconds=time.monotonic() - start)
+    with cache_entry_lock(cubin):
+        if cubin.exists() and meta_path.exists():
+            meta = json.loads(meta_path.read_text())
+            return dict(meta, provenance=material, cubin=str(cubin), cached=True, seconds=0.0)
+        start = time.monotonic()
+        data = triton_kernels.specialization_from_key(name, key, arch)
+        kernel, options = triton_kernels.compile_specialization(data)
+        metadata = kernel.metadata
+        triton_kernels.check_native_launch(name, data["signature"], metadata)
+        meta = {"kernel": name, "key": key, "arch": arch, "symbol": metadata.name,
+                "num_warps": metadata.num_warps, "shared": metadata.shared,
+                "launch_pdl": bool(metadata.launch_pdl), "cluster_size": metadata.num_ctas,
+                "triton": triton_version, "provenance": material}
+        cubin.parent.mkdir(parents=True, exist_ok=True)
+        # Write then rename, so a concurrent server never reads a partial file.
+        partial = cubin.with_suffix(f".{os.getpid()}.partial")
+        partial.write_bytes(kernel.asm["cubin"])
+        partial.replace(cubin)
+        write_json_atomically(meta_path, meta)
+        return dict(meta, cubin=str(cubin), cached=False, seconds=time.monotonic() - start)
 
 
 CUTE_DISTRIBUTIONS = ("nvidia-cutlass-dsl", "nvidia-cutlass-dsl-libs-cu13", "flashinfer-python",
@@ -435,30 +453,31 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
     digest = cache_digest(material)
     library = cache_dir / "cute_dsl" / f"{digest}.so"
     meta_path = library.with_suffix(".json")
-    if library.exists() and meta_path.exists():
-        meta = json.loads(meta_path.read_text())
-        # The runtime copy it names lives outside the entry; rebuild if gone.
-        if Path(meta.get("cute_dsl_runtime", "")).is_file():
-            if selection is not None:
-                meta["metadata"] = selection
-            return dict(meta, cached=True, seconds=0.0)
-    start = time.monotonic()
-    env = device_environment(dict(os.environ, QVAC_GRID_SGLANG_SOURCE_DIR=str(sglang_root)),
-                             request)
-    run = subprocess.run([sys.executable, str(HERE / "cute_dsl_kernels.py"), "compile-one",
-                          "--entry", json.dumps(entry), "--output", str(library)],
-                         env=env, capture_output=True, text=True)
-    sys.stderr.write(run.stderr)
-    if run.returncode != 0:
-        raise RuntimeError(f"CuTe DSL {entry['recipe']} failed: "
-                           f"{(run.stderr or run.stdout).strip()[-800:]}")
-    meta = json.loads(run.stdout.strip().splitlines()[-1])
-    meta.update(recipe=entry["recipe"], kernel=entry["recipe"], source_sha256=source_sha256)
-    if selection is not None and meta.get("metadata") != selection:
-        raise RuntimeError(f"CuTe DSL {entry['recipe']} compile selected {meta.get('metadata')}, "
-                           f"resolver {selection}")
-    write_json_atomically(meta_path, meta)
-    return dict(meta, cached=False, seconds=time.monotonic() - start)
+    with cache_entry_lock(library):
+        if library.exists() and meta_path.exists():
+            meta = json.loads(meta_path.read_text())
+            # The runtime copy it names lives outside the entry; rebuild if gone.
+            if Path(meta.get("cute_dsl_runtime", "")).is_file():
+                if selection is not None:
+                    meta["metadata"] = selection
+                return dict(meta, cached=True, seconds=0.0)
+        start = time.monotonic()
+        env = device_environment(dict(os.environ, QVAC_GRID_SGLANG_SOURCE_DIR=str(sglang_root)),
+                                 request)
+        run = subprocess.run([sys.executable, str(HERE / "cute_dsl_kernels.py"), "compile-one",
+                              "--entry", json.dumps(entry), "--output", str(library)],
+                             env=env, capture_output=True, text=True)
+        sys.stderr.write(run.stderr)
+        if run.returncode != 0:
+            raise RuntimeError(f"CuTe DSL {entry['recipe']} failed: "
+                               f"{(run.stderr or run.stdout).strip()[-800:]}")
+        meta = json.loads(run.stdout.strip().splitlines()[-1])
+        meta.update(recipe=entry["recipe"], kernel=entry["recipe"], source_sha256=source_sha256)
+        if selection is not None and meta.get("metadata") != selection:
+            raise RuntimeError(f"CuTe DSL {entry['recipe']} compile selected {meta.get('metadata')}, "
+                               f"resolver {selection}")
+        write_json_atomically(meta_path, meta)
+        return dict(meta, cached=False, seconds=time.monotonic() - start)
 
 
 @functools.cache
@@ -478,26 +497,27 @@ def compile_inductor(request: dict, cache_dir: Path, sglang_root: Path) -> dict:
                 ptxas_identity(request["arch"]),
                 tool_digest("inductor_kernels.py", "inductor_reference.py")]
     output = cache_dir / "inductor" / cache_digest(material)
-    output.mkdir(parents=True, exist_ok=True)
-    receipt = output / "plan.json"
-    if receipt.is_file():
-        plan = json.loads(receipt.read_text())
-        if all(Path(k["cubin"]).is_file() and
-               hashlib.sha256(Path(k["cubin"]).read_bytes()).hexdigest() == k["sha256"]
-               for k in plan["launches"]):
-            return dict(plan=plan, kernel=entry["operation"], cached=True, seconds=0.0)
-    start = time.monotonic()
-    env = device_environment(dict(os.environ, QVAC_GRID_SGLANG_SOURCE_DIR=str(sglang_root)), request)
-    run = subprocess.run([sys.executable, str(HERE / "inductor_kernels.py"),
-                          "--entry", json.dumps(entry), "--output", str(output)],
-                         env=env, capture_output=True, text=True)
-    sys.stderr.write(run.stderr)
-    if run.returncode:
-        raise RuntimeError(f"Inductor {entry['operation']} failed: " + (run.stderr or run.stdout)[-1600:])
-    plan = json.loads(run.stdout.strip().splitlines()[-1])
-    plan["provenance"] = material
-    write_json_atomically(receipt, plan)
-    return dict(plan=plan, kernel=entry["operation"], cached=False, seconds=time.monotonic() - start)
+    with cache_entry_lock(output):
+        output.mkdir(parents=True, exist_ok=True)
+        receipt = output / "plan.json"
+        if receipt.is_file():
+            plan = json.loads(receipt.read_text())
+            if all(Path(k["cubin"]).is_file() and
+                   hashlib.sha256(Path(k["cubin"]).read_bytes()).hexdigest() == k["sha256"]
+                   for k in plan["launches"]):
+                return dict(plan=plan, kernel=entry["operation"], cached=True, seconds=0.0)
+        start = time.monotonic()
+        env = device_environment(dict(os.environ, QVAC_GRID_SGLANG_SOURCE_DIR=str(sglang_root)), request)
+        run = subprocess.run([sys.executable, str(HERE / "inductor_kernels.py"),
+                              "--entry", json.dumps(entry), "--output", str(output)],
+                             env=env, capture_output=True, text=True)
+        sys.stderr.write(run.stderr)
+        if run.returncode:
+            raise RuntimeError(f"Inductor {entry['operation']} failed: " + (run.stderr or run.stdout)[-1600:])
+        plan = json.loads(run.stdout.strip().splitlines()[-1])
+        plan["provenance"] = material
+        write_json_atomically(receipt, plan)
+        return dict(plan=plan, kernel=entry["operation"], cached=False, seconds=time.monotonic() - start)
 
 
 class TileLangCompiler:
@@ -572,17 +592,18 @@ def compile_tilelang(request: dict, cache_dir: Path, kernel_root: Path) -> dict:
     suffix = ".cubin" if entry.get("kind") == "cubin" else ".so"
     library = cache_dir / "tilelang" / f"{digest}{suffix}"
     meta_path = library.with_suffix(".json")
-    if library.exists() and meta_path.exists():
-        meta = json.loads(meta_path.read_text())
-        # A module entry names the installed tilelang's TVM runtime by
-        # absolute path; recompile if it moved.
-        if "tvm_runtime" not in meta or Path(meta["tvm_runtime"]).is_file():
-            return dict(meta, provenance=material, cached=True, seconds=0.0)
-    start = time.monotonic()
-    meta = tilelang_compiler(arch, tuple(sorted(env.items()))).compile(entry, library)
-    meta.update(kernel=entry.get("function"), provenance=material)
-    write_json_atomically(meta_path, meta)
-    return dict(meta, cached=False, seconds=time.monotonic() - start)
+    with cache_entry_lock(library):
+        if library.exists() and meta_path.exists():
+            meta = json.loads(meta_path.read_text())
+            # A module entry names the installed tilelang's TVM runtime by
+            # absolute path; recompile if it moved.
+            if "tvm_runtime" not in meta or Path(meta["tvm_runtime"]).is_file():
+                return dict(meta, provenance=material, cached=True, seconds=0.0)
+        start = time.monotonic()
+        meta = tilelang_compiler(arch, tuple(sorted(env.items()))).compile(entry, library)
+        meta.update(kernel=entry.get("function"), provenance=material)
+        write_json_atomically(meta_path, meta)
+        return dict(meta, cached=False, seconds=time.monotonic() - start)
 
 
 def compile_deep_gemm(request: dict, cache_dir: Path) -> dict:
@@ -594,39 +615,40 @@ def compile_deep_gemm(request: dict, cache_dir: Path) -> dict:
                 installed_versions("sgl-deep-gemm"), interpreter()]
     root = cache_dir / "deep_gemm" / cache_digest(material)
     meta_path = root / "kernel.json"
-    if meta_path.is_file():
-        meta = json.loads(meta_path.read_text())
-        return dict(meta, provenance=material, cubin=str(root / "kernel.cubin"), cached=True, seconds=0.0)
-    start = time.monotonic()
-    # Compile into a staging directory, then rename the whole directory into
-    # place, so a concurrent server never sees a partial entry.
-    root.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=f".{root.name}.", dir=root.parent))
-    try:
-        env = dict(os.environ, CUDACXX=nvcc)
-        run = subprocess.run([sys.executable, str(HERE / "deep_gemm_kernels.py"), "compile-one",
-                              "--entry", json.dumps(entry), "--arch", str(arch),
-                              "--output", str(staging)],
-                             env=env, capture_output=True, text=True)
-        sys.stderr.write(run.stderr)
-        if run.returncode != 0:
-            raise RuntimeError(f"DeepGEMM {entry['function']} failed: "
-                               f"{(run.stderr or run.stdout).strip()[-1200:]}")
-        meta = json.loads(run.stdout.strip().splitlines()[-1])
-        meta.pop("cubin")
-        meta.update(kernel=entry["function"], entry=entry, arch=arch, provenance=material)
-        write_json_atomically(staging / "kernel.json", meta)
+    with cache_entry_lock(root):
+        if meta_path.is_file():
+            meta = json.loads(meta_path.read_text())
+            return dict(meta, provenance=material, cubin=str(root / "kernel.cubin"), cached=True, seconds=0.0)
+        start = time.monotonic()
+        # Compile into a staging directory, then rename the whole directory into
+        # place, so a concurrent server never sees a partial entry.
+        root.parent.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=f".{root.name}.", dir=root.parent))
         try:
-            staging.rename(root)
-        except OSError:
-            # Another server compiled it first; use that entry.
-            if not meta_path.is_file():
-                raise
-    finally:
-        if staging.exists():
-            shutil.rmtree(staging, ignore_errors=True)
-    return dict(meta, cubin=str(root / "kernel.cubin"), cached=False,
-                seconds=time.monotonic() - start)
+            env = dict(os.environ, CUDACXX=nvcc)
+            run = subprocess.run([sys.executable, str(HERE / "deep_gemm_kernels.py"), "compile-one",
+                                  "--entry", json.dumps(entry), "--arch", str(arch),
+                                  "--output", str(staging)],
+                                 env=env, capture_output=True, text=True)
+            sys.stderr.write(run.stderr)
+            if run.returncode != 0:
+                raise RuntimeError(f"DeepGEMM {entry['function']} failed: "
+                                   f"{(run.stderr or run.stdout).strip()[-1200:]}")
+            meta = json.loads(run.stdout.strip().splitlines()[-1])
+            meta.pop("cubin")
+            meta.update(kernel=entry["function"], entry=entry, arch=arch, provenance=material)
+            write_json_atomically(staging / "kernel.json", meta)
+            try:
+                staging.rename(root)
+            except OSError:
+                # Another server compiled it first; use that entry.
+                if not meta_path.is_file():
+                    raise
+        finally:
+            if staging.exists():
+                shutil.rmtree(staging, ignore_errors=True)
+        return dict(meta, cubin=str(root / "kernel.cubin"), cached=False,
+                    seconds=time.monotonic() - start)
 
 
 def compile_humming(request: dict, cache_dir: Path) -> dict:
@@ -661,42 +683,43 @@ def compile_humming(request: dict, cache_dir: Path) -> dict:
             f["cubin"] = str(root / f["cubin"])
         return plan
 
-    if receipt.is_file():
-        plan = json.loads(receipt.read_text())
-        if verified(plan):
-            return dict(plan=located(plan), kernel=f"humming {entry['sublayer']}", cached=True,
-                        seconds=0.0)
-    start = time.monotonic()
-    root.parent.mkdir(parents=True, exist_ok=True)
-    staging = Path(tempfile.mkdtemp(prefix=f".{root.name}.", dir=root.parent))
-    try:
-        # humming's own content-addressed JIT cache (one per sidecar cache),
-        # shared by every entry: identical kernels compile once.
-        env = device_environment(dict(os.environ, HUMMING_CACHE_DIR=str(cache_dir / "humming" / "jit")),
-                                 request)
-        run = subprocess.run([sys.executable, str(HERE / "humming_kernels.py"), "compile",
-                              "--entry", json.dumps(entry), "--output", str(staging)],
-                             env=env, capture_output=True, text=True)
-        sys.stderr.write(run.stderr)
-        if run.returncode:
-            raise RuntimeError(f"humming {entry['sublayer']} failed: "
-                               + (run.stderr or run.stdout).strip()[-1600:])
-        plan = json.loads(run.stdout.strip().splitlines()[-1])
-        plan["provenance"] = material
-        write_json_atomically(staging / "plan.json", plan)
+    with cache_entry_lock(root):
+        if receipt.is_file():
+            plan = json.loads(receipt.read_text())
+            if verified(plan):
+                return dict(plan=located(plan), kernel=f"humming {entry['sublayer']}", cached=True,
+                            seconds=0.0)
+        start = time.monotonic()
+        root.parent.mkdir(parents=True, exist_ok=True)
+        staging = Path(tempfile.mkdtemp(prefix=f".{root.name}.", dir=root.parent))
         try:
-            staging.rename(root)
-        except OSError:
-            if not receipt.is_file():
-                raise
-    finally:
-        if staging.exists():
-            shutil.rmtree(staging, ignore_errors=True)
-    plan = json.loads(receipt.read_text())
-    if not verified(plan):
-        raise RuntimeError(f"humming cache entry {root} failed SHA-256 verification")
-    return dict(plan=located(plan), kernel=f"humming {entry['sublayer']}", cached=False,
-                seconds=time.monotonic() - start)
+            # humming's own content-addressed JIT cache (one per sidecar cache),
+            # shared by every entry: identical kernels compile once.
+            env = device_environment(dict(os.environ, HUMMING_CACHE_DIR=str(cache_dir / "humming" / "jit")),
+                                     request)
+            run = subprocess.run([sys.executable, str(HERE / "humming_kernels.py"), "compile",
+                                  "--entry", json.dumps(entry), "--output", str(staging)],
+                                 env=env, capture_output=True, text=True)
+            sys.stderr.write(run.stderr)
+            if run.returncode:
+                raise RuntimeError(f"humming {entry['sublayer']} failed: "
+                                   + (run.stderr or run.stdout).strip()[-1600:])
+            plan = json.loads(run.stdout.strip().splitlines()[-1])
+            plan["provenance"] = material
+            write_json_atomically(staging / "plan.json", plan)
+            try:
+                staging.rename(root)
+            except OSError:
+                if not receipt.is_file():
+                    raise
+        finally:
+            if staging.exists():
+                shutil.rmtree(staging, ignore_errors=True)
+        plan = json.loads(receipt.read_text())
+        if not verified(plan):
+            raise RuntimeError(f"humming cache entry {root} failed SHA-256 verification")
+        return dict(plan=located(plan), kernel=f"humming {entry['sublayer']}", cached=False,
+                    seconds=time.monotonic() - start)
 
 
 def compile_flashinfer(request: dict, cache_dir: Path) -> dict:

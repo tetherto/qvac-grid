@@ -910,7 +910,9 @@ records for every target and existing consumer, which
 together with the packages it was built with. The serving process requests
 a module from its compile sidecar on first use, typically during model
 loading or warmup. Compilation and module loading must finish before graph
-capture; a later unseen operation can compile outside capture.
+capture; a later unseen operation can compile outside capture. Sidecars that
+share a cache directory, such as the ranks of one server, build each entry
+once: the entry's `.lock` file beside it serializes its lookup and build.
 
 The sidecar flags apply to every sidecar family:
 

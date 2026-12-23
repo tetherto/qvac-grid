@@ -115,7 +115,11 @@ and pins the compiler releases.
 Each `PackageKernels` instance owns one sidecar. It serializes requests,
 retries once if the process dies and kills the process group on timeout.
 Device-specific compiles see only the requesting GPU. TileLang reuses
-a child per target and device environment. See [sidecar settings](RUNNING.md#compile-sidecar).
+a child per target and device environment. Each rank has its own instance
+and sidecar, and all of them share one cache: a sidecar looks an entry up and
+builds it under the entry's lock file, so the first rank to ask builds it and
+the others wait and load the result. See
+[sidecar settings](RUNNING.md#compile-sidecar).
 
 **Cache identity.** Keys include sources, recipe or specialization,
 architecture, toolchain and dependencies. A source move alone preserves
