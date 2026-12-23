@@ -316,6 +316,11 @@ class DeviceTables(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'another environment'):
             add_moe_formats(tuning, dict(self.stamp, cublas_version='13.2.0'), {}, [nvfp4],
                             '0.6.18')
+        # A field no device is admitted by may differ.
+        _, other = add_moe_formats(tuning, dict(self.stamp, cutlass_dsl_version='other install'),
+                                   {}, [nvfp4], '0.6.18')
+        self.assertEqual(other['_metadata'], self.stamp)
+        self.assertEqual(other['flashinfer_trtllm_moe'], [mxfp4, nvfp4])
         with self.assertRaisesRegex(ValueError, 'no table for this GPU'):
             add_moe_formats(tuning, dict(self.stamp, gpu=self.RTX5090), {}, [nvfp4], '0.6.18')
         with self.assertRaisesRegex(ValueError, 'ambiguous package MoE tactic keys'):

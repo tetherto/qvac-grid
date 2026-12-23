@@ -123,6 +123,8 @@ def package_tables(tuning, legacy_gpu=None):
 
 
 DEFAULT_MOE_OP = 'flashinfer::trtllm_fp4_block_scale_moe'
+# The stamp fields AutotuneTable admits a device by.
+STAMP_FIELDS = ('gpu', 'cuda_version', 'cublas_version', 'flashinfer_version')
 
 
 def moe_formats(row):
@@ -146,7 +148,8 @@ def add_moe_formats(tuning, metadata, source, observed_moe, flashinfer_version):
 
     Every row the table holds stays, so the lookups it already answers and the
     references bound to its _source do not change. The cache's SHA-256 and
-    the added formats are appended to _source['added_moe'].
+    the added formats are appended to _source['added_moe']. The cache must
+    carry the table's values of the stamp fields a device is admitted by.
     """
     if metadata.get('flashinfer_version') != flashinfer_version:
         raise ValueError(f"cache was tuned with FlashInfer {metadata.get('flashinfer_version')} "
@@ -156,9 +159,8 @@ def add_moe_formats(tuning, metadata, source, observed_moe, flashinfer_version):
     if not previous:
         raise ValueError('the package has no table for this GPU to add MoE formats to')
     table = previous[0]
-    if table['_metadata'] != metadata:
-        differing = sorted(k for k in set(table['_metadata']) | set(metadata)
-                           if table['_metadata'].get(k) != metadata.get(k))
+    differing = [k for k in STAMP_FIELDS if table['_metadata'].get(k) != metadata.get(k)]
+    if differing:
         raise ValueError('cache was recorded in another environment than the table '
                          f"(_metadata differs in {', '.join(differing)})")
     existing = table.get('flashinfer_trtllm_moe', [])
