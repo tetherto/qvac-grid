@@ -392,6 +392,15 @@ CompiledCuteModule TritonCompileSidecar::compile_cute_dsl(const std::string& ent
   return compiled;
 }
 
+void TritonCompileSidecar::prepare_cute_dsl(const std::vector<std::string>& entries_json,
+                                            const CompileDevice& device) {
+  std::string entries = "[";
+  for (const auto& entry : entries_json) entries += (entries.size() > 1 ? "," : "") + entry;
+  entries += "]";
+  (void)request("\"type\":\"cute_dsl_prepare\",\"entries\":" + entries + device_fields(device),
+                "CuTe DSL modules of " + std::to_string(entries_json.size()) + " entries");
+}
+
 json::Value TritonCompileSidecar::compile_inductor(const std::string& entry_json,
                                                  const CompileDevice& device) {
   return request("\"type\":\"inductor\",\"entry\":" + entry_json + device_fields(device),

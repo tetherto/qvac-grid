@@ -1935,6 +1935,10 @@ qvac_grid_ctest(qvac_grid_linear_attn_backend_smoke
   EXE "${QVAC_GRID_TEST_PYTHON}"
   ARGS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/cute_resolver_keying_test.py)
 qvac_grid_ctest(qvac_grid_linear_attn_backend_smoke
+  NAME qvac_grid_sidecar_cache_lock LABELS cpu kernels
+  EXE "${QVAC_GRID_TEST_PYTHON}"
+  ARGS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/sidecar_cache_lock_test.py)
+qvac_grid_ctest(qvac_grid_linear_attn_backend_smoke
   NAME qvac_grid_extract_gluon_kernels LABELS cpu kernels
   EXE "${QVAC_GRID_TEST_PYTHON}"
   ARGS ${CMAKE_CURRENT_SOURCE_DIR}/runtime/extract_gluon_kernels_test.py)
