@@ -61,7 +61,10 @@ notices and license texts.
 | `share/qvac-grid/` | Sidecar tools, specs, first-party Python kernels, licenses, notices and binary inventory |
 
 Each **package** contains a `manifest.json`, the listed AOT libraries and
-data such as tuning tables. The manifest identifies entry points, hashes,
+data such as tuning tables. Libraries that several packages of a target
+list are stored once, in `lib/qvac-grid/<target>/_shared/<sha256>/`, and the
+manifests mark those records `"shared": true`. Copy a target's `_shared/`
+with its packages; the layout uses no symlinks or hard links. The manifest identifies entry points, hashes,
 provenance and recipes. The [templates](../kernels/packages) in the source
 tree contain metadata and data. Package assembly supplies the binaries.
 

@@ -95,7 +95,8 @@ inline std::string required_artifact(const KernelManifest &manifest,
                                      const std::filesystem::path &directory,
                                      std::string_view filename) {
   const auto &record = manifest.resolve(filename);
-  const auto alias = std::filesystem::absolute(directory / record.file).lexically_normal();
+  const auto alias =
+      std::filesystem::absolute(KernelManifest::kernel_path(directory, record)).lexically_normal();
   (void)canonical_file(alias, "AOT artifact");
   // Keep the manifest name when deployment binds it to a user-installed wheel.
   // Rank preflight verifies this alias against the manifest, including its hash.

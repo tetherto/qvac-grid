@@ -114,7 +114,7 @@ std::unique_ptr<AotLibrary> AotKernelPackage::load_tvm_ffi(
                              artifact.file);
   }
   auto library = std::make_unique<AotLibrary>(
-      (artifact_directory_ / artifact.file).string());
+      artifact_path(artifact).string());
   for (const auto& entrypoint : artifact.entrypoints) {
     (void)library->symbol(entrypoint);
   }
@@ -129,7 +129,7 @@ std::unique_ptr<AotLibrary> AotKernelPackage::load_c10_dispatcher(
                              artifact.file);
   }
   auto library = std::make_unique<AotLibrary>(
-      (artifact_directory_ / artifact.file).string());
+      artifact_path(artifact).string());
   for (const auto& entrypoint : artifact.entrypoints) {
     if (!library->has_operator(entrypoint.c_str())) {
       throw std::runtime_error("AOT library did not register operator: " +
@@ -147,7 +147,7 @@ std::unique_ptr<AotLibrary> AotKernelPackage::load_runtime_dependency(
         "AOT artifact is not a native runtime dependency: " + artifact.file);
   }
   auto library = std::make_unique<AotLibrary>(
-      (artifact_directory_ / artifact.file).string());
+      artifact_path(artifact).string());
   for (const auto& entrypoint : artifact.entrypoints) {
     (void)library->symbol(entrypoint);
   }
@@ -172,7 +172,7 @@ std::unique_ptr<TritonCubin> AotKernelPackage::load_cuda_driver(
                              artifact.file);
   }
   auto kernel = std::make_unique<TritonCubin>(
-      (artifact_directory_ / artifact.file).string(),
+      artifact_path(artifact).string(),
       artifact.entrypoints.front(),
       static_cast<std::uint32_t>(artifact.threads_per_block),
       static_cast<std::uint32_t>(artifact.dynamic_shared_bytes), device_index,

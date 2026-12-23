@@ -21,7 +21,8 @@
 #                      (server-level parity tests)
 #   @QWEN_PKG@, @DS_PKG@, @DS41_PKG@, @QWEN3_5_PKG@, @TARGET_PKGS@, @REGISTRY@  derived from @ARTIFACTS@
 #   @COMMON_OPS@  QVAC_GRID_TEST_COMMON_OPS      libsgl_kernel_common_ops_sm90a.so; default:
-#                                          the Qwen package, then <build>/aot/sm90
+#                                          the file the Qwen package's manifest records
+#                                          (usually in sm90/_shared), then <build>/aot/sm90
 #   @DEVICE@      QVAC_GRID_TEST_DEVICE          CUDA device index, default 0
 #   @GLM_MOE_DSA_MANIFEST@ QVAC_GRID_TEST_GLM_MOE_DSA_MANIFEST  sm10x package with the glm_moe_dsa kernels
 # A skipped test prints QVAC_GRID_TEST_SKIPPED, which CTest reports as "Skipped".
@@ -37,10 +38,43 @@ if(NOT artifacts)
   set(artifacts "${QVAC_GRID_TEST_BUILD_DIR}/artifacts")
 endif()
 set(qwen_pkg "${artifacts}/sm90/qwen4_exp")
+
+# The file a package's manifest records for a kernel: in the package
+# directory, or in <target>/_shared/<sha256>/ for a kernel several packages
+# of the target list (tools/aot/package_layout.py). Empty without a record.
+function(package_kernel out package file)
+  set(${out} "" PARENT_SCOPE)
+  if(NOT EXISTS "${package}/manifest.json")
+    return()
+  endif()
+  file(READ "${package}/manifest.json" manifest)
+  string(JSON count ERROR_VARIABLE error LENGTH "${manifest}" kernels)
+  if(error OR count EQUAL 0)
+    return()
+  endif()
+  math(EXPR last "${count} - 1")
+  foreach(index RANGE ${last})
+    string(JSON record GET "${manifest}" kernels ${index})
+    string(JSON name GET "${record}" file)
+    if(name STREQUAL file)
+      string(JSON shared ERROR_VARIABLE error GET "${record}" shared)
+      if(NOT error AND shared)
+        string(JSON sha256 GET "${record}" sha256)
+        get_filename_component(target "${package}" DIRECTORY)
+        set(${out} "${target}/_shared/${sha256}/${file}" PARENT_SCOPE)
+      else()
+        set(${out} "${package}/${file}" PARENT_SCOPE)
+      endif()
+      return()
+    endif()
+  endforeach()
+endfunction()
+
 set(common_ops "$ENV{QVAC_GRID_TEST_COMMON_OPS}")
 if(NOT common_ops)
+  package_kernel(packaged_common_ops "${qwen_pkg}" libsgl_kernel_common_ops_sm90a.so)
   foreach(candidate
-      "${qwen_pkg}/libsgl_kernel_common_ops_sm90a.so"
+      "${packaged_common_ops}"
       "${QVAC_GRID_TEST_BUILD_DIR}/aot/sm90/libsgl_kernel_common_ops_sm90a.so")
     if(EXISTS "${candidate}")
       set(common_ops "${candidate}")

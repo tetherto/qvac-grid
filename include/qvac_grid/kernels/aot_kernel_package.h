@@ -49,7 +49,7 @@ class AotKernelPackage final {
   }
   [[nodiscard]] std::filesystem::path artifact_path(
       const KernelArtifactRecord& artifact) const {
-    return artifact_directory_ / artifact.file;
+    return KernelManifest::kernel_path(artifact_directory_, artifact);
   }
   [[nodiscard]] std::filesystem::path artifact_path_for_data(
       const PackageDataFile& file) const {

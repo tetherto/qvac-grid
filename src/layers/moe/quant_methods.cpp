@@ -71,9 +71,16 @@ void ModelOptNvFp4FusedMoEMethod::create_weights(FusedMoE& layer) {
       }
     } else if (runner == "flashinfer_cutlass" && b.source) {
       if (b.source) source_.emplace(*b.source);
-      const auto directory = std::filesystem::path(source_->module_path).parent_path();
-      AotKernelPackage package(KernelManifest::from_file(directory / "manifest.json"), directory);
-      source_->module_path = compile_flashinfer_module(package, source_->device.index(), "fused_moe_nvfp4").path;
+      // Prefer the source's package: a shared kernel (KernelManifest::kernel_path)
+      // is not in the package directory, so module_path's directory is not it.
+      if (source_->kernels) {
+        source_->module_path = compile_flashinfer_module(
+            *source_->kernels->package(), source_->device.index(), "fused_moe_nvfp4").path;
+      } else {
+        const auto directory = std::filesystem::path(source_->module_path).parent_path();
+        AotKernelPackage package(KernelManifest::from_file(directory / "manifest.json"), directory);
+        source_->module_path = compile_flashinfer_module(package, source_->device.index(), "fused_moe_nvfp4").path;
+      }
     } else throw std::invalid_argument("NVFP4 MoE: missing weight source/package for " + runner);
     deferred_ = false;
   }

@@ -129,13 +129,12 @@ load_validated_config(const std::filesystem::path &model_directory,
       return;
     }
     const std::filesystem::path path(artifact);
-    (void)manifest.resolve(path.filename().string());
+    const auto &record = manifest.resolve(path.filename().string());
     std::error_code error;
-    const auto selected_parent =
-        std::filesystem::weakly_canonical(path.parent_path(), error);
-    const auto manifest_parent =
-        std::filesystem::weakly_canonical(artifact_directory);
-    if (error || selected_parent != manifest_parent) {
+    const auto selected = std::filesystem::weakly_canonical(path, error);
+    const auto verified = std::filesystem::weakly_canonical(
+        KernelManifest::kernel_path(artifact_directory, record));
+    if (error || selected != verified) {
       throw std::runtime_error(
           "Runtime AOT artifact is outside the verified manifest directory: " +
           path.string());

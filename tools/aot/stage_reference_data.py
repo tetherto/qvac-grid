@@ -4,7 +4,11 @@ import argparse
 import hashlib
 import json
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from package_layout import SHARED_DIRECTORY, kernel_path, take_shared_kernels
 
 
 def digest(path):
@@ -16,9 +20,13 @@ def digest(path):
 
 
 def verify(package, manifest):
+    # A kernel the package shares with its target's other packages is stored
+    # once in <target>/_shared (package_layout.py).
+    shared = (package / '..' / SHARED_DIRECTORY).resolve()
     for row in manifest['kernels'] + manifest['data_files']:
-        path = package / row['file']
-        if not path.resolve().is_relative_to(package.resolve()):
+        path = kernel_path(package, row)
+        if not (path.resolve().is_relative_to(package.resolve())
+                or row.get('shared') and path.resolve().is_relative_to(shared)):
             raise ValueError(f'file outside package: {path}')
         if path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
             raise ValueError(f'package hash/size mismatch: {path}')
@@ -58,6 +66,10 @@ def stage(package, output, revision, recordings):
     # Build outputs are mutable. Hardlinks silently invalidate staged manifests
     # when the next incremental build refreshes an ABI/data file in place.
     shutil.copytree(package, output, copy_function=shutil.copy2)
+    # The output is independent of the target directory: it holds its own
+    # copy of every shared kernel.
+    for file, path in take_shared_kernels(package, manifest['kernels']).items():
+        shutil.copy2(path, output / file)
     path = output / name
     path.write_text(json.dumps(dict(upstream_revision=revision, preparation_only=True,
                                     cells=cells), indent=2) + '\n')

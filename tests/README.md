@@ -137,7 +137,7 @@ and `ci-safety` (adds Clang, `Debug`, `QVAC_GRID_SANITIZERS=ON` and
 
 | Stage | Build | CTest label | Tests |
 |---|---|---|---|
-| `fast` | `ci-cpu` | `ci_fast` | Python policy, evidence and packaging tool tests, the kernel package template, autotune table and target profile tests, the TileLang compile server and the CI runner's own test |
+| `fast` | `ci-cpu` | `ci_fast` | Python policy, evidence and packaging tool tests, the kernel package template, autotune table and target profile tests, the TileLang compile server, package staging, the test runner's placeholder inputs and the CI runner's own test |
 | `cpu` | `ci-cpu` | `ci_cpu` | HTTP socket, event and intake, parallel configuration, worker exit status, QSA and decode graph schedules, server environment, the SM103 DeepSeek V4.1 HC projection policies |
 | `safety` | `ci-safety` | `ci_safety` | `qvac_grid_{http,json,stream}_safety` under ASan/UBSan |
 | `fuzz` | `ci-safety` | `ci_fuzz` | `qvac_grid_fuzz_{http,json,stream}_corpus` (seed replay) and `_smoke` (bounded libFuzzer runs) |
@@ -208,7 +208,7 @@ Placeholders map to `QVAC_GRID_TEST_<NAME>`, except these:
 | `@DS_MODEL@`, `@DS41_MODEL@` | `QVAC_GRID_TEST_DEEPSEEK_MODEL`, `QVAC_GRID_TEST_DEEPSEEK_V41_MODEL` |
 | `@GDN_MTP_MANIFEST@` | `QVAC_GRID_TEST_QWEN_MANIFEST` |
 | `@DEVICE@` | `QVAC_GRID_TEST_DEVICE`, default `0` |
-| `@COMMON_OPS@` | `QVAC_GRID_TEST_COMMON_OPS`, default `libsgl_kernel_common_ops_sm90a.so` from the Qwen package, then from `<build>/aot/sm90/` |
+| `@COMMON_OPS@` | `QVAC_GRID_TEST_COMMON_OPS`, default the `libsgl_kernel_common_ops_sm90a.so` the Qwen package's manifest records (every SM90 package lists it, so it is stored once in `<artifacts>/sm90/_shared/`), then the one in `<build>/aot/sm90/` |
 
 ### Checkpoints and packages
 

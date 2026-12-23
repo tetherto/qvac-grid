@@ -12,6 +12,8 @@ import shutil
 import tempfile
 import subprocess
 
+from package_layout import take_shared_kernels
+
 FORMAT = 2
 FAMILIES = {"flashinfer", "flashinfer_cubin", "deep_gemm", "triton", "tilelang"}
 ARTIFACT_FIELDS = {"path", "library", "cubin", "tvm_runtime"}
@@ -107,6 +109,10 @@ def externalize_package(package_manifest, output, installed, replacements):
     source = Path(package_manifest).parent
     manifest = json.loads(Path(package_manifest).read_text())
     refs = {}
+    # The output can be deployed anywhere: a kernel the source package shares
+    # with its target's other packages is copied into it (package_layout.py).
+    materialize = [path for file, path in take_shared_kernels(source, manifest["kernels"]).items()
+                   if file not in replacements]
     remaining = dict(replacements)
     for artifact in manifest["kernels"]:
         if artifact["file"] not in remaining:
@@ -136,6 +142,8 @@ def externalize_package(package_manifest, output, installed, replacements):
                 shutil.copytree(path, staging / path.name)
             else:
                 shutil.copyfile(path, staging / path.name)
+        for path in materialize:
+            shutil.copyfile(path, staging / path.name)
         manifest["installed_files"] = refs
         write_atomic(staging / "manifest.json", manifest)
         staging.rename(output)

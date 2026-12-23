@@ -312,6 +312,41 @@ class DeviceTables(unittest.TestCase):
             self.assertEqual(record['sha256'], hashlib.sha256((output / 'tuning.json').read_bytes()).hexdigest())
             self.assertEqual(record['bytes'], (output / 'tuning.json').stat().st_size)
 
+    def test_clone_carries_the_kernels_shared_with_other_packages(self):
+        import hashlib
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            # <target>/_shared/<sha256>/<file> (tools/aot/package_layout.py).
+            package = root / 'sm90' / 'package'
+            package.mkdir(parents=True)
+            kernel = b'shared kernel'
+            sha256 = hashlib.sha256(kernel).hexdigest()
+            stored = root / 'sm90' / '_shared' / sha256 / 'k.so'
+            stored.parent.mkdir(parents=True)
+            stored.write_bytes(kernel)
+            raw = (json.dumps(self.legacy) + '\n').encode()
+            (package / 'tuning.json').write_bytes(raw)
+            manifest = {'kernels': [dict(file='k.so', sha256=sha256, bytes=len(kernel), shared=True)],
+                        'data_files': [dict(name='tuning', file='tuning.json',
+                                            sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))]}
+            (package / 'manifest.json').write_text(json.dumps(manifest))
+            tool = Path(__file__).resolve().parents[2] / 'tools/aot/clone_autotune_package.py'
+            output = root / 'elsewhere' / 'clone'
+            output.parent.mkdir()
+            run = subprocess.run([sys.executable, str(tool), '--package', str(package),
+                '--output', str(output), '--legacy-gpu', self.RTX5090],
+                capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            record = json.loads((output / 'manifest.json').read_text())['kernels'][0]
+            self.assertNotIn('shared', record)
+            self.assertEqual((output / 'k.so').read_bytes(), kernel)
+            self.assertEqual(record['sha256'], sha256)
+            # The input package and the target store are unchanged.
+            self.assertEqual(json.loads((package / 'manifest.json').read_text()), manifest)
+            self.assertFalse((package / 'k.so').exists())
+
     def test_merged_tp_caches_keep_every_winner_and_reject_conflicts(self):
         import tempfile
         from merge_flashinfer_caches import merge_caches

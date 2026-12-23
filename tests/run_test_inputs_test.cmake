@@ -71,3 +71,35 @@ foreach(name IN ITEMS KDA_FIXTURE KDA_LAYER_FIXTURE
     endif()
   endforeach()
 endforeach()
+
+# @COMMON_OPS@ defaults to the file the Qwen package's manifest records for
+# it: in sm90/_shared/<sha256>/ when the record is shared, else in the package.
+set(common_ops libsgl_kernel_common_ops_sm90a.so)
+set(sha256 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef)
+set(sm90 "${QVAC_GRID_TEST_DIR}/common_ops/sm90")
+foreach(shared IN ITEMS true false)
+  file(REMOVE "${marker}")
+  file(REMOVE_RECURSE "${QVAC_GRID_TEST_DIR}/common_ops")
+  if(shared)
+    set(expected "${sm90}/_shared/${sha256}/${common_ops}")
+  else()
+    set(expected "${sm90}/qwen4_exp/${common_ops}")
+  endif()
+  file(WRITE "${expected}" "")
+  file(WRITE "${sm90}/qwen4_exp/manifest.json"
+    "{\"kernels\": [{\"file\": \"other.so\", \"sha256\": \"${sha256}\"},
+                    {\"file\": \"${common_ops}\", \"sha256\": \"${sha256}\", \"shared\": ${shared}}]}")
+  file(WRITE "${helper}" "if(NOT CMAKE_ARGV3 STREQUAL \"${expected}\")\n  message(FATAL_ERROR \"common ops: \${CMAKE_ARGV3}\")\nendif()\nfile(WRITE \"${marker}\" \"ran\")\n")
+  execute_process(COMMAND "${CMAKE_COMMAND}" -E env --unset=QVAC_GRID_TEST_COMMON_OPS
+    "QVAC_GRID_TEST_ARTIFACTS=${QVAC_GRID_TEST_DIR}/common_ops"
+    "${CMAKE_COMMAND}"
+    "-DQVAC_GRID_TEST_EXE=${CMAKE_COMMAND}"
+    "-DQVAC_GRID_TEST_ARGS=-P|${helper}|@COMMON_OPS@"
+    "-DQVAC_GRID_TEST_BUILD_DIR=${QVAC_GRID_TEST_DIR}"
+    "-DQVAC_GRID_TEST_GPUS=0"
+    -P "${QVAC_GRID_RUN_TEST_SCRIPT}"
+    RESULT_VARIABLE status OUTPUT_VARIABLE output ERROR_VARIABLE error)
+  if(NOT status EQUAL 0 OR NOT EXISTS "${marker}")
+    message(FATAL_ERROR "common ops (shared ${shared}): ${output}${error}")
+  endif()
+endforeach()

@@ -10,6 +10,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'tools' / 'aot'))
+from package_layout import SHARED_DIRECTORY, kernel_path  # noqa: E402
 
 
 def check_package_pin(manifest, receipt):
@@ -100,8 +102,10 @@ def inspect(model=None, package=None, server=None, build=None):
             stale, missing, corrupt = [], [], []
             for kernel in manifest['kernels']:
                 name = kernel['file']
-                path = (package/name).resolve()
-                if not path.is_relative_to(package):
+                path = kernel_path(package, kernel).resolve()
+                # A shared kernel is in the target's store (tools/aot/package_layout.py).
+                home = package.parent/SHARED_DIRECTORY if kernel.get('shared') else package
+                if not path.is_relative_to(home):
                     raise ValueError(f'kernel path escapes package: {name}')
                 if not path.is_file():
                     missing.append(name)

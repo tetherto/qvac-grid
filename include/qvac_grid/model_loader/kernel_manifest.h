@@ -17,6 +17,10 @@ struct KernelArtifactRecord {
   std::string file;
   std::string sha256;
   std::uint64_t bytes{};
+  // The file is stored once for every package of the target, in
+  // <target>/_shared/<sha256>/<file>, instead of in the package directory
+  // (kernel_path). Its identity, hash and size checks are unchanged.
+  bool shared{};
   std::string symbol;
   // Manifest-v3 invocation contract. These fields are emitted from the isolated
   // JIT cache at release time and are sufficient to bind the artifact without
@@ -144,6 +148,15 @@ class KernelManifest final {
   // before worker processes are spawned.
   void validate_production_abi() const;
   void verify_all(const std::filesystem::path& artifact_directory) const;
+  // Directory, next to a target's package directories, that holds the kernel
+  // files several packages of the target list.
+  static constexpr std::string_view kSharedKernelDirectory = "_shared";
+  // Where the kernel file of `artifact` is for the package in
+  // `artifact_directory`: <package>/<file>, or for a shared record
+  // <package>/../_shared/<sha256>/<file>.
+  [[nodiscard]] static std::filesystem::path kernel_path(
+      const std::filesystem::path& artifact_directory,
+      const KernelArtifactRecord& artifact);
 
  private:
   std::vector<RuntimeModuleRecord> flashinfer_modules_;
