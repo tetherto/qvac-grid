@@ -230,7 +230,7 @@ void check_mixed_carry(SpeculativeAotOps &ops) {
         }
         std::vector<SpeculativeDecodeRequest> requests;
         for (auto slot : slots) {
-          const auto base = slot == 1 ? 14 : 20;
+          const std::uint32_t base = slot == 1 ? 14 : 20;
           requests.push_back({slot, base, base, 100});
         }
         const auto outputs = worker.collect(*mixed, requests);
