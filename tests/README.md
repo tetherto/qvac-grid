@@ -208,7 +208,7 @@ Placeholders map to `QVAC_GRID_TEST_<NAME>`, except these:
 | `@DS_MODEL@`, `@DS41_MODEL@` | `QVAC_GRID_TEST_DEEPSEEK_MODEL`, `QVAC_GRID_TEST_DEEPSEEK_V41_MODEL` |
 | `@GDN_MTP_MANIFEST@` | `QVAC_GRID_TEST_QWEN_MANIFEST` |
 | `@DEVICE@` | `QVAC_GRID_TEST_DEVICE`, default `0` |
-| `@COMMON_OPS@` | `QVAC_GRID_TEST_COMMON_OPS`, default `libsgl_kernel_common_ops_sm90a.so` from the Qwen package, then from `<build>/aot/sm90/` |
+| `@COMMON_OPS@` | `QVAC_GRID_TEST_COMMON_OPS`, default the `libsgl_kernel_common_ops_sm90a.so` the Qwen package's manifest records (every SM90 package lists it, so it is stored once in `<artifacts>/sm90/_shared/`), then the one in `<build>/aot/sm90/` |
 
 ### Checkpoints and packages
 

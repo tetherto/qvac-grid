@@ -1,5 +1,7 @@
 """Preparation snapshots must reject stale data and survive later builds."""
+import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -74,6 +76,32 @@ class StageTests(unittest.TestCase):
         self.save_manifest()
         with self.assertRaisesRegex(ValueError, 'preparation package'):
             self.stage()
+
+    def test_shared_kernels_are_verified_and_copied_into_the_output(self):
+        # A whole-target build stores kernels several packages list once, in
+        # <target>/_shared/<sha256>/ (tools/aot/package_layout.py).
+        target = self.root / 'sm103'
+        target.mkdir()
+        self.package = self.package.rename(target / 'package')
+        content = b'shared kernel'
+        sha256 = hashlib.sha256(content).hexdigest()
+        stored = target / '_shared' / sha256 / 'k.so'
+        stored.parent.mkdir(parents=True)
+        stored.write_bytes(content)
+        self.manifest['kernels'] = [dict(file='k.so', sha256=sha256, bytes=len(content), shared=True)]
+        self.save_manifest()
+        self.stage()
+        output = self.root / 'output'
+        manifest = json.loads((output / 'manifest.json').read_text())
+        self.assertNotIn('shared', manifest['kernels'][0])
+        self.assertEqual((output / 'k.so').read_bytes(), content)
+        staging.verify(output, manifest)
+
+        shutil.rmtree(output)
+        stored.write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'package hash/size mismatch'):
+            self.stage()
+        self.assertFalse(output.exists())
 
     def test_manifest_cannot_escape_package(self):
         self.manifest['data_files'][0]['file'] = '../outside'

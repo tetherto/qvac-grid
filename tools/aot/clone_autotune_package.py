@@ -25,6 +25,8 @@ import re
 import shutil
 import sys
 sys.path.insert(0,str(Path(__file__).parents[1]/'upstream_reference'))
+sys.path.insert(0,str(Path(__file__).parent))
+from package_layout import take_shared_kernels
 from normalize_autotune import (flashinfer_metadata, flashinfer_rows, flashinfer_source,
                                 flashinfer_moe_rows, trtllm_moe_rows, triton_rows)
 
@@ -229,6 +231,10 @@ def main():
     if a.output:
         shutil.copytree(a.package,output,copy_function=os.link,
                         ignore=shutil.ignore_patterns('autotune-provenance.json'))
+        # The clone can live outside the target directory, so it carries its
+        # own links to the kernels shared with the target's other packages.
+        for file,path in take_shared_kernels(a.package,manifest.get('kernels',[])).items():
+            os.link(path,output/file)
     path=output/'tuning.json';path.unlink();path.write_text(json.dumps(tuning,indent=1)+'\n')
     for row in manifest['data_files']:
         if row['file']=='tuning.json':row.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),bytes=path.stat().st_size)

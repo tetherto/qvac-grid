@@ -12,7 +12,7 @@ import shutil
 import tempfile
 import subprocess
 
-from package_layout import kernel_path
+from package_layout import take_shared_kernels
 
 FORMAT = 2
 FAMILIES = {"flashinfer", "flashinfer_cubin", "deep_gemm", "triton", "tilelang"}
@@ -111,11 +111,10 @@ def externalize_package(package_manifest, output, installed, replacements):
     refs = {}
     # The output can be deployed anywhere: a kernel the source package shares
     # with its target's other packages is copied into it (package_layout.py).
-    materialize = []
+    materialize = [path for file, path in take_shared_kernels(source, manifest["kernels"]).items()
+                   if file not in replacements]
     remaining = dict(replacements)
     for artifact in manifest["kernels"]:
-        if artifact.pop("shared", False) and artifact["file"] not in remaining:
-            materialize.append(kernel_path(source, dict(artifact, shared=True)))
         if artifact["file"] not in remaining:
             continue
         path = Path(remaining.pop(artifact["file"])).resolve(strict=True)

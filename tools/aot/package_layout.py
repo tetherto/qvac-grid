@@ -29,3 +29,18 @@ def kernel_path(package_directory: Path, record: dict) -> Path:
     if record.get("shared"):
         return shared_kernel_path(Path(package_directory) / "..", record["sha256"], record["file"])
     return Path(package_directory) / record["file"]
+
+
+def take_shared_kernels(package_directory: Path, records: list[dict]) -> dict[str, Path]:
+    """For a copy of the package that will live outside its target directory.
+
+    Removes "shared" from the records and returns {file: stored file} for the
+    kernels it was set on; the caller copies each into the copy of the package,
+    where the records now point.
+    """
+    shared = {}
+    for record in records:
+        if record.get("shared"):
+            shared[record["file"]] = kernel_path(package_directory, record)
+        record.pop("shared", None)
+    return shared
