@@ -75,6 +75,11 @@ foreach(pair IN ITEMS
   set_tests_properties(qvac_grid_${name} PROPERTIES LABELS "cpu;ci_fast" TIMEOUT 120
     ENVIRONMENT "PYTHONDONTWRITEBYTECODE=1")
 endforeach()
+# kernel_bundle_test.py makes its scratch directories in $TMPDIR, never in the
+# system's: give it one in the build tree when CTest runs it directly.
+file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/kernel_bundle_tmp")
+set_tests_properties(qvac_grid_kernel_bundle PROPERTIES ENVIRONMENT
+  "PYTHONDONTWRITEBYTECODE=1;TMPDIR=${PROJECT_BINARY_DIR}/kernel_bundle_tmp")
 # The committed production templates, not an opt-in recipe directory.
 set_tests_properties(qvac_grid_package_templates PROPERTIES ENVIRONMENT
   "PYTHONDONTWRITEBYTECODE=1;QVAC_GRID_KERNEL_SPECS_DIR=${PROJECT_SOURCE_DIR}/kernels/specs")

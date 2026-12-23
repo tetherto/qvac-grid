@@ -666,7 +666,9 @@ if(Python3_FOUND)
     add_test(NAME qvac_grid_kernel_bundle
       COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/kernels/kernel_bundle_test.py"
         $<TARGET_FILE:qvac_grid_kernel_bundle_probe> $<TARGET_FILE:qvac_grid_server_args_probe>)
-    set_tests_properties(qvac_grid_kernel_bundle PROPERTIES LABELS "cpu;kernels;build" TIMEOUT 60)
+    file(MAKE_DIRECTORY "${PROJECT_BINARY_DIR}/kernel_bundle_tmp")
+    set_tests_properties(qvac_grid_kernel_bundle PROPERTIES LABELS "cpu;kernels;build" TIMEOUT 60
+      ENVIRONMENT "TMPDIR=${PROJECT_BINARY_DIR}/kernel_bundle_tmp")
   endif()
   add_test(NAME qvac_grid_license_inventory
     COMMAND "${Python3_EXECUTABLE}"
