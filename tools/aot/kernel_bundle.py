@@ -210,7 +210,7 @@ def family_of(request):
 def record_reply(directory, request, reply):
     """Opt-in warmup index. Only sidecar outputs that may be distributed enter it."""
     family = family_of(request)
-    if family in ("cute_dsl", "cute_dsl_prepare"):
+    if family == "cute_dsl":
         return
     if family not in FAMILIES:
         raise ValueError("unsupported bundle family: " + family)

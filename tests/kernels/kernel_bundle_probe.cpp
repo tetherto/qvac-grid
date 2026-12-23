@@ -39,8 +39,6 @@ int main(int argc, char** argv) {
       if (sidecar.compile_tilelang("{\"shape\":128}", {0, 132}).symbol != "test_symbol") return 3;
     } else if (mode == "cute") {
       (void)sidecar.compile_cute_dsl("{\"recipe\":\"test\"}", {0, 132});
-    } else if (mode == "cute_prepare") {
-      sidecar.prepare_cute_dsl({"{\"recipe\":\"test\",\"m\":1}", "{\"recipe\":\"test\",\"m\":2}"}, {0, 132});
     } else {
       const auto result = sidecar.compile("test.kernel", argv[3]);
       if (result.symbol != "test_symbol" || result.threads_per_block != 128 ||

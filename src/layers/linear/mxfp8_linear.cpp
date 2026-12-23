@@ -75,22 +75,20 @@ FlashinferMxfp8Linear::FlashinferMxfp8Linear(at::Tensor weight, const at::Tensor
   alpha_ = at::ones({1}, at::TensorOptions().device(device_).dtype(at::kFloat));
   if (tuned_tactics_ && !tuning_) tuning_ = shared_package_tuning(kernels_, device_);
   // Resolve each tuned bucket before serving, so prefill cannot trigger
-  // compilation. The buckets' kernels are built side by side first.
-  if (tuned_tactics_ && tuning_) {
-    std::vector<std::int64_t> buckets;
+  // compilation.
+  if (tuned_tactics_ && tuning_)
     for (const char* runner : {"CuteDSLMxfp8GemmRunner", "CuteDSLMxfp8WarpSplitKRunner"})
       for (const auto bucket : tuning_->flashinfer_value_buckets(
                "mxfp8_gemm", runner, out_features_, in_features_))
-        buckets.push_back(bucket);
-    std::vector<std::string> entries;
-    for (const auto bucket : buckets)
-      entries.push_back(entry(AutotuneTable::hybrid_bucket(bucket)));
-    kernels_.prepare_cute_dsl("flashinfer_mm_mxfp8", entries);
-    for (const auto bucket : buckets) (void)gemm(bucket);
-  }
+        (void)gemm(bucket);
 }
 
-std::string FlashinferMxfp8Linear::entry(std::int64_t m) const {
+const FlashinferMxfp8Linear::Gemm& FlashinferMxfp8Linear::gemm(std::int64_t m) const {
+  // One kernel per bucket(M): the tuned winner is keyed by the bucket, and the
+  // fallback's tiling does not change within a bucket.
+  m = AutotuneTable::hybrid_bucket(m);
+  std::lock_guard lock(mutex_);
+  if (const auto found = gemms_.find(m); found != gemms_.end()) return found->second;
   json::Value::Object parameters{{"M", json::Value(m)}, {"N", json::Value(out_features_)},
                                  {"K", json::Value(in_features_)}};
   // AutoTuner.choose_one picks the cached tactic for (mxfp8_gemm, runner,
@@ -106,19 +104,11 @@ std::string FlashinferMxfp8Linear::entry(std::int64_t m) const {
             "mxfp8_gemm", "CuteDSLMxfp8GemmRunner", m, out_features_, in_features_))
       parameters.emplace("tactic", *tactic);
   }
-  return http_json::serialize_json(json::Value(json::Value::Object{
+  const auto entry = http_json::serialize_json(json::Value(json::Value::Object{
       {"recipe", json::Value(std::string("flashinfer_mm_mxfp8"))},
       {"parameters", json::Value(std::move(parameters))}}));
-}
-
-const FlashinferMxfp8Linear::Gemm& FlashinferMxfp8Linear::gemm(std::int64_t m) const {
-  // One kernel per bucket(M): the tuned winner is keyed by the bucket, and the
-  // fallback's tiling does not change within a bucket.
-  m = AutotuneTable::hybrid_bucket(m);
-  std::lock_guard lock(mutex_);
-  if (const auto found = gemms_.find(m); found != gemms_.end()) return found->second;
   json::Value metadata;
-  const auto function = kernels_.cute_dsl_function("flashinfer_mm_mxfp8", entry(m), "mm_mxfp8",
+  const auto function = kernels_.cute_dsl_function("flashinfer_mm_mxfp8", entry, "mm_mxfp8",
                                                    &metadata);
   const auto& selected = metadata.object();
   const auto warp = selected.find("warp_splitk");

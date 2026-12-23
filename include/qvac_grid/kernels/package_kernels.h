@@ -17,7 +17,6 @@
 #include <string>
 #include <string_view>
 #include <utility>
-#include <vector>
 
 namespace qvac_grid {
 
@@ -71,12 +70,6 @@ class PackageKernels final {
                                                      const std::string& entry_json,
                                                      std::string_view entrypoint,
                                                      json::Value* metadata = nullptr) const;
-  // Has the sidecar build the modules of `entries_json` that this process
-  // has not requested yet, side by side, so the cute_dsl_function calls
-  // that follow find them built. A layer that resolves several entries
-  // before serving calls this first. Call it outside CUDA graph capture.
-  void prepare_cute_dsl(std::string_view operation,
-                        const std::vector<std::string>& entries_json) const;
 
   // A TileLang module the sidecar builds from `entry_json`, memoized for the
   // process; the caller loads the returned TVM runtime before opening the

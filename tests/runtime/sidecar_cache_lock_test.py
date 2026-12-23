@@ -3,8 +3,7 @@
 
 Every rank runs its own compile sidecar and asks for the same modules. An
 entry is looked up and built under its lock file, so one sidecar builds it
-and the others wait and read it; prepare_cute_dsl builds a layer's missing
-modules side by side."""
+and the others wait and read it."""
 import json
 import sys
 import tempfile
@@ -22,9 +21,7 @@ import triton_compile_sidecar as sidecar  # noqa: E402
 
 
 def identity_of(m):
-    # Three modules up to M 768; above it, one module per M.
-    tactic = [64, 16] if m <= 64 else [128, 64] if m <= 256 else [256, 128] if m <= 768 else [m, m]
-    return {"backend": "tgv", "tactic": tactic}
+    return {"backend": "tgv", "tactic": [64, 16] if m <= 64 else [128, 64]}
 
 
 class FakeResolver:
@@ -34,7 +31,7 @@ class FakeResolver:
 
 
 state = threading.Lock()
-compiles, running, peak = [], [0], [0]
+compiles = []
 
 
 def fake_run(command, env, capture_output, text):
@@ -42,8 +39,6 @@ def fake_run(command, env, capture_output, text):
     output = Path(command[command.index("--output") + 1])
     with state:
         compiles.append(entry["parameters"]["M"])
-        running[0] += 1
-        peak[0] = max(peak[0], running[0])
     time.sleep(0.3)
     output.parent.mkdir(parents=True, exist_ok=True)
     partial = output.with_suffix(f".{threading.get_ident()}.partial")
@@ -51,8 +46,6 @@ def fake_run(command, env, capture_output, text):
     partial.replace(output)
     runtime = output.parent / "runtime.so"
     runtime.write_bytes(b"runtime")
-    with state:
-        running[0] -= 1
     return SimpleNamespace(returncode=0, stderr="", stdout=json.dumps(
         {"library": str(output), "symbols": ["__tvm_ffi_bf16_gemm"],
          "cute_dsl_runtime": str(runtime), "metadata": {"selected": True}}))
@@ -98,35 +91,10 @@ with tempfile.TemporaryDirectory() as scratch:
     assert len({reply["library"] for reply in replies}) == 1
     print("eight concurrent requests for one module built it once")
 
-    # A layer names six entries of three modules, one of them built above:
-    # the two missing modules build side by side, each once.
+    # Another entry of that module is a cache hit; an entry of another module builds.
     compiles.clear()
-    peak[0] = 0
-    reply = sidecar.prepare_cute_dsl(
-        {"entries": [entry(m) for m in (8, 16, 128, 256, 512, 768)], "arch": 103,
-         "multiprocessors": 148}, cache, source_root, cache / "pkg")
-    assert sorted(identity_of(m)["tactic"][0] for m in compiles) == [128, 256], compiles
-    assert peak[0] == 2, peak
-    assert not reply["cached"]
-    compiles.clear()
-    assert all(request(m)["cached"] for m in (8, 16, 128, 256, 512, 768)) and not compiles
-    assert sidecar.prepare_cute_dsl(
-        {"entries": [entry(8), entry(512)], "arch": 103, "multiprocessors": 148},
-        cache, source_root, cache / "pkg")["cached"]
-    assert sidecar.prepare_cute_dsl({"entries": [], "arch": 103}, cache, source_root,
-                                    cache / "pkg")["cached"]
-    print("a layer's missing modules built side by side, each once")
-
-    # More missing modules than jobs: no more than CUTE_PREPARE_JOBS build at
-    # a time, and entries of one module are one job.
-    compiles.clear()
-    peak[0] = 0
-    many = [1024 * n for n in range(1, sidecar.CUTE_PREPARE_JOBS + 3)]
-    sidecar.prepare_cute_dsl({"entries": [entry(m) for m in many + many], "arch": 103,
-                              "multiprocessors": 148}, cache, source_root, cache / "pkg")
-    assert sorted(compiles) == many, compiles
-    assert peak[0] == sidecar.CUTE_PREPARE_JOBS, peak
-    print("side-by-side builds stay within the job limit")
+    assert request(16)["cached"] and not compiles
+    assert not request(128)["cached"] and compiles == [128]
 
     # The Triton path: eight sidecars ask for one specialization at once.
     triton_compiles = []
