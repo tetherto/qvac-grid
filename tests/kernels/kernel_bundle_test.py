@@ -77,6 +77,7 @@ class BundleTest(unittest.TestCase):
             self.record(request, reply)
         # Never record CuTe, including its runtime, even when present in the warm cache.
         bundle.record_reply(self.records, dict(type="cute_dsl"), dict(cute_dsl_runtime="forbidden"))
+        bundle.record_reply(self.records, dict(type="cute_dsl_prepare"), dict(cached=False))
         exported = self.export([installed])
         moved = self.root / "relocated" / self.package_hash / "sm90"
         moved.parent.mkdir(parents=True)

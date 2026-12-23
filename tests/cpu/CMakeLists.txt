@@ -58,6 +58,7 @@ foreach(pair IN ITEMS
     "serving_evidence_tool|runtime/serving_evidence_test.py"
     "campaign_adapter|runtime/campaign_adapter_test.py"
     "tilelang_compile_server|runtime/tilelang_compile_server_test.py"
+    "sidecar_cache_lock|runtime/sidecar_cache_lock_test.py"
     "benchmark_gate_http_tool|runtime/benchmark_gate_http_test.py"
     "build_package_tool|kernels/build_package_test.py"
     "package_templates|kernels/package_templates_test.py"

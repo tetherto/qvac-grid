@@ -41,7 +41,8 @@ one. A layer that will ask for several modules names them first:
   {"id": n, "type": "cute_dsl_prepare", "entries": [<entry>, ...], "arch": ...,
    "device": ..., "multiprocessors": ...}
 is answered with {"id": n, "ok": true, "cached": bool, "seconds": ...} once
-every module is in the cache; the missing ones compile side by side.
+every module is in the cache; the missing ones compile side by side, at most
+CUTE_PREPARE_JOBS at a time.
 
 TileLang modules likewise:
   {"id": n, "type": "tilelang", "entry": {"module": ..., "function": ...,
@@ -109,7 +110,6 @@ import shutil
 import subprocess
 import sys
 import tempfile
-import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -402,23 +402,21 @@ class CuteResolver:
         if not ready or not json.loads(ready).get("ready"):
             raise RuntimeError("CuTe DSL resolver failed to start")
         self.replies: dict = {}
-        self.lock = threading.Lock()
 
     def resolve(self, entry: dict, arch: int, multiprocessors) -> dict:
         request = {"entry": entry, "device": {"sm": arch, "multiprocessors": multiprocessors}}
         key = json.dumps(request, sort_keys=True)
-        with self.lock:
-            if key not in self.replies:
-                self.process.stdin.write(json.dumps(request) + "\n")
-                self.process.stdin.flush()
-                line = self.process.stdout.readline()
-                if not line:
-                    raise RuntimeError("CuTe DSL resolver exited")
-                reply = json.loads(line)
-                if not reply.get("ok"):
-                    raise RuntimeError(f"CuTe DSL {entry['recipe']} selection failed: {reply.get('error')}")
-                self.replies[key] = reply
-            return self.replies[key]
+        if key not in self.replies:
+            self.process.stdin.write(json.dumps(request) + "\n")
+            self.process.stdin.flush()
+            line = self.process.stdout.readline()
+            if not line:
+                raise RuntimeError("CuTe DSL resolver exited")
+            reply = json.loads(line)
+            if not reply.get("ok"):
+                raise RuntimeError(f"CuTe DSL {entry['recipe']} selection failed: {reply.get('error')}")
+            self.replies[key] = reply
+        return self.replies[key]
 
 
 RESOLVED_CUTE_RECIPES = ("sglang_bf16_gemm", "flashinfer_mm_fp4", "flashinfer_mm_mxfp8")
@@ -429,8 +427,10 @@ def cute_resolver(sglang_root: Path) -> CuteResolver:
     return CuteResolver(sglang_root)
 
 
-def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
-                     kernel_root: Path) -> dict:
+def cute_dsl_module(request: dict, cache_dir: Path, sglang_root: Path,
+                    kernel_root: Path) -> dict:
+    """The module an entry resolves to: its cache path and what its build
+    records, or the reply of an entry that needs no module."""
     entry, arch = request["entry"], int(request["arch"])
     identity = entry
     selection = None
@@ -440,8 +440,9 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
         selection = resolved["metadata"]
         if resolved["identity"] is None:
             # This call runs ATen: no module.
-            return dict(library="", symbols=[], cute_dsl_runtime="", metadata=selection,
-                        kernel=entry["recipe"], cached=True, seconds=time.monotonic() - start)
+            return dict(reply=dict(library="", symbols=[], cute_dsl_runtime="", metadata=selection,
+                                   kernel=entry["recipe"], cached=True,
+                                   seconds=time.monotonic() - start))
         identity = {key: value for key, value in entry.items() if key != "parameters"}
         identity["identity"] = resolved["identity"]
     cute_spec = json.loads((kernel_specs.directory() / "cute_dsl_kernels.json").read_text())
@@ -458,8 +459,13 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
         material.append(source_sha256)
     if entry.get("source"):
         material.append(hashlib.sha256((sglang_root / entry["source"]).read_bytes()).hexdigest())
-    digest = cache_digest(material)
-    library = cache_dir / "cute_dsl" / f"{digest}.so"
+    return dict(library=cache_dir / "cute_dsl" / f"{cache_digest(material)}.so",
+                selection=selection, source_sha256=source_sha256)
+
+
+def build_cute_dsl(request: dict, module: dict, sglang_root: Path) -> dict:
+    entry, library = request["entry"], module["library"]
+    selection, source_sha256 = module["selection"], module["source_sha256"]
     meta_path = library.with_suffix(".json")
     with cache_entry_lock(library):
         if library.exists() and meta_path.exists():
@@ -488,23 +494,39 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
         return dict(meta, cached=False, seconds=time.monotonic() - start)
 
 
+def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
+                     kernel_root: Path) -> dict:
+    module = cute_dsl_module(request, cache_dir, sglang_root, kernel_root)
+    return module["reply"] if "reply" in module else build_cute_dsl(request, module, sglang_root)
+
+
+# Module builds one request runs side by side. Each build is a child process
+# that opens a CUDA context on the rank's GPU while the model loads, so the
+# count bounds that transient memory.
+CUTE_PREPARE_JOBS = 4
+
+
 def prepare_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
                      kernel_root: Path) -> dict:
     """Build the modules of several entries at once: a layer names every
-    module it will ask for, and the missing ones compile side by side instead
-    of one after another. Entries that resolve to one module, here or in
-    another sidecar, build it once (cache_entry_lock)."""
+    module it will ask for, and the missing ones compile side by side, at
+    most CUTE_PREPARE_JOBS at a time, instead of one after another. Entries
+    that resolve to one module build it once: here they are one job, and
+    across sidecars the entry lock serializes them (cache_entry_lock)."""
     entries = request["entries"]
     start = time.monotonic()
-    if not entries:
-        return dict(kernel="no CuTe DSL modules", cached=True, seconds=0.0)
-    if any(entry["recipe"] in RESOLVED_CUTE_RECIPES for entry in entries):
-        cute_resolver(sglang_root)  # started once, before the workers share it
-    with ThreadPoolExecutor(max_workers=min(len(entries), os.cpu_count() or 1)) as pool:
-        replies = list(pool.map(
-            lambda entry: compile_cute_dsl(dict(request, entry=entry), cache_dir, sglang_root,
-                                           kernel_root), entries))
-    return dict(kernel=f"{len(entries)} {entries[0]['recipe']} entries",
+    modules = {}
+    for entry in entries:
+        entry_request = dict(request, entry=entry)
+        module = cute_dsl_module(entry_request, cache_dir, sglang_root, kernel_root)
+        if "reply" not in module:
+            modules.setdefault(module["library"], (entry_request, module))
+    replies = []
+    if modules:
+        with ThreadPoolExecutor(max_workers=min(len(modules), CUTE_PREPARE_JOBS)) as pool:
+            replies = list(pool.map(lambda job: build_cute_dsl(job[0], job[1], sglang_root),
+                                    modules.values()))
+    return dict(kernel=f"{len(modules)} CuTe DSL modules of {len(entries)} entries",
                 cached=all(reply["cached"] for reply in replies),
                 seconds=time.monotonic() - start)
 
@@ -819,7 +841,7 @@ def main() -> int:
                 reply = compile_humming(request, args.cache_dir)
             else:
                 reply = compile_request(request, args.cache_dir, root, triton.__version__)
-            if args.bundle_record_dir and request.get("type") != "cute_dsl_prepare":
+            if args.bundle_record_dir:
                 kernel_bundle.record_reply(args.bundle_record_dir, request, reply)
             reply.update(id=request.get("id"), ok=True)
             log(f"{'cached' if reply['cached'] else 'compiled'} {reply['kernel']} "

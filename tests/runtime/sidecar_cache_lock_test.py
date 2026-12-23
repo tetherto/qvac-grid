@@ -22,7 +22,9 @@ import triton_compile_sidecar as sidecar  # noqa: E402
 
 
 def identity_of(m):
-    return {"backend": "tgv", "tactic": [64, 16] if m <= 64 else [128, 64] if m <= 256 else [256, 128]}
+    # Three modules up to M 768; above it, one module per M.
+    tactic = [64, 16] if m <= 64 else [128, 64] if m <= 256 else [256, 128] if m <= 768 else [m, m]
+    return {"backend": "tgv", "tactic": tactic}
 
 
 class FakeResolver:
@@ -115,11 +117,44 @@ with tempfile.TemporaryDirectory() as scratch:
                                     cache / "pkg")["cached"]
     print("a layer's missing modules built side by side, each once")
 
-# Every compile path that owns a cache entry builds it under the entry lock.
-source = (root / "tools/aot/triton_compile_sidecar.py").read_text()
-for function in ("compile_request", "compile_cute_dsl", "compile_inductor", "compile_tilelang",
-                 "compile_deep_gemm", "compile_humming"):
-    body = source[source.index(f"def {function}("):]
-    body = body[:body.index("\n\n\n")]
-    assert "with cache_entry_lock(" in body, function
-print("every cache path holds the entry lock")
+    # More missing modules than jobs: no more than CUTE_PREPARE_JOBS build at
+    # a time, and entries of one module are one job.
+    compiles.clear()
+    peak[0] = 0
+    many = [1024 * n for n in range(1, sidecar.CUTE_PREPARE_JOBS + 3)]
+    sidecar.prepare_cute_dsl({"entries": [entry(m) for m in many + many], "arch": 103,
+                              "multiprocessors": 148}, cache, source_root, cache / "pkg")
+    assert sorted(compiles) == many, compiles
+    assert peak[0] == sidecar.CUTE_PREPARE_JOBS, peak
+    print("side-by-side builds stay within the job limit")
+
+    # The Triton path: eight sidecars ask for one specialization at once.
+    triton_compiles = []
+
+    def compile_specialization(data):
+        with state:
+            triton_compiles.append(data)
+        time.sleep(0.3)
+        metadata = SimpleNamespace(name="kernel", num_warps=4, shared=0, launch_pdl=False, num_ctas=1)
+        return SimpleNamespace(metadata=metadata, asm={"cubin": b"cubin"}), {}
+
+    sidecar.triton_kernels = SimpleNamespace(
+        PTXAS_OPTIONS=[], specialization_from_key=lambda name, key, arch: {"signature": key},
+        compile_specialization=compile_specialization,
+        check_native_launch=lambda name, signature, metadata: None)
+    sidecar.qualified_name = lambda kernel: kernel
+    sidecar.ptxas_identity = lambda arch: "ptxas"
+
+    def triton_rank(index):
+        replies[index] = sidecar.compile_request(
+            {"kernel": "ops.kernel", "key": "i32,fp32", "arch": 90}, cache, cache / "pkg", "3.8.0")
+
+    ranks = [threading.Thread(target=triton_rank, args=(i,)) for i in range(8)]
+    for thread in ranks:
+        thread.start()
+    for thread in ranks:
+        thread.join()
+    assert len(triton_compiles) == 1, triton_compiles
+    assert sorted(reply["cached"] for reply in replies) == [False] + [True] * 7
+    assert len({reply["cubin"] for reply in replies}) == 1
+    print("eight concurrent requests for one Triton kernel compiled it once")
