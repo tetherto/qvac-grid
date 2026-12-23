@@ -328,7 +328,10 @@ json::Value TritonCompileSidecar::request(const std::string& body, const std::st
   std::string recording;
   if (bundle_ || !options_.bundle.record_directory.empty()) {
     const auto fields = json::parse("{" + body + ",\"arch\":" + std::to_string(options_.arch) + "}");
-    const bool cute = fields.object().contains("type") && fields.at("type").string() == "cute_dsl";
+    // CuTe DSL modules are never bundled: both request types go to the sidecar.
+    const auto type = fields.object().find("type");
+    const bool cute = type != fields.object().end() &&
+                      (type->second.string() == "cute_dsl" || type->second.string() == "cute_dsl_prepare");
     const auto identity = kernel_bundle_identity(fields);
     if (bundle_ && !cute) return bundle_->lookup(identity);
     if (!options_.bundle.record_directory.empty() && !cute)
@@ -390,6 +393,15 @@ CompiledCuteModule TritonCompileSidecar::compile_cute_dsl(const std::string& ent
   compiled.cached = fields.at("cached").boolean();
   compiled.seconds = fields.at("seconds").number();
   return compiled;
+}
+
+void TritonCompileSidecar::prepare_cute_dsl(const std::vector<std::string>& entries_json,
+                                            const CompileDevice& device) {
+  std::string entries = "[";
+  for (const auto& entry : entries_json) entries += (entries.size() > 1 ? "," : "") + entry;
+  entries += "]";
+  (void)request("\"type\":\"cute_dsl_prepare\",\"entries\":" + entries + device_fields(device),
+                "CuTe DSL modules of " + std::to_string(entries_json.size()) + " entries");
 }
 
 json::Value TritonCompileSidecar::compile_inductor(const std::string& entry_json,

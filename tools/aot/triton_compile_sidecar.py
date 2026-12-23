@@ -37,7 +37,12 @@ is answered with
 The recipe (tools/aot/cute_dsl_kernels.py, with the releases the spec pins)
 runs in a child process on the requesting device (CUDA_VISIBLE_DEVICES set
 to that device alone), so CUDA contexts and DSL state never stay in this
-one.
+one. A layer that will ask for several modules names them first:
+  {"id": n, "type": "cute_dsl_prepare", "entries": [<entry>, ...], "arch": ...,
+   "device": ..., "multiprocessors": ...}
+is answered with {"id": n, "ok": true, "cached": bool, "seconds": ...} once
+every module is in the cache; the missing ones compile side by side, at most
+CUTE_PREPARE_JOBS at a time.
 
 TileLang modules likewise:
   {"id": n, "type": "tilelang", "entry": {"module": ..., "function": ...,
@@ -106,6 +111,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -421,8 +427,10 @@ def cute_resolver(sglang_root: Path) -> CuteResolver:
     return CuteResolver(sglang_root)
 
 
-def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
-                     kernel_root: Path) -> dict:
+def cute_dsl_module(request: dict, cache_dir: Path, sglang_root: Path,
+                    kernel_root: Path) -> dict:
+    """The module an entry resolves to: its cache path and what its build
+    records, or the reply of an entry that needs no module."""
     entry, arch = request["entry"], int(request["arch"])
     identity = entry
     selection = None
@@ -432,8 +440,9 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
         selection = resolved["metadata"]
         if resolved["identity"] is None:
             # This call runs ATen: no module.
-            return dict(library="", symbols=[], cute_dsl_runtime="", metadata=selection,
-                        kernel=entry["recipe"], cached=True, seconds=time.monotonic() - start)
+            return dict(reply=dict(library="", symbols=[], cute_dsl_runtime="", metadata=selection,
+                                   kernel=entry["recipe"], cached=True,
+                                   seconds=time.monotonic() - start))
         identity = {key: value for key, value in entry.items() if key != "parameters"}
         identity["identity"] = resolved["identity"]
     cute_spec = json.loads((kernel_specs.directory() / "cute_dsl_kernels.json").read_text())
@@ -450,8 +459,13 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
         material.append(source_sha256)
     if entry.get("source"):
         material.append(hashlib.sha256((sglang_root / entry["source"]).read_bytes()).hexdigest())
-    digest = cache_digest(material)
-    library = cache_dir / "cute_dsl" / f"{digest}.so"
+    return dict(library=cache_dir / "cute_dsl" / f"{cache_digest(material)}.so",
+                selection=selection, source_sha256=source_sha256)
+
+
+def build_cute_dsl(request: dict, module: dict, sglang_root: Path) -> dict:
+    entry, library = request["entry"], module["library"]
+    selection, source_sha256 = module["selection"], module["source_sha256"]
     meta_path = library.with_suffix(".json")
     with cache_entry_lock(library):
         if library.exists() and meta_path.exists():
@@ -478,6 +492,43 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
                                f"resolver {selection}")
         write_json_atomically(meta_path, meta)
         return dict(meta, cached=False, seconds=time.monotonic() - start)
+
+
+def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
+                     kernel_root: Path) -> dict:
+    module = cute_dsl_module(request, cache_dir, sglang_root, kernel_root)
+    return module["reply"] if "reply" in module else build_cute_dsl(request, module, sglang_root)
+
+
+# Module builds one request runs side by side. Each build is a child process
+# that opens a CUDA context on the rank's GPU while the model loads, so the
+# count bounds that transient memory.
+CUTE_PREPARE_JOBS = 4
+
+
+def prepare_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
+                     kernel_root: Path) -> dict:
+    """Build the modules of several entries at once: a layer names every
+    module it will ask for, and the missing ones compile side by side, at
+    most CUTE_PREPARE_JOBS at a time, instead of one after another. Entries
+    that resolve to one module build it once: here they are one job, and
+    across sidecars the entry lock serializes them (cache_entry_lock)."""
+    entries = request["entries"]
+    start = time.monotonic()
+    modules = {}
+    for entry in entries:
+        entry_request = dict(request, entry=entry)
+        module = cute_dsl_module(entry_request, cache_dir, sglang_root, kernel_root)
+        if "reply" not in module:
+            modules.setdefault(module["library"], (entry_request, module))
+    replies = []
+    if modules:
+        with ThreadPoolExecutor(max_workers=min(len(modules), CUTE_PREPARE_JOBS)) as pool:
+            replies = list(pool.map(lambda job: build_cute_dsl(job[0], job[1], sglang_root),
+                                    modules.values()))
+    return dict(kernel=f"{len(modules)} CuTe DSL modules of {len(entries)} entries",
+                cached=all(reply["cached"] for reply in replies),
+                seconds=time.monotonic() - start)
 
 
 @functools.cache
@@ -778,6 +829,8 @@ def main() -> int:
                 reply = compile_flashinfer(request, args.cache_dir)
             elif request.get("type") == "cute_dsl":
                 reply = compile_cute_dsl(request, args.cache_dir, args.sglang_root, root)
+            elif request.get("type") == "cute_dsl_prepare":
+                reply = prepare_cute_dsl(request, args.cache_dir, args.sglang_root, root)
             elif request.get("type") == "tilelang":
                 reply = compile_tilelang(request, args.cache_dir, root)
             elif request.get("type") == "inductor":

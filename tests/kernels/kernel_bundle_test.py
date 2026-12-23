@@ -77,6 +77,7 @@ class BundleTest(unittest.TestCase):
             self.record(request, reply)
         # Never record CuTe, including its runtime, even when present in the warm cache.
         bundle.record_reply(self.records, dict(type="cute_dsl"), dict(cute_dsl_runtime="forbidden"))
+        bundle.record_reply(self.records, dict(type="cute_dsl_prepare"), dict(cached=False))
         exported = self.export([installed])
         moved = self.root / "relocated" / self.package_hash / "sm90"
         moved.parent.mkdir(parents=True)
@@ -94,9 +95,12 @@ class BundleTest(unittest.TestCase):
         self.assertEqual(miss.returncode, 1)
         self.assertIn("kernel bundle miss: key=", miss.stderr)
         self.assertIn("new-shape", miss.stderr)
-        cute = self.probe(moved, "cute")
-        self.assertEqual(cute.returncode, 1)
-        self.assertIn("CuTe DSL requires a configured compile sidecar", cute.stderr)
+        # Both CuTe DSL request types reach the sidecar, never the bundle.
+        for mode in ("cute", "cute_prepare"):
+            cute = self.probe(moved, mode)
+            self.assertEqual(cute.returncode, 1)
+            self.assertIn("CuTe DSL requires a configured compile sidecar", cute.stderr)
+            self.assertNotIn("kernel bundle miss", cute.stderr)
         self.assertIn("--kernel-bundle-install-root", self.probe(moved, "flashinfer").stderr)
         self.assertFalse(any(p.name == "module.so" for p in moved.rglob("*")))
         (metadata / "METADATA").write_text("Name: synthetic\nVersion: 2\n")

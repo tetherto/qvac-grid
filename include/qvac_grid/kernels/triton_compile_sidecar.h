@@ -138,6 +138,10 @@ class TritonCompileSidecar final {
   // derived from the model and the device. Throws with the sidecar's error.
   [[nodiscard]] CompiledCuteModule compile_cute_dsl(const std::string& entry_json,
                                                     const CompileDevice& device);
+  // Builds the modules of several entries before they are requested one by
+  // one: the missing ones compile side by side. Returns once every module is
+  // in the cache.
+  void prepare_cute_dsl(const std::vector<std::string>& entries_json, const CompileDevice& device);
 
   // `entry_json`: {"module": ..., "function": ..., "tensor_args": n,
   // "args": [...], "kwargs": {...}}, a TileLang kernel factory of the
