@@ -571,7 +571,7 @@ QwenQsaAttentionDecode::QwenQsaAttentionDecode(
       at::tensor(std::vector<std::int32_t>{0, 1},
                  at::TensorOptions().device(device_).dtype(at::kInt));
   graph_cu_key_ =
-      at::tensor(std::vector<std::int32_t>{0, selected_token_capacity_},
+      at::tensor(std::vector<std::int32_t>{0, static_cast<std::int32_t>(selected_token_capacity_)},
                  at::TensorOptions().device(device_).dtype(at::kInt));
   const auto int_options = at::TensorOptions().device(device_).dtype(at::kInt);
   graph_valid_counts_ = at::empty({1}, int_options);
