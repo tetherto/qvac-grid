@@ -6,7 +6,7 @@
   "evidence": "b300-host:<work>/sm103/runs",
   "flashinfer_autotune": {
    "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
-   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. DeepSeek V4.1 Flash at eight GPUs: TP8 with DSpark (chunked prefill 8192, static memory fraction 0.8), then attention DP8 + EP8 with DSpark and the DP LM head (the B300 TP8 catalog layout), then the further caches of the first TP8 run (it shares the cache directory and ran out of memory at CUDA graph capture after saving larger-M MXFP8 and FP4 MoE buckets). The last source tuned the CuTe DSL MXFP8 GEMMs that the reference servers do not reach at every bucket: the attention-DP shapes (N x K 4608x5120 and 5120x2304) and 32768x1280 and 5120x8192 above M 2048. It ran FlashInfer's mm_mxfp8 (backend cute-dsl, bf16 output, operands from mxfp8_quantize with swizzled scales) under autotune over the 21 hybrid M buckets from 1 to 8192.",
+   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. DeepSeek V4.1 Flash at eight GPUs: TP8 with DSpark (chunked prefill 8192, static memory fraction 0.8), then attention DP8 + EP8 with DSpark and the DP LM head (the B300 TP8 catalog layout), then the further caches of the first TP8 run (it shares the cache directory and ran out of memory at CUDA graph capture after saving larger-M MXFP8 and FP4 MoE buckets). The last source tuned the CuTe DSL MXFP8 GEMMs that the reference servers do not reach at every bucket: the attention-DP shapes (N x K 4608x5120 and 5120x2304) and 32768x1280 and 5120x8192 above M 2048. It ran FlashInfer's mm_mxfp8 (backend cute-dsl, bf16 output, operands from mxfp8_quantize with swizzled scales) under autotune over the 21 hybrid M buckets from 1 to 8192. A checkpoint with NVFP4 experts was recorded the same way in its own reference servers, attention DP8 + EP8 with DSpark and the DP LM head, then TP8 with DSpark (chunked prefill 8192, static memory fraction 0.8); every rank's cache was identical to rank 0's. The rank-0 caches listed under added_moe_sources were merged in that order, first wins per shape, and tools/aot/clone_autotune_package.py --add-moe-formats added the merged cache's NVFP4 MoE rows (the table's _source.added_moe records the merged cache). That checkpoint's DSpark draft has MXFP4 experts, and its other shapes keep the winners above.",
    "sources": [
     {
      "file": "dsv41-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/54bf03a0eecc9cb9/rank_tp0_pp0_dp0.json",
@@ -28,6 +28,24 @@
      "file": "dsv41-mxfp8-dp/cache.json",
      "sha256": "7786fe027d6e90ee70d457a9c9cfa4194d01eed776e415de823f5cbff9c9de31"
     }
+   ],
+   "added_moe_sources": [
+    {
+     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/546d77faa6385beb/rank_tp0_pp0_dp0.json",
+     "sha256": "bd2bc423e60eb403f049deb3bc8fd635201db843016b9fdc7b7c67e085f450ef"
+    },
+    {
+     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/bf01d3d4a84a05a2/rank_tp0_pp0_dp0.json",
+     "sha256": "c5a66f765ad3eb0966b5561e58776c02136c7f6f0b45257cea43f68cce35bfd6"
+    },
+    {
+     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/a93e6e9572b3fcef/rank_tp0_pp0_dp0.json",
+     "sha256": "c57fda1573b005dea9dce37179f44884f493048078164720892a7aef77a95bdf"
+    },
+    {
+     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/a169cc42fe8796cb/rank_tp0_pp0_dp0.json",
+     "sha256": "219c44aee3fc9208b544b7f3751cb187863da7e89dbcefb3b002fb4fe8158df1"
+    }
    ]
   }
  },
@@ -43,7 +61,18 @@
     "gpu": "NVIDIA B300 SXM6 AC"
    },
    "_source": {
-    "flashinfer_cache_sha256": "b5899662635250255ed76a9f0dba6716bc8682f1d547123349421ce33b2e3d56"
+    "flashinfer_cache_sha256": "b5899662635250255ed76a9f0dba6716bc8682f1d547123349421ce33b2e3d56",
+    "added_moe": [
+     {
+      "flashinfer_cache_sha256": "12ebaf17db222e97afadaa135d8dcd3a4a0d6935e5da1f0918c65a6cbdfd4cde",
+      "formats": [
+       [
+        "17826818",
+        "17826818"
+       ]
+      ]
+     }
+    ]
    },
    "flashinfer": [
     {
@@ -6950,6 +6979,1030 @@
       "0",
       "17827853",
       "17826828",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      119
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      67
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      338
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      224
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      303
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      181
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      28
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      213
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      212
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      309
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      122
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      339
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      114
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      67
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      6
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      7
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      348
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      220
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      337
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      112
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      338
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      152
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      177
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      19
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      18
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      66
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      66
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      79
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      78
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      60
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      218
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 384,
+     "num_local_experts": 48,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      218
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "48",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
       "0",
       "5120",
       "5120",

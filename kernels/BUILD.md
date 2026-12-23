@@ -482,7 +482,8 @@ set, policies and data, except for what depends on the world size: the
 fused MoE and attention post collectives
 (`moe_finalize_all_reduce_mhc_post_8_*`) and `custom_all_reduce_bf16_t_8_true`,
 `kernel_dispatch.json` preferring the custom all-reduce at world size 8, and
-a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes). The NVLink
+a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes), which also
+holds the expert winners of a checkpoint with NVFP4 experts. The NVLink
 vocabulary gather has a world-size 8 push module; at eight ranks it needs
 multicast and, without it, uses NCCL. Both packages can share one artifact
 root: startup takes the one whose records serve the launch's TP size.
