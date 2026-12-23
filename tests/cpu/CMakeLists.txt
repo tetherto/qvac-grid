@@ -62,7 +62,11 @@ foreach(pair IN ITEMS
     "build_package_tool|kernels/build_package_test.py"
     "package_templates|kernels/package_templates_test.py"
     "autotune_package|runtime/autotune_package_test.py"
-    "target_kernel_profile|kernels/target_profile_test.py")
+    "target_kernel_profile|kernels/target_profile_test.py"
+    "stage_reference_data|kernels/stage_reference_data_test.py"
+    # Without the C++ probes of a full build, the bundle protocol cases skip;
+    # the export and licensing cases run.
+    "kernel_bundle|kernels/kernel_bundle_test.py")
   string(REPLACE "|" ";" fields "${pair}")
   list(GET fields 0 name)
   list(GET fields 1 source)
@@ -74,6 +78,20 @@ endforeach()
 # The committed production templates, not an opt-in recipe directory.
 set_tests_properties(qvac_grid_package_templates PROPERTIES ENVIRONMENT
   "PYTHONDONTWRITEBYTECODE=1;QVAC_GRID_KERNEL_SPECS_DIR=${PROJECT_SOURCE_DIR}/kernels/specs")
+# Package staging into the build tree, and the test runner's placeholder
+# inputs (cmake -P only).
+add_test(NAME qvac_grid_stage_packages_test
+  COMMAND "${CMAKE_COMMAND}"
+    "-DQVAC_GRID_STAGE_SCRIPT=${PROJECT_SOURCE_DIR}/cmake/QvacGridStagePackages.cmake"
+    "-DQVAC_GRID_TEST_DIR=${PROJECT_BINARY_DIR}/stage_packages_test"
+    -P "${PROJECT_SOURCE_DIR}/tests/stage_packages_test.cmake")
+add_test(NAME qvac_grid_test_input_skip
+  COMMAND "${CMAKE_COMMAND}"
+    "-DQVAC_GRID_RUN_TEST_SCRIPT=${PROJECT_SOURCE_DIR}/tests/run_test.cmake"
+    "-DQVAC_GRID_TEST_DIR=${PROJECT_BINARY_DIR}/test_input_skip"
+    -P "${PROJECT_SOURCE_DIR}/tests/run_test_inputs_test.cmake")
+set_tests_properties(qvac_grid_stage_packages_test qvac_grid_test_input_skip
+  PROPERTIES LABELS "cpu;ci_fast" TIMEOUT 60)
 add_test(NAME qvac_grid_ci_runner
   COMMAND "${Python3_EXECUTABLE}" "${PROJECT_SOURCE_DIR}/tests/cpu/ci_runner_test.py")
 set_tests_properties(qvac_grid_ci_runner PROPERTIES LABELS "cpu;ci_fast" TIMEOUT 60
