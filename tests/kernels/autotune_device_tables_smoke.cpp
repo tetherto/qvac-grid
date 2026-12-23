@@ -121,7 +121,8 @@ int main() {
     require_rejected([&] { (void)shared_other.flashinfer_tactic("fp8_gemm", 3, 256, 128); },
                      "no autotune table for this GPU", "FlashInfer lookup without a table");
     require_rejected([&] {
-      (void)shared_other.trtllm_moe_tactic({1, 1, 1, 1, 1}, 8, 1);
+      (void)shared_other.trtllm_moe_tactic({1, 1, 1, 1, 1}, 8, 1,
+                                           AutotuneTable::kTrtllmNvfp4MoeFormats);
     }, "no autotune table for this GPU", "MoE lookup without a table");
     // A per-GPU table may not contradict a shared row.
     require_rejected([&] {

@@ -26,7 +26,19 @@ int main() {
          "num_local_experts":288,"top_k":8,"output_width":0,"tactic":[8,3]},
         {"op":"flashinfer::trtllm_bf16_moe","m_bucket":8,"hidden_size":4096,
          "intermediate_size":1024,"num_experts":288,"num_local_experts":288,"top_k":8,
-         "output_width":4096,"tactic":[16,7]}]})"),
+         "output_width":4096,"tactic":[16,7]},
+        {"m_bucket":8,"hidden_size":5120,"intermediate_size":2304,"num_experts":384,
+         "num_local_experts":48,"top_k":6,"output_width":5120,"tactic":[128,25],
+         "extras":["Module","6","48","384","0","17827853","17826828","0","5120","5120","2304","3",
+                   "True","0","False","False"]},
+        {"m_bucket":8,"hidden_size":5120,"intermediate_size":2304,"num_experts":384,
+         "num_local_experts":48,"top_k":6,"output_width":5120,"tactic":[32,4],
+         "extras":["Module","6","48","384","0","17826818","17826818","0","5120","5120","2304","3",
+                   "True","0","False","False"]},
+        {"m_bucket":16,"hidden_size":5120,"intermediate_size":2304,"num_experts":384,
+         "num_local_experts":48,"top_k":6,"output_width":5120,"tactic":[64,9],
+         "extras":["Module","6","48","384","0","17827853","17826828","0","5120","5120","2304","3",
+                   "True","0","False","False"]}]})"),
         std::vector<qvac_grid::AutotuneEnvironment>{{"test-device", "13.0", "13.1.1"}});
     auto check = [](bool ok, const char* what) { if (!ok) throw std::runtime_error(what); };
     check(table.flashinfer_tactic("fp4_gemm", 5, 4096, 1024) == 5, "integer tactic bucket");
@@ -44,28 +56,44 @@ int main() {
     check(!table.flashinfer_tactic_value("fp4_gemm", "CuteDSLFp4GemmRunner", 1024, 2048, 4096),
           "untuned bucket must fall back");
     const AutotuneTable::TrtllmMoeShape glm{4096, 1024, 288, 288, 8};
-    check(table.trtllm_moe_tactic(glm, 8, 4096) == std::array<std::int64_t, 2>{32, 20}, "MoE bucket 8");
-    check(table.trtllm_moe_tactic(glm, 5, 4096) == std::array<std::int64_t, 2>{32, 20}, "MoE 5 -> bucket 8");
-    check(table.trtllm_moe_tactic(glm, 600, 4096) == std::array<std::int64_t, 2>{128, 58}, "MoE 600 -> 768");
+    const auto nvfp4 = AutotuneTable::kTrtllmNvfp4MoeFormats, mxfp4 = AutotuneTable::kTrtllmMxfp4MoeFormats;
+    const auto bf16 = AutotuneTable::kTrtllmBf16MoeFormats;
+    check(table.trtllm_moe_tactic(glm, 8, 4096, nvfp4) == std::array<std::int64_t, 2>{32, 20}, "MoE bucket 8");
+    check(table.trtllm_moe_tactic(glm, 5, 4096, nvfp4) == std::array<std::int64_t, 2>{32, 20}, "MoE 5 -> bucket 8");
+    check(table.trtllm_moe_tactic(glm, 600, 4096, nvfp4) == std::array<std::int64_t, 2>{128, 58}, "MoE 600 -> 768");
     // next_power_of_2(rows) is the tune ceiling, so no clamp to a lower bucket.
-    check(table.trtllm_moe_tactic(glm, 9, 4096) == std::array<std::int64_t, 2>{-1, -1}, "MoE miss");
+    check(table.trtllm_moe_tactic(glm, 9, 4096, nvfp4) == std::array<std::int64_t, 2>{-1, -1}, "MoE miss");
     // The do_finalize=False placeholder output [rows, 0] is a different key.
-    check(table.trtllm_moe_tactic(glm, 8, 0) == std::array<std::int64_t, 2>{-1, -1},
+    check(table.trtllm_moe_tactic(glm, 8, 0, nvfp4) == std::array<std::int64_t, 2>{-1, -1},
           "deferred finalize misses finalized entries");
-    check(table.trtllm_moe_tactic(glm, 16, 0) == std::array<std::int64_t, 2>{8, 3},
+    check(table.trtllm_moe_tactic(glm, 16, 0, nvfp4) == std::array<std::int64_t, 2>{8, 3},
           "deferred finalize entry");
-    check(table.trtllm_moe_tactic(glm, 16, 4096) == std::array<std::int64_t, 2>{-1, -1},
+    check(table.trtllm_moe_tactic(glm, 16, 4096, nvfp4) == std::array<std::int64_t, 2>{-1, -1},
           "finalized call misses deferred entries");
-    check(table.trtllm_moe_tactic({4096, 1024, 288, 288, 6}, 8, 4096) == std::array<std::int64_t, 2>{-1, -1},
+    check(table.trtllm_moe_tactic({4096, 1024, 288, 288, 6}, 8, 4096, nvfp4) == std::array<std::int64_t, 2>{-1, -1},
           "MoE shape mismatch");
     // The AutoTuner custom op is part of the key: a BF16 draft layer with the
     // target's shape never replays the FP4 winner, nor the reverse.
-    check(table.trtllm_moe_tactic(glm, 8, 4096, AutotuneTable::kTrtllmBf16MoeOp) ==
+    check(table.trtllm_moe_tactic(glm, 8, 4096, bf16, AutotuneTable::kTrtllmBf16MoeOp) ==
           std::array<std::int64_t, 2>{16, 7}, "BF16 MoE op entry");
-    check(table.trtllm_moe_tactic(glm, 16, 0, AutotuneTable::kTrtllmBf16MoeOp) ==
+    check(table.trtllm_moe_tactic(glm, 16, 0, bf16, AutotuneTable::kTrtllmBf16MoeOp) ==
           std::array<std::int64_t, 2>{-1, -1}, "BF16 MoE misses FP4 entries");
-    check(table.trtllm_moe_tactic(glm, 8, 4096, AutotuneTable::kTrtllmFp4MoeOp) ==
+    check(table.trtllm_moe_tactic(glm, 8, 4096, nvfp4, AutotuneTable::kTrtllmFp4MoeOp) ==
           std::array<std::int64_t, 2>{32, 20}, "FP4 MoE ignores BF16 entries");
+    // The runner's formats are part of the key: one operation serves NVFP4 and
+    // MXFP4 experts of one shape, and their config indices differ. Rows without
+    // extras (above) serve every format of their operation.
+    const AutotuneTable::TrtllmMoeShape v41{5120, 2304, 384, 48, 6};
+    check(table.trtllm_moe_tactic(v41, 8, 5120, mxfp4) == std::array<std::int64_t, 2>{128, 25},
+          "MXFP4 MoE entry");
+    check(table.trtllm_moe_tactic(v41, 8, 5120, nvfp4) == std::array<std::int64_t, 2>{32, 4},
+          "NVFP4 MoE entry");
+    check(table.trtllm_moe_tactic(v41, 16, 5120, mxfp4) == std::array<std::int64_t, 2>{64, 9},
+          "MXFP4 MoE bucket 16");
+    check(table.trtllm_moe_tactic(v41, 16, 5120, nvfp4) == std::array<std::int64_t, 2>{-1, -1},
+          "NVFP4 MoE misses MXFP4 entries");
+    check(table.trtllm_moe_tactic(glm, 8, 4096, mxfp4) == std::array<std::int64_t, 2>{32, 20},
+          "rows without extras serve every format");
     bool rejected = false;
     try {
       AutotuneTable bad(qvac_grid::json::parse(R"({"_metadata":{"gpu":"test-device"},"flashinfer_trtllm_moe":[

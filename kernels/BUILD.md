@@ -464,7 +464,9 @@ fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
 autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
-SGLang commit (see the table's `provenance`). No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
+SGLang commit (see the table's `provenance`). The expert winners are those
+of MXFP4 experts; a checkpoint with NVFP4 experts runs its experts with the
+kernel's default config. No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
 mHC and low-ratio stream policies carry SM100's row limits: the side streams
 run at every decode and verify row count, and the DSpark draft captures its
 separate QKV stream up to 128 rows.
@@ -766,6 +768,13 @@ table, unless the file has root `triton` rows: then the GPU keeps those, and
 the first FlashInfer tactic lookup fails with that message instead, so a
 path that replays no FlashInfer tactic (the BF16 path of `sm90/qwen3_5`)
 runs on every GPU of the target.
+
+A `flashinfer_trtllm_moe` row applies to one operation, expert shape, output
+width, row bucket and pair of activation and weight formats; the row's
+`extras` record the formats. One operation serves NVFP4 and MXFP4 experts,
+whose config indices are not interchangeable, so a package that serves
+checkpoints of both formats needs rows recorded with each. A layer without a
+row for its formats uses the kernel's default config.
 
 Record the tuning cache from an SGLang reference run on the target GPU, at
 the build's commit and with the build's toolchain, then normalize the cache

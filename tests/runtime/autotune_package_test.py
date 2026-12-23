@@ -265,6 +265,25 @@ class DeviceTables(unittest.TestCase):
                                     self.RTX5090, observed_moe=moe[:1] + [dict(moe[1], m_bucket=16)])
         self.assertEqual(len(table['flashinfer_trtllm_moe']), 2)
 
+    def test_moe_rows_of_one_shape_with_other_formats_are_kept(self):
+        # One operation serves NVFP4 and MXFP4 experts; the runner's formats
+        # (extras 5 and 6) are part of AutotuneTable's key.
+        shape = dict(op='flashinfer::trtllm_fp4_block_scale_moe', m_bucket=8, hidden_size=5120,
+                     intermediate_size=2304, num_experts=384, num_local_experts=48, top_k=6,
+                     output_width=5120)
+        def extras(activation, weights):
+            return ['Module', '6', '48', '384', '0', activation, weights, '0', '5120', '5120',
+                    '2304', '3', 'True', '0', 'False', 'False']
+        mxfp4 = dict(shape, tactic=[128, 25], extras=extras('17827853', '17826828'))
+        nvfp4 = dict(shape, tactic=[32, 4], extras=extras('17826818', '17826818'))
+        legacy = dict(self.legacy, flashinfer_trtllm_moe=[mxfp4])
+        _, table = add_device_table(legacy, self.stamp, {}, [self.row], [], '0.6.18',
+                                    self.RTX5090, observed_moe=[mxfp4, nvfp4])
+        self.assertEqual(table['flashinfer_trtllm_moe'], [mxfp4, nvfp4])
+        with self.assertRaisesRegex(ValueError, 'ambiguous package MoE tactic keys'):
+            add_device_table(legacy, self.stamp, {}, [self.row], [], '0.6.18', self.RTX5090,
+                             observed_moe=[mxfp4, dict(mxfp4, tactic=[64, 9])])
+
     def test_metadata_and_cache_identity_survive_normalization(self):
         from normalize_autotune import flashinfer_metadata, flashinfer_source
         import hashlib

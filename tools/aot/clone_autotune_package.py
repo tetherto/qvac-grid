@@ -177,12 +177,14 @@ def add_device_table(tuning, metadata, source, observed, triton, flashinfer_vers
                 print(f'warning: {message} (default tactic at run time)', file=sys.stderr)
             if name == 'flashinfer_trtllm_moe':
                 # AutotuneTable keys a TRT-LLM MoE tactic by operation, expert
-                # shape, output width and bucket. Upstream's cache key also has
-                # the routing inputs, so a shape tuned both from router logits
-                # and from precomputed top-k ids has two winners here.
+                # shape, the runner's activation and weight formats (extras 5
+                # and 6), output width and bucket. Upstream's cache key also
+                # has the routing inputs, so a shape tuned both from router
+                # logits and from precomputed top-k ids has two winners here.
                 keys = [(r.get('op', 'flashinfer::trtllm_fp4_block_scale_moe'),
                          r.get('hidden_size'), r.get('intermediate_size'), r.get('num_experts'),
                          r.get('num_local_experts'), r.get('top_k'),
+                         tuple(r['extras'][5:7]) if 'extras' in r else None,
                          r.get('output_width', r.get('hidden_size')), r.get('m_bucket'))
                         for r in rows]
                 if len(set(keys)) != len(keys):
