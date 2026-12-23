@@ -328,7 +328,10 @@ json::Value TritonCompileSidecar::request(const std::string& body, const std::st
   std::string recording;
   if (bundle_ || !options_.bundle.record_directory.empty()) {
     const auto fields = json::parse("{" + body + ",\"arch\":" + std::to_string(options_.arch) + "}");
-    const bool cute = fields.object().contains("type") && fields.at("type").string() == "cute_dsl";
+    // CuTe DSL modules are never bundled: both request types go to the sidecar.
+    const auto type = fields.object().find("type");
+    const bool cute = type != fields.object().end() &&
+                      (type->second.string() == "cute_dsl" || type->second.string() == "cute_dsl_prepare");
     const auto identity = kernel_bundle_identity(fields);
     if (bundle_ && !cute) return bundle_->lookup(identity);
     if (!options_.bundle.record_directory.empty() && !cute)
