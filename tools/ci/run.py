@@ -17,9 +17,10 @@ STAGES = {
     'fast': ('ci-cpu', 'ci_fast', [
         'environment_policy', 'shared_code_policy', 'qualification_campaign_tool',
         'correctness_matrix', 'serving_evidence_tool', 'campaign_adapter',
-        'tilelang_compile_server', 'benchmark_gate_http_tool', 'build_package_tool',
-        'package_templates', 'autotune_package', 'target_kernel_profile', 'ci_runner',
-        'stage_reference_data', 'kernel_bundle', 'stage_packages_test', 'test_input_skip']),
+        'tilelang_compile_server', 'sidecar_cache_lock', 'benchmark_gate_http_tool',
+        'build_package_tool', 'package_templates', 'autotune_package', 'target_kernel_profile',
+        'ci_runner', 'stage_reference_data', 'kernel_bundle', 'stage_packages_test',
+        'test_input_skip']),
     'cpu': ('ci-cpu', 'ci_cpu', [
         'http_socket_smoke', 'http_event_signal_smoke', 'http_intake_smoke',
         'parallel_config_smoke', 'worker_exit_status_smoke', 'qsa_decode_schedule_smoke',
