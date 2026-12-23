@@ -11,6 +11,10 @@ unchanged, preserving its evidence; without it, the package is updated in place.
 Without --flashinfer, a package's legacy single table is only converted to a
 "tables" entry stamped with --legacy-gpu, the GPU it was recorded on.
 
+With --add-moe-formats, the table for the cache's GPU is kept and only gains
+the cache's TRT-LLM MoE rows of activation and weight formats it has no rows
+for: a checkpoint with other expert formats, recorded in its own reference run.
+
 An unstamped table that holds only Triton launch parameters is valid on every
 GPU of the target. Without --legacy-gpu its rows stay at the root, beside
 "tables", and keep applying on GPUs without a table of their own. A package that
@@ -118,6 +122,65 @@ def package_tables(tuning, legacy_gpu=None):
     return tuning, tables
 
 
+DEFAULT_MOE_OP = 'flashinfer::trtllm_fp4_block_scale_moe'
+
+
+def moe_formats(row):
+    """The runner's activation and weight formats, or None for a row without extras."""
+    return tuple(row['extras'][5:7]) if 'extras' in row else None
+
+
+def moe_key(row):
+    """AutotuneTable's key of a TRT-LLM MoE row: operation, expert shape, the
+    runner's formats, output width and bucket. Upstream's cache key also has
+    the routing inputs, so a shape tuned both from router logits and from
+    precomputed top-k ids has two winners here."""
+    return (row.get('op', DEFAULT_MOE_OP), row.get('hidden_size'), row.get('intermediate_size'),
+            row.get('num_experts'), row.get('num_local_experts'), row.get('top_k'),
+            moe_formats(row), row.get('output_width', row.get('hidden_size')),
+            row.get('m_bucket'))
+
+
+def add_moe_formats(tuning, metadata, source, observed_moe, flashinfer_version):
+    """Return (tuning.json, table) with the cache's MoE rows of formats new to its GPU's table.
+
+    Every row the table holds stays, so the lookups it already answers and the
+    references bound to its _source do not change. The cache's SHA-256 and
+    the added formats are appended to _source['added_moe'].
+    """
+    if metadata.get('flashinfer_version') != flashinfer_version:
+        raise ValueError(f"cache was tuned with FlashInfer {metadata.get('flashinfer_version')} "
+                         f"but the package compiles FlashInfer {flashinfer_version}")
+    rest, tables = package_tables(tuning)
+    previous = [table for table in tables if table['_metadata']['gpu'] == metadata['gpu']]
+    if not previous:
+        raise ValueError('the package has no table for this GPU to add MoE formats to')
+    table = previous[0]
+    if table['_metadata'] != metadata:
+        differing = sorted(k for k in set(table['_metadata']) | set(metadata)
+                           if table['_metadata'].get(k) != metadata.get(k))
+        raise ValueError('cache was recorded in another environment than the table '
+                         f"(_metadata differs in {', '.join(differing)})")
+    existing = table.get('flashinfer_trtllm_moe', [])
+    held = {(row.get('op', DEFAULT_MOE_OP), moe_formats(row)) for row in existing}
+    if any(formats is None for _, formats in held):
+        raise ValueError('the table has MoE rows without recorded formats')
+    added = [row for row in observed_moe
+             if row.get('op', DEFAULT_MOE_OP) in {op for op, _ in held}
+             and (row.get('op', DEFAULT_MOE_OP), moe_formats(row)) not in held]
+    if not added:
+        raise ValueError('the cache holds no MoE rows of formats new to the table')
+    keys = [moe_key(row) for row in added]
+    if len(set(keys)) != len(keys):
+        raise ValueError('selected cache entries have ambiguous package MoE tactic keys')
+    formats = sorted({moe_formats(row) for row in added})
+    table_source = dict(table.get('_source', {}))
+    table_source['added_moe'] = [*table_source.get('added_moe', []),
+                                 dict(source, formats=[list(f) for f in formats])]
+    new_table = dict(table, _source=table_source, flashinfer_trtllm_moe=[*existing, *added])
+    return {**rest, 'tables': [new_table if t is table else t for t in tables]}, new_table
+
+
 def add_device_table(tuning, metadata, source, observed, triton, flashinfer_version,
                      legacy_gpu=None, observed_moe=(), observed_full_moe=(), runners=None,
                      allow_missing_moe=False):
@@ -176,17 +239,7 @@ def add_device_table(tuning, metadata, source, observed, triton, flashinfer_vers
                     raise ValueError(message)
                 print(f'warning: {message} (default tactic at run time)', file=sys.stderr)
             if name == 'flashinfer_trtllm_moe':
-                # AutotuneTable keys a TRT-LLM MoE tactic by operation, expert
-                # shape, the runner's activation and weight formats (extras 5
-                # and 6), output width and bucket. Upstream's cache key also
-                # has the routing inputs, so a shape tuned both from router
-                # logits and from precomputed top-k ids has two winners here.
-                keys = [(r.get('op', 'flashinfer::trtllm_fp4_block_scale_moe'),
-                         r.get('hidden_size'), r.get('intermediate_size'), r.get('num_experts'),
-                         r.get('num_local_experts'), r.get('top_k'),
-                         tuple(r['extras'][5:7]) if 'extras' in r else None,
-                         r.get('output_width', r.get('hidden_size')), r.get('m_bucket'))
-                        for r in rows]
+                keys = [moe_key(r) for r in rows]
                 if len(set(keys)) != len(keys):
                     raise ValueError('selected cache entries have ambiguous package MoE tactic keys')
             # Never retain another GPU's plan indices for unobserved ops.
@@ -210,11 +263,20 @@ def main():
     p.add_argument('--lock',type=Path,default=DEFAULT_LOCK,help='build requirements lock')
     p.add_argument('--allow-missing-moe-tactics',action='store_true',
                    help='import a cache without some MoE operation the package selects; it runs the default tactic')
+    p.add_argument('--add-moe-formats',action='store_true',
+                   help="keep the GPU's table and add only the cache's TRT-LLM MoE rows of formats it has no rows for")
     a=p.parse_args()
     if any('=' not in r for r in a.runner):p.error('--runner takes OP=RUNNER')
     runners=dict(r.split('=',1) for r in a.runner)
     tuning=json.loads((a.package/'tuning.json').read_text())
-    if a.flashinfer:
+    if a.add_moe_formats:
+        if not a.flashinfer or a.triton or runners or a.legacy_gpu or a.allow_missing_moe_tactics:
+            p.error('--add-moe-formats takes only --package, --flashinfer, --output and --lock')
+        observed=[]
+        tuning,table=add_moe_formats(
+            tuning,flashinfer_metadata(a.flashinfer),flashinfer_source(a.flashinfer),
+            trtllm_moe_rows(a.flashinfer),pinned_version(a.lock.read_text(),'flashinfer-python'))
+    elif a.flashinfer:
         observed=flashinfer_rows(a.flashinfer)
         tuning,table=add_device_table(
             tuning,flashinfer_metadata(a.flashinfer),flashinfer_source(a.flashinfer),observed,

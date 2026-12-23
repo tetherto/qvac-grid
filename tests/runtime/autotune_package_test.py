@@ -9,7 +9,8 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/aot'))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools/upstream_reference'))
-from clone_autotune_package import add_device_table, package_flashinfer_rows, pinned_version
+from clone_autotune_package import (add_device_table, add_moe_formats, package_flashinfer_rows,
+                                    pinned_version)
 from normalize_autotune import flashinfer_rows, flashinfer_moe_rows, triton_rows, trtllm_moe_rows
 
 
@@ -283,6 +284,42 @@ class DeviceTables(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'ambiguous package MoE tactic keys'):
             add_device_table(legacy, self.stamp, {}, [self.row], [], '0.6.18', self.RTX5090,
                              observed_moe=[mxfp4, dict(mxfp4, tactic=[64, 9])])
+
+    def test_add_moe_formats_keeps_the_table_and_adds_only_new_formats(self):
+        shape = dict(op='flashinfer::trtllm_fp4_block_scale_moe', m_bucket=8, hidden_size=5120,
+                     intermediate_size=2304, num_experts=384, num_local_experts=48, top_k=6,
+                     output_width=5120)
+        def extras(activation, weights):
+            return ['Module', '6', '48', '384', '0', activation, weights, '0', '5120', '5120',
+                    '2304', '3', 'True', '0', 'False', 'False']
+        mxfp4 = dict(shape, tactic=[128, 25], extras=extras('17827853', '17826828'))
+        nvfp4 = dict(shape, tactic=[32, 4], extras=extras('17826818', '17826818'))
+        retuned = dict(mxfp4, tactic=[64, 9])
+        table = dict(_metadata=self.stamp, _source={'flashinfer_cache_sha256': 'abc'},
+                     flashinfer=[self.row], flashinfer_trtllm_moe=[mxfp4], triton=[])
+        tuning = {'provenance': {'target': 'sm103'}, 'tables': [table]}
+        before = copy.deepcopy(tuning)
+        result, added = add_moe_formats(tuning, self.stamp, {'flashinfer_cache_sha256': 'def'},
+                                        [retuned, nvfp4, dict(nvfp4, m_bucket=16)], '0.6.18')
+        self.assertEqual(tuning, before)
+        self.assertEqual(result['provenance'], before['provenance'])
+        self.assertEqual(added['flashinfer_trtllm_moe'], [mxfp4, nvfp4, dict(nvfp4, m_bucket=16)])
+        self.assertEqual(added['flashinfer'], [self.row])
+        self.assertEqual(added['_source'], {
+            'flashinfer_cache_sha256': 'abc',
+            'added_moe': [{'flashinfer_cache_sha256': 'def',
+                           'formats': [['17826818', '17826818']]}]})
+        self.assertEqual(result['tables'], [added])
+        # Formats the table already holds are never added or retuned.
+        with self.assertRaisesRegex(ValueError, 'no MoE rows of formats new to the table'):
+            add_moe_formats(result, self.stamp, {}, [retuned, nvfp4], '0.6.18')
+        with self.assertRaisesRegex(ValueError, 'another environment'):
+            add_moe_formats(tuning, dict(self.stamp, cublas_version='13.2.0'), {}, [nvfp4],
+                            '0.6.18')
+        with self.assertRaisesRegex(ValueError, 'no table for this GPU'):
+            add_moe_formats(tuning, dict(self.stamp, gpu=self.RTX5090), {}, [nvfp4], '0.6.18')
+        with self.assertRaisesRegex(ValueError, 'ambiguous package MoE tactic keys'):
+            add_moe_formats(tuning, self.stamp, {}, [nvfp4, dict(nvfp4, tactic=[8, 1])], '0.6.18')
 
     def test_metadata_and_cache_identity_survive_normalization(self):
         from normalize_autotune import flashinfer_metadata, flashinfer_source

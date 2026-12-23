@@ -826,6 +826,13 @@ root `triton` rows, shared by every GPU, and an observed Triton result that
 contradicts one is rejected. `--runner OP=RUNNER` selects the runner of an
 operation the package has no FlashInfer rows for yet.
 
+A checkpoint with other expert formats is tuned in its own reference run.
+`--add-moe-formats` imports that run's cache: it keeps the GPU's table and
+adds only the cache's TRT-LLM MoE rows of activation and weight formats the
+table has no rows for, and appends the cache's SHA-256 and those formats to
+`_source.added_moe`. The rows the table holds do not change, so neither do
+the references bound to `_source.flashinfer_cache_sha256`.
+
 When importing a shared tuning cache, the existing package's `op`/`runner`
 records select the backend. A cache can hold several runners for the same
 matrix dimensions, including tuple-valued CuTe tactics alongside scalar
