@@ -86,7 +86,7 @@ find_package(Torch REQUIRED)
 find_path(QVAC_GRID_CUDA_PROFILER_INCLUDE_DIR cuda_profiler_api.h
   HINTS
     "${QVAC_GRID_CUDA_ROOT}/include"
-    "/usr/local/cuda-13.0"
+    "/usr/local/cuda-13.2"
   PATH_SUFFIXES include targets/x86_64-linux/include
   REQUIRED
 )
