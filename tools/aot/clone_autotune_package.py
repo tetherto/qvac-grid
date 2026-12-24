@@ -12,8 +12,9 @@ Without --flashinfer, a package's legacy single table is only converted to a
 "tables" entry stamped with --legacy-gpu, the GPU it was recorded on.
 
 With --add-moe-formats, the table for the cache's GPU is kept and only gains
-the cache's TRT-LLM MoE rows of activation and weight formats it has no rows
-for: a checkpoint with other expert formats, recorded in its own reference run.
+the cache's TRT-LLM MoE rows it has no row for: a checkpoint with other expert
+formats, recorded in its own reference run, or further buckets and shapes of a
+format the table holds.
 
 An unstamped table that holds only Triton launch parameters is valid on every
 GPU of the target. Without --legacy-gpu its rows stay at the root, beside
@@ -144,12 +145,15 @@ def moe_key(row):
 
 
 def add_moe_formats(tuning, metadata, source, observed_moe, flashinfer_version):
-    """Return (tuning.json, table) with the cache's MoE rows of formats new to its GPU's table.
+    """Return (tuning.json, table) with the cache's MoE rows its GPU's table has no row for.
 
-    Every row the table holds stays, so the lookups it already answers and the
-    references bound to its _source do not change. The cache's SHA-256 and
-    the added formats are appended to _source['added_moe']. The cache must
-    carry the table's values of the stamp fields a device is admitted by.
+    A row is new when the table has none with its key (moe_key): another
+    format, or another bucket or shape of a format the table holds. Every
+    row the table holds stays, also when the cache tuned its key again, so the
+    lookups it already answers and the references bound to its _source do
+    not change. The cache's SHA-256 and the formats of the added rows are
+    appended to _source['added_moe']. The cache must carry the table's values
+    of the stamp fields a device is admitted by.
     """
     if metadata.get('flashinfer_version') != flashinfer_version:
         raise ValueError(f"cache was tuned with FlashInfer {metadata.get('flashinfer_version')} "
@@ -164,14 +168,14 @@ def add_moe_formats(tuning, metadata, source, observed_moe, flashinfer_version):
         raise ValueError('cache was recorded in another environment than the table '
                          f"(_metadata differs in {', '.join(differing)})")
     existing = table.get('flashinfer_trtllm_moe', [])
-    held = {(row.get('op', DEFAULT_MOE_OP), moe_formats(row)) for row in existing}
-    if any(formats is None for _, formats in held):
+    if any(moe_formats(row) is None for row in existing):
         raise ValueError('the table has MoE rows without recorded formats')
+    operations = {row.get('op', DEFAULT_MOE_OP) for row in existing}
+    held = {moe_key(row) for row in existing}
     added = [row for row in observed_moe
-             if row.get('op', DEFAULT_MOE_OP) in {op for op, _ in held}
-             and (row.get('op', DEFAULT_MOE_OP), moe_formats(row)) not in held]
+             if row.get('op', DEFAULT_MOE_OP) in operations and moe_key(row) not in held]
     if not added:
-        raise ValueError('the cache holds no MoE rows of formats new to the table')
+        raise ValueError('the cache holds no MoE rows the table has no row for')
     keys = [moe_key(row) for row in added]
     if len(set(keys)) != len(keys):
         raise ValueError('selected cache entries have ambiguous package MoE tactic keys')
@@ -266,7 +270,7 @@ def main():
     p.add_argument('--allow-missing-moe-tactics',action='store_true',
                    help='import a cache without some MoE operation the package selects; it runs the default tactic')
     p.add_argument('--add-moe-formats',action='store_true',
-                   help="keep the GPU's table and add only the cache's TRT-LLM MoE rows of formats it has no rows for")
+                   help="keep the GPU's table and add only the cache's TRT-LLM MoE rows it has no row for")
     a=p.parse_args()
     if any('=' not in r for r in a.runner):p.error('--runner takes OP=RUNNER')
     runners=dict(r.split('=',1) for r in a.runner)

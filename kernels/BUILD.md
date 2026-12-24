@@ -829,11 +829,16 @@ operation the package has no FlashInfer rows for yet.
 
 A checkpoint with other expert formats is tuned in its own reference run.
 `--add-moe-formats` imports that run's cache: it keeps the GPU's table and
-adds only the cache's TRT-LLM MoE rows of activation and weight formats the
-table has no rows for, and appends the cache's SHA-256 and those formats to
-`_source.added_moe`. The cache must carry the table's GPU, CUDA, cuBLAS and
-FlashInfer versions. The rows the table holds do not change, so neither do
-the references bound to `_source.flashinfer_cache_sha256`.
+adds only the cache's TRT-LLM MoE rows the table has no row for (operation,
+expert shape, activation and weight formats, output width and bucket), and
+appends the cache's SHA-256 and the formats of those rows to
+`_source.added_moe`. The same call extends a format the table already holds
+with further buckets or another layout's shapes. The cache must carry the
+table's GPU, CUDA, cuBLAS and FlashInfer versions. The rows the table holds
+do not change, also when the cache tuned one of them again, so neither do
+the references bound to `_source.flashinfer_cache_sha256`. Every MoE row
+records the runner's formats in `extras`; the server rejects a table with a
+row that has none.
 
 When importing a shared tuning cache, the existing package's `op`/`runner`
 records select the backend. A cache can hold several runners for the same

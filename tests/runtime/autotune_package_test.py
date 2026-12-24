@@ -310,9 +310,16 @@ class DeviceTables(unittest.TestCase):
             'added_moe': [{'flashinfer_cache_sha256': 'def',
                            'formats': [['17826818', '17826818']]}]})
         self.assertEqual(result['tables'], [added])
-        # Formats the table already holds are never added or retuned.
-        with self.assertRaisesRegex(ValueError, 'no MoE rows of formats new to the table'):
+        # A row the table holds is never retuned.
+        with self.assertRaisesRegex(ValueError, 'no MoE rows the table has no row for'):
             add_moe_formats(result, self.stamp, {}, [retuned, nvfp4], '0.6.18')
+        # A format the table holds gains the buckets it has no row for.
+        _, extended = add_moe_formats(result, self.stamp, {'flashinfer_cache_sha256': 'ghi'},
+                                      [retuned, nvfp4, dict(nvfp4, m_bucket=32)], '0.6.18')
+        self.assertEqual(extended['flashinfer_trtllm_moe'],
+                         [mxfp4, nvfp4, dict(nvfp4, m_bucket=16), dict(nvfp4, m_bucket=32)])
+        self.assertEqual(extended['_source']['added_moe'][1:], [
+            {'flashinfer_cache_sha256': 'ghi', 'formats': [['17826818', '17826818']]}])
         with self.assertRaisesRegex(ValueError, 'another environment'):
             add_moe_formats(tuning, dict(self.stamp, cublas_version='13.2.0'), {}, [nvfp4],
                             '0.6.18')
