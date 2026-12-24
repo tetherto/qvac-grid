@@ -360,8 +360,8 @@ class PackageTemplates(unittest.TestCase):
             tuning = json.loads(path.read_text())
             for table in tuning.get("tables", [tuning]):
                 for row in table.get("flashinfer_trtllm_moe", []):
-                    if "extras" in row:
-                        self.assertIn(tuple(row["extras"][5:7]), requested, str(path))
+                    self.assertIn("extras", row, str(path))
+                    self.assertIn(tuple(row["extras"][5:7]), requested, str(path))
 
     def test_templates_exist(self):
         self.assertTrue(templates(), f"no package templates in {TEMPLATES}")

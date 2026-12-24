@@ -148,7 +148,8 @@ int main() {
     require_rejected([&] {
       (void)AutotuneTable(parse(R"({"flashinfer_trtllm_moe":[
         {"m_bucket":8,"hidden_size":1,"intermediate_size":1,"num_experts":1,
-         "num_local_experts":1,"top_k":1,"tactic":[32,20]}]})"),
+         "num_local_experts":1,"top_k":1,"tactic":[32,20],
+         "extras":["Module","1","1","1","0","17826818","17826818"]}]})"),
           std::vector<AutotuneEnvironment>{kRtx5090});
     }, "without a \"_metadata\" stamp", "unstamped MoE-only tactics");
     require_rejected([&] {

@@ -79,7 +79,7 @@ class AutotuneTable final {
   // DtypeTrtllmGen values), part of the profile key: one operation serves
   // several formats, and a config index recorded for one is not valid for
   // another. A row's `extras` (the runner's cache key options) record them;
-  // a row normalized without `extras` serves every format of its operation.
+  // a table with a row that has none is rejected.
   // `op` is the AutoTuner custom op, part of the cache key (rows normalized
   // without one are trtllm_fp4_block_scale_moe winners).
   struct TrtllmMoeFormats {
