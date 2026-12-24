@@ -49,6 +49,8 @@ class FlashinferMxfp8Linear final {
     bool swap_ab = false;
     bool warp_splitk = false;
   };
+  // The recipe entry of bucket `m`: its shape and the tuned winner, if any.
+  std::string entry(std::int64_t m) const;
   const Gemm& gemm(std::int64_t m) const;
 
   const PackageKernels& kernels_;

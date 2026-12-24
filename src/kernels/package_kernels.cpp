@@ -269,6 +269,20 @@ TVMFFISafeCallType PackageKernels::cute_dsl_function(std::string_view operation,
       compiled_modules_.at(found->second.library)->symbol(symbol));
 }
 
+void PackageKernels::prepare_cute_dsl(std::string_view operation,
+                                      const std::vector<std::string>& entries_json) const {
+  const std::string what = "CuTe DSL module " + std::string(operation);
+  TritonCompileSidecar& sidecar = compiler(what);
+  std::lock_guard lock(compile_mutex_);
+  std::vector<std::string> missing;
+  for (const auto& entry : entries_json)
+    if (!compiled_cute_.contains(entry)) missing.push_back(entry);
+  // One entry gains nothing over its own request.
+  if (missing.size() < 2) return;
+  require_not_capturing(current_stream(), what);
+  sidecar.prepare_cute_dsl(missing, compile_device_);
+}
+
 at::Tensor PackageKernels::inductor_operation(std::string_view operation,
                                             const std::vector<at::Tensor>& inputs) const {
   TORCH_CHECK(!inputs.empty(), "Inductor operation requires tensor inputs");
