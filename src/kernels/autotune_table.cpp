@@ -11,7 +11,6 @@
 
 namespace qvac_grid {
 namespace {
-
 // The stamp fields compared here. Of the recorded metadata fields,
 // cudnn_version and cudnn_frontend_version are not: no native FlashInfer
 // runner takes a cuDNN plan index. The FlashInfer release is fixed by the
@@ -247,7 +246,15 @@ AutotuneTable::AutotuneTable(const json::Value& tuning, const Environments& devi
       if (tactic.size() != 2 || bucket <= 0)
         throw std::runtime_error("TRT-LLM MoE tuning: expected [tile_N, config] per positive bucket");
       const auto op = row.contains("op") ? row.at("op").string() : std::string(kTrtllmFp4MoeOp);
-      if (!trtllm_moe_.emplace(std::tuple{op, shape, width, bucket},
+      // extras: the runner's cache key options, as strings; dtype_act and
+      // dtype_weights follow the op type, top_k and three expert counts.
+      if (!row.contains("extras"))
+        throw std::runtime_error("TRT-LLM MoE tuning: a row has no extras, so its formats are unknown");
+      const auto& extras = row.at("extras").array();
+      if (extras.size() < 7)
+        throw std::runtime_error("TRT-LLM MoE tuning: extras do not hold the runner's formats");
+      const TrtllmMoeFormats formats{std::stoll(extras[5].string()), std::stoll(extras[6].string())};
+      if (!trtllm_moe_.emplace(std::tuple{op, shape, formats, width, bucket},
               std::array<std::int64_t, 2>{tactic[0].integer(), tactic[1].integer()}).second)
         throw std::runtime_error("TRT-LLM MoE tuning: duplicate shape/bucket");
     }
@@ -343,10 +350,12 @@ std::vector<std::int64_t> AutotuneTable::flashinfer_value_buckets(std::string_vi
 std::array<std::int64_t, 2> AutotuneTable::trtllm_moe_tactic(const TrtllmMoeShape& shape,
                                                              std::int64_t rows,
                                                              std::int64_t output_width,
+                                                             const TrtllmMoeFormats& formats,
                                                              std::string_view op) const {
   require_table();
-  const auto found = trtllm_moe_.find({std::string(op), shape, output_width, hybrid_bucket(rows)});
-  return found == trtllm_moe_.end() ? std::array<std::int64_t, 2>{-1, -1} : found->second;
+  const auto bucket = hybrid_bucket(rows);
+  const auto found = trtllm_moe_.find({std::string(op), shape, formats, output_width, bucket});
+  return found != trtllm_moe_.end() ? found->second : std::array<std::int64_t, 2>{-1, -1};
 }
 
 std::int64_t AutotuneTable::triton_config(std::string_view kernel,

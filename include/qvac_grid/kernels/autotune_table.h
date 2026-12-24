@@ -75,13 +75,27 @@ class AutotuneTable final {
   // key: hidden_size, or 0 for the do_finalize=False placeholder
   // (alloc_trtllm_moe_output), so a deferred-finalize call only hits entries
   // recorded with that placeholder.
+  // `formats` are the runner's activation and weight formats (FlashInfer
+  // DtypeTrtllmGen values), part of the profile key: one operation serves
+  // several formats, and a config index recorded for one is not valid for
+  // another. A row's `extras` (the runner's cache key options) record them;
+  // a table with a row that has none is rejected.
   // `op` is the AutoTuner custom op, part of the cache key (rows normalized
   // without one are trtllm_fp4_block_scale_moe winners).
+  struct TrtllmMoeFormats {
+    std::int64_t activation, weights;
+    auto operator<=>(const TrtllmMoeFormats&) const = default;
+  };
+  static constexpr TrtllmMoeFormats kTrtllmNvfp4MoeFormats{17826818, 17826818};  // E2m1, E2m1
+  static constexpr TrtllmMoeFormats kTrtllmMxfp4MoeFormats{17827853, 17826828};  // MxE4m3, MxE2m1
+  static constexpr TrtllmMoeFormats kTrtllmFp8MoeFormats{1050629, 1050629};      // E4m3, E4m3
+  static constexpr TrtllmMoeFormats kTrtllmBf16MoeFormats{1052672, 1052672};     // Bfloat16, Bfloat16
   static constexpr std::string_view kTrtllmFp4MoeOp = "flashinfer::trtllm_fp4_block_scale_moe";
   static constexpr std::string_view kTrtllmBf16MoeOp = "flashinfer::trtllm_bf16_moe";
   [[nodiscard]] std::array<std::int64_t, 2> trtllm_moe_tactic(const TrtllmMoeShape& shape,
                                                              std::int64_t rows,
                                                              std::int64_t output_width,
+                                                             const TrtllmMoeFormats& formats,
                                                              std::string_view op = kTrtllmFp4MoeOp) const;
 
   // The package module (a tvm_ffi_modules.json id) that runs an unquantized
@@ -119,8 +133,8 @@ class AutotuneTable final {
   std::map<std::tuple<std::string, std::string, std::int64_t, std::int64_t, std::int64_t>,
            json::Value>
       flashinfer_values_;
-  // (op, shape, output width, bucket) -> [tile_N, config].
-  std::map<std::tuple<std::string, TrtllmMoeShape, std::int64_t, std::int64_t>,
+  // (op, shape, formats, output width, bucket) -> [tile_N, config].
+  std::map<std::tuple<std::string, TrtllmMoeShape, TrtllmMoeFormats, std::int64_t, std::int64_t>,
            std::array<std::int64_t, 2>>
       trtllm_moe_;
   std::map<std::pair<std::string, std::vector<std::int64_t>>, json::Value::Object> triton_;

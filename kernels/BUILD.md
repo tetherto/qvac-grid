@@ -464,7 +464,9 @@ fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
 autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
-SGLang commit (see the table's `provenance`). No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
+SGLang commit (see the table's `provenance`). It also carries the expert
+winners of a checkpoint with NVFP4 experts, recorded in that checkpoint's
+own reference run. No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
 mHC and low-ratio stream policies carry SM100's row limits: the side streams
 run at every decode and verify row count, and the DSpark draft captures its
 separate QKV stream up to 128 rows.
@@ -480,7 +482,8 @@ set, policies and data, except for what depends on the world size: the
 fused MoE and attention post collectives
 (`moe_finalize_all_reduce_mhc_post_8_*`) and `custom_all_reduce_bf16_t_8_true`,
 `kernel_dispatch.json` preferring the custom all-reduce at world size 8, and
-a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes). The NVLink
+a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes, for both
+expert formats). The NVLink
 vocabulary gather has a world-size 8 push module; at eight ranks it needs
 multicast and, without it, uses NCCL. Both packages can share one artifact
 root: startup takes the one whose records serve the launch's TP size.
@@ -767,6 +770,13 @@ the first FlashInfer tactic lookup fails with that message instead, so a
 path that replays no FlashInfer tactic (the BF16 path of `sm90/qwen3_5`)
 runs on every GPU of the target.
 
+A `flashinfer_trtllm_moe` row applies to one operation, expert shape, output
+width, row bucket and pair of activation and weight formats; the row's
+`extras` record the formats. One operation serves NVFP4 and MXFP4 experts,
+whose config indices are not interchangeable, so a package that serves
+checkpoints of both formats needs rows recorded with each. A layer without a
+row for its formats uses the kernel's default config.
+
 Record the tuning cache from an SGLang reference run on the target GPU, at
 the build's commit and with the build's toolchain, then normalize the cache
 and import it into a package:
@@ -816,6 +826,19 @@ it, an unstamped table that holds only Triton launch parameters becomes the
 root `triton` rows, shared by every GPU, and an observed Triton result that
 contradicts one is rejected. `--runner OP=RUNNER` selects the runner of an
 operation the package has no FlashInfer rows for yet.
+
+A checkpoint with other expert formats is tuned in its own reference run.
+`--add-moe-formats` imports that run's cache: it keeps the GPU's table and
+adds only the cache's TRT-LLM MoE rows the table has no row for (operation,
+expert shape, activation and weight formats, output width and bucket), and
+appends the cache's SHA-256 and the formats of those rows to
+`_source.added_moe`. The same call extends a format the table already holds
+with further buckets or another layout's shapes. The cache must carry the
+table's GPU, CUDA, cuBLAS and FlashInfer versions. The rows the table holds
+do not change, also when the cache tuned one of them again, so neither do
+the references bound to `_source.flashinfer_cache_sha256`. Every MoE row
+records the runner's formats in `extras`; the server rejects a table with a
+row that has none.
 
 When importing a shared tuning cache, the existing package's `op`/`runner`
 records select the backend. A cache can hold several runners for the same

@@ -347,6 +347,22 @@ class PackageTemplates(unittest.TestCase):
                                               "bf16_gemm_modules")):
                     self.assertTrue(table.get("_metadata", {}).get("gpu"), str(path))
 
+    def test_trtllm_moe_rows_record_formats_the_runtime_requests(self):
+        # AutotuneTable keys a row by the runner's activation and weight
+        # formats; a row with other formats is never selected.
+        header = (ROOT / "include/qvac_grid/kernels/autotune_table.h").read_text()
+        requested = set(re.findall(r"kTrtllm\w+MoeFormats\{(\d+), (\d+)\}", header))
+        self.assertTrue(requested)
+        for template in templates():
+            path = template / "tuning.json"
+            if not path.exists():
+                continue
+            tuning = json.loads(path.read_text())
+            for table in tuning.get("tables", [tuning]):
+                for row in table.get("flashinfer_trtllm_moe", []):
+                    self.assertIn("extras", row, str(path))
+                    self.assertIn(tuple(row["extras"][5:7]), requested, str(path))
+
     def test_templates_exist(self):
         self.assertTrue(templates(), f"no package templates in {TEMPLATES}")
         self.assertIn("libqvac_grid_flashmla_sm90_aot.so", fixed_outputs())

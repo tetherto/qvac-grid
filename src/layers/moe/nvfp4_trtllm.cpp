@@ -192,7 +192,8 @@ void ModelOptNvFp4TrtllmMoEMethod::create_moe_runner(FusedMoE& layer,
     // The recorded [tile_N, config] for hybrid_bucket(rows), or the untuned
     // [-1,-1] that lets the module select its FC1/FC2 configs from the actual
     // device and call.
-    const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, x.size(0), output.size(1))
+    const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, x.size(0), output.size(1),
+                                                        AutotuneTable::kTrtllmNvfp4MoeFormats)
                                 : std::array<std::int64_t, 2>{-1, -1};
     // RoutingInputMode.FromLogits=0 / UnpackedPrecomputed=2;
     // ActivationType.Swiglu=3. Default serving keeps the fused router.

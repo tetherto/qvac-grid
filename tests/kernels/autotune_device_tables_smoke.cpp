@@ -121,7 +121,8 @@ int main() {
     require_rejected([&] { (void)shared_other.flashinfer_tactic("fp8_gemm", 3, 256, 128); },
                      "no autotune table for this GPU", "FlashInfer lookup without a table");
     require_rejected([&] {
-      (void)shared_other.trtllm_moe_tactic({1, 1, 1, 1, 1}, 8, 1);
+      (void)shared_other.trtllm_moe_tactic({1, 1, 1, 1, 1}, 8, 1,
+                                           AutotuneTable::kTrtllmNvfp4MoeFormats);
     }, "no autotune table for this GPU", "MoE lookup without a table");
     // A per-GPU table may not contradict a shared row.
     require_rejected([&] {
@@ -147,7 +148,8 @@ int main() {
     require_rejected([&] {
       (void)AutotuneTable(parse(R"({"flashinfer_trtllm_moe":[
         {"m_bucket":8,"hidden_size":1,"intermediate_size":1,"num_experts":1,
-         "num_local_experts":1,"top_k":1,"tactic":[32,20]}]})"),
+         "num_local_experts":1,"top_k":1,"tactic":[32,20],
+         "extras":["Module","1","1","1","0","17826818","17826818"]}]})"),
           std::vector<AutotuneEnvironment>{kRtx5090});
     }, "without a \"_metadata\" stamp", "unstamped MoE-only tactics");
     require_rejected([&] {
