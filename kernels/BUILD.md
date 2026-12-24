@@ -460,7 +460,7 @@ into the specs from an SGLang server's B300 JIT cache with
 `tools/upstream_reference/jit_specs_from_cache.py`; FlashMLA's `_C_legacy`
 for sm_103a, which the V4 KV layout uses; `common_ops`; and the TRT-LLM
 fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
-13.1 or newer, so build the image with a CUDA 13.2 base
+13.1 or newer, which the build image's CUDA 13.2 toolkit provides
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
 autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
@@ -603,7 +603,7 @@ and `--data` for `tuning.json`, `custom_all_reduce_v2.json`
 (`--attention-backend flashinfer --linear-attn-prefill-backend triton`)
 and, as `upstream_defaults`, the reference's SM90 defaults (FlashAttention
 3 for full attention, FlashInfer's SM90 GDN prefill). The reference needs a
-CUDA 13 toolkit (`CUDA_HOME`) for its JIT modules with the cu130 LibTorch:
+CUDA 13 toolkit (`CUDA_HOME`) for its JIT modules with the cu132 LibTorch:
 with an older toolkit its CustomAllReduceV2 IPC module fails to compile and
 it falls back to NCCL.
 
@@ -618,12 +618,12 @@ rejects an absent specialization.
 
 `tuning.json` holds the RTX 5090 table. It was recorded at the pinned
 revision from SGLang reference servers on one and on two RTX 5090s with
-`nvidia/Qwen3.8-27B-NVFP4`, NEXTN and FP8 KV (`reference_runs` in
+`RadixArk/Qwen3.8-27B-NVFP4`, NEXTN and FP8 KV (`reference_runs` in
 `serving.json` lists their arguments). Their post-startup FlashInfer caches (TP1 and TP2, target and
 draft, every rank) were merged with `merge_flashinfer_caches.py`
 ([Per-GPU autotune tables](#per-gpu-autotune-tables)) and imported with the
 Triton results. Choices are keyed by GEMM shape and Triton key, so the TP1
-and TP2 rows do not collide, and `RadixArk/Qwen3.8-27B-NVFP4` (same tensor
+and TP2 rows do not collide, and `nvidia/Qwen3.8-27B-NVFP4` (same tensor
 shapes, other scales) tunes the same keys.
 
 The reference runs record no FlashInfer entries above the decode buckets, so
@@ -648,15 +648,20 @@ unquantized BF16 linears for which a package module
 and cuBLAS release, and faster. UnquantizedLinearMethod runs the module for
 those shapes under `--bf16-gemm-backend auto`; `torch` keeps F.linear.
 Re-record both with the table on the target GPU, after building the module
-(`qvac_grid_aot_bf16_sequential_k_gemm_6_512`):
+(`qvac_grid_aot_bf16_sequential_k_gemm_6_512`). Each shape and bucket is
+tuned on its own, so the sweep can be split. Above bucket 1792 the
+248320-wide LM head needs more than a 32 GB RTX 5090 holds (the tool keeps
+six operand sets and their reference outputs), so it is swept to 1792; the
+LM head's M is the number of running sequences.
 
 ```bash
-python3 tools/aot/tune_identical_tactics.py --tuning kernels/packages/sm120/qwen3_5/tuning.json \
-  --buckets 1-4096 \
+T=kernels/packages/sm120/qwen3_5/tuning.json
+python3 tools/aot/tune_identical_tactics.py --tuning "$T" --buckets 1-4096 \
   --fp8 16384:5120,14336:5120,5120:6144,8192:5120,7168:5120,5120:3072 \
-  --fp4 34816:5120,5120:17408,17408:5120,5120:8704,248320:5120,124160:5120 \
+  --fp4 34816:5120,5120:17408,17408:5120,5120:8704,124160:5120 \
   --bf16 96:5120,48:5120 --bf16-module \
   bf16_sequential_k_gemm_6_512=build/aot/sm120/libqvac_grid_bf16_sequential_k_gemm_s6_kb512_sm120a.so
+python3 tools/aot/tune_identical_tactics.py --tuning "$T" --buckets 1-1792 --fp4 248320:5120
 ```
 
 The tool rewrites the `tuning` record (SHA-256 and size) of the
@@ -695,7 +700,7 @@ this package does:
 
 `sm121/qwen3_5` holds SGLang TVM-FFI modules, FlashInfer runtime recipes and
 the Triton call ABIs. The GB10 tuning table records FlashInfer GEMM and
-Triton GDN choices from pinned SGLang on the NVIDIA NVFP4 checkpoint. SM120 and
+Triton GDN choices from pinned SGLang on `RadixArk/Qwen3.8-27B-NVFP4`. SM120 and
 SM121 include the speculative tree and sampling modules, select the Triton
 vision backend, and declare the MMA-sync BF16 runtime recipe in package
 data. Triton and DeepGEMM compilation stays in the sidecar. Configure with
@@ -769,7 +774,13 @@ runs on every GPU of the target.
 
 Record the tuning cache from an SGLang reference run on the target GPU, at
 the build's commit and with the build's toolchain, then normalize the cache
-and import it into a package:
+and import it into a package. FlashInfer stamps `cublas_version` from the
+unversioned `libcublas.so` the dynamic linker finds, not from the library
+LibTorch loaded. The lock's cuBLAS wheel ships only `libcublas.so.13`, so on
+a host with a system CUDA toolkit the stamp names the host's cuBLAS and the
+server rejects the table. Put links named `libcublas.so` and
+`libcublasLt.so` to the wheel's libraries first on `LD_LIBRARY_PATH`, and
+check that the stamp matches the lock's `nvidia-cublas`:
 
 ```bash
 python3 tools/upstream_reference/normalize_autotune.py \

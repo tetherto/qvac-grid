@@ -1,5 +1,5 @@
 {
- "note": "server_args are the arguments this package's single-GPU tests add (the memory fraction a 32 GB RTX 5090 needs for plain decoding). reference_runs are the server arguments of the pinned upstream SGLang runs the tuning table was recorded from (nvidia/Qwen3.8-27B-NVFP4 on one and on two RTX 5090s); chunked_prefill_size and max_prefill_tokens are the values upstream resolved in both. The recurrent pool is sized at startup as upstream does; the Triton kernels are compiled at run time (no cubins ship).",
+ "note": "server_args are the arguments this package's single-GPU tests add (the memory fraction a 32 GB RTX 5090 needs for plain decoding). reference_runs are the server arguments of the pinned upstream SGLang runs the tuning table was recorded from (RadixArk/Qwen3.8-27B-NVFP4 on one and on two RTX 5090s); chunked_prefill_size and max_prefill_tokens are the values upstream resolved in both. The recurrent pool is sized at startup as upstream does; the Triton kernels are compiled at run time (no cubins ship).",
  "server_args": [
   "--mem-fraction-static",
   "0.85"

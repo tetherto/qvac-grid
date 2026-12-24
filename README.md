@@ -71,7 +71,7 @@ defaults and limits.
 ## Quick start
 
 This example serves DeepSeek V4.1 Flash on eight H100 80GB GPUs. Use an
-x86_64 Linux host with an NVIDIA driver compatible with CUDA 13.0, Docker and
+x86_64 Linux host with a CUDA 13 NVIDIA driver (R580 or newer), Docker and
 the NVIDIA Container Toolkit. Download the
 [`deepseek-ai/DeepSeek-V4.1-Flash-1214`](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214)
 checkpoint (config, tokenizer and safetensors) to a local directory, then
@@ -80,7 +80,7 @@ The build needs network access to fetch pinned dependencies; no GPU is needed
 until the server starts.
 
 The Docker image pins the toolchain the server needs both to build and to
-run: the CUDA 13.0 toolkit, and a Python environment with LibTorch, NCCL and
+run: the CUDA 13.2 toolkit, and a Python environment with LibTorch, NCCL and
 the kernel compilers that the server's compile sidecar uses at run time. Every
 build then gets the same versions. To build without Docker, follow the
 [native setup](docs/BUILD.md#native-setup).
