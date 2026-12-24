@@ -460,7 +460,7 @@ into the specs from an SGLang server's B300 JIT cache with
 `tools/upstream_reference/jit_specs_from_cache.py`; FlashMLA's `_C_legacy`
 for sm_103a, which the V4 KV layout uses; `common_ops`; and the TRT-LLM
 fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
-13.1 or newer, so build the image with a CUDA 13.2 base
+13.1 or newer, which the build image's CUDA 13.2 toolkit provides
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
 autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
@@ -603,7 +603,7 @@ and `--data` for `tuning.json`, `custom_all_reduce_v2.json`
 (`--attention-backend flashinfer --linear-attn-prefill-backend triton`)
 and, as `upstream_defaults`, the reference's SM90 defaults (FlashAttention
 3 for full attention, FlashInfer's SM90 GDN prefill). The reference needs a
-CUDA 13 toolkit (`CUDA_HOME`) for its JIT modules with the cu130 LibTorch:
+CUDA 13 toolkit (`CUDA_HOME`) for its JIT modules with the cu132 LibTorch:
 with an older toolkit its CustomAllReduceV2 IPC module fails to compile and
 it falls back to NCCL.
 
@@ -769,7 +769,13 @@ runs on every GPU of the target.
 
 Record the tuning cache from an SGLang reference run on the target GPU, at
 the build's commit and with the build's toolchain, then normalize the cache
-and import it into a package:
+and import it into a package. FlashInfer stamps `cublas_version` from the
+unversioned `libcublas.so` the dynamic linker finds, not from the library
+LibTorch loaded. The lock's cuBLAS wheel ships only `libcublas.so.13`, so on
+a host with a system CUDA toolkit the stamp names the host's cuBLAS and the
+server rejects the table. Put links named `libcublas.so` and
+`libcublasLt.so` to the wheel's libraries first on `LD_LIBRARY_PATH`, and
+check that the stamp matches the lock's `nvidia-cublas`:
 
 ```bash
 python3 tools/upstream_reference/normalize_autotune.py \

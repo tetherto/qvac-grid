@@ -118,7 +118,7 @@ body:
     attributes:
       label: "📦 Environment"
       description: "OS, NVIDIA driver and CUDA versions, and whether you used docker/build.Dockerfile"
-      placeholder: "Ubuntu 24.04, driver 580.xx, CUDA 13.0, build image"
+      placeholder: "Ubuntu 24.04, driver 580.xx, CUDA 13.2, build image"
     validations:
       required: true
 
