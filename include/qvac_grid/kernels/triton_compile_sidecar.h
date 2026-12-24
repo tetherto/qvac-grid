@@ -139,8 +139,9 @@ class TritonCompileSidecar final {
   [[nodiscard]] CompiledCuteModule compile_cute_dsl(const std::string& entry_json,
                                                     const CompileDevice& device);
   // Builds the modules of several entries before they are requested one by
-  // one: the missing ones compile side by side. Returns once every module is
-  // in the cache.
+  // one: the missing ones compile side by side, and one another rank's
+  // sidecar is building is read when that build is done. Returns once every
+  // module is in the cache.
   void prepare_cute_dsl(const std::vector<std::string>& entries_json, const CompileDevice& device);
 
   // `entry_json`: {"module": ..., "function": ..., "tensor_args": n,

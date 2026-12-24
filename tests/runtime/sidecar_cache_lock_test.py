@@ -4,7 +4,8 @@
 Every rank runs its own compile sidecar and asks for the same modules. An
 entry is looked up and built under its lock file, so one sidecar builds it
 and the others wait and read it; prepare_cute_dsl builds a layer's missing
-modules side by side."""
+modules side by side, and sidecars preparing the same modules build
+different ones at the same moment."""
 import json
 import sys
 import tempfile
@@ -127,6 +128,33 @@ with tempfile.TemporaryDirectory() as scratch:
     assert sorted(compiles) == many, compiles
     assert peak[0] == sidecar.CUTE_PREPARE_JOBS, peak
     print("side-by-side builds stay within the job limit")
+
+    # Eight ranks prepare the same modules in the same order, more of them
+    # than all the ranks can build in one round. Each module is built once,
+    # and the ranks build different modules at the same moment, so more
+    # builds run at once than one sidecar's job limit.
+    compiles.clear()
+    peak[0] = 0
+    shared = [1024 * n for n in range(100, 100 + 10 * sidecar.CUTE_PREPARE_JOBS)]
+    prepared = [None] * 8
+
+    def prepare_rank(index):
+        prepared[index] = sidecar.prepare_cute_dsl(
+            {"entries": [entry(m) for m in shared], "arch": 103, "device": index,
+             "multiprocessors": 148}, cache, source_root, cache / "pkg")
+
+    ranks = [threading.Thread(target=prepare_rank, args=(i,)) for i in range(8)]
+    for thread in ranks:
+        thread.start()
+    for thread in ranks:
+        thread.join()
+    assert sorted(compiles) == shared, compiles
+    assert all(reply is not None for reply in prepared)
+    assert peak[0] > 2 * sidecar.CUTE_PREPARE_JOBS, peak
+    assert peak[0] <= 8 * sidecar.CUTE_PREPARE_JOBS, peak
+    compiles.clear()
+    assert all(request(m)["cached"] for m in shared) and not compiles
+    print("eight ranks preparing the same modules built different ones at once, each once")
 
     # The Triton path: eight sidecars ask for one specialization at once.
     triton_compiles = []

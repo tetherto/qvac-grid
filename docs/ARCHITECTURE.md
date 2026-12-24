@@ -121,7 +121,9 @@ builds it under the entry's lock file, so the first rank to ask builds it and
 the others wait and load the result. A layer that resolves several CuTe DSL
 modules before serving names them in one request, and the missing ones
 compile side by side, a few at a time: each build opens a CUDA context on
-the rank's GPU. See [sidecar settings](RUNNING.md#compile-sidecar).
+the rank's GPU. A module another rank is already building is skipped and
+loaded when that build is done, so the ranks build different modules at the
+same moment. See [sidecar settings](RUNNING.md#compile-sidecar).
 
 **Cache identity.** Keys include sources, recipe or specialization,
 architecture, toolchain and dependencies. A source move alone preserves

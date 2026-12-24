@@ -42,7 +42,8 @@ one. A layer that will ask for several modules names them first:
    "device": ..., "multiprocessors": ...}
 is answered with {"id": n, "ok": true, "cached": bool, "seconds": ...} once
 every module is in the cache; the missing ones compile side by side, at most
-CUTE_PREPARE_JOBS at a time.
+CUTE_PREPARE_JOBS at a time, and a module another sidecar is building is
+read once that build is done.
 
 TileLang modules likewise:
   {"id": n, "type": "tilelang", "entry": {"module": ..., "function": ...,
@@ -300,16 +301,21 @@ def write_json_atomically(path: Path, data: dict) -> None:
 
 
 @contextlib.contextmanager
-def cache_entry_lock(entry: Path):
+def cache_entry_lock(entry: Path, wait: bool = True):
     """Hold the cache entry's lock file while it is looked up and built.
 
     Every rank of a server, and every server sharing the cache directory, runs
     its own sidecar and asks for the same entries. The first one builds an
-    entry; the others wait here and then read it."""
+    entry; the others wait here and then read it. Yields whether the lock is
+    held: with `wait` false, an entry another sidecar holds is not waited for."""
     entry.parent.mkdir(parents=True, exist_ok=True)
     with entry.with_name(entry.name + ".lock").open("a") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        yield
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX if wait else fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        yield True
 
 
 # --------------------------------------------------------------------------
@@ -463,11 +469,16 @@ def cute_dsl_module(request: dict, cache_dir: Path, sglang_root: Path,
                 selection=selection, source_sha256=source_sha256)
 
 
-def build_cute_dsl(request: dict, module: dict, sglang_root: Path) -> dict:
+def build_cute_dsl(request: dict, module: dict, sglang_root: Path,
+                   wait: bool = True) -> dict | None:
+    """Reads the module from the cache or builds it. With `wait` false,
+    returns None when another sidecar holds the module's entry."""
     entry, library = request["entry"], module["library"]
     selection, source_sha256 = module["selection"], module["source_sha256"]
     meta_path = library.with_suffix(".json")
-    with cache_entry_lock(library):
+    with cache_entry_lock(library, wait) as held:
+        if not held:
+            return None
         if library.exists() and meta_path.exists():
             meta = json.loads(meta_path.read_text())
             # The runtime copy it names lives outside the entry; rebuild if gone.
@@ -502,17 +513,19 @@ def compile_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
 
 # Module builds one request runs side by side. Each build is a child process
 # that opens a CUDA context on the rank's GPU while the model loads, so the
-# count bounds that transient memory.
+# count bounds that transient memory. Each rank's sidecar has its own count.
 CUTE_PREPARE_JOBS = 4
 
 
 def prepare_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
                      kernel_root: Path) -> dict:
-    """Build the modules of several entries at once: a layer names every
-    module it will ask for, and the missing ones compile side by side, at
-    most CUTE_PREPARE_JOBS at a time, instead of one after another. Entries
-    that resolve to one module build it once: here they are one job, and
-    across sidecars the entry lock serializes them (cache_entry_lock)."""
+    """Builds the missing modules of several entries, at most
+    CUTE_PREPARE_JOBS at a time. Entries of one module are one job.
+
+    Every rank's sidecar is asked for the same modules in the same order. A
+    module another sidecar is building is skipped and read once that build
+    is done, so the ranks build different modules at the same moment and
+    each module is built once (cache_entry_lock)."""
     entries = request["entries"]
     start = time.monotonic()
     modules = {}
@@ -523,9 +536,16 @@ def prepare_cute_dsl(request: dict, cache_dir: Path, sglang_root: Path,
             modules.setdefault(module["library"], (entry_request, module))
     replies = []
     if modules:
-        with ThreadPoolExecutor(max_workers=min(len(modules), CUTE_PREPARE_JOBS)) as pool:
-            replies = list(pool.map(lambda job: build_cute_dsl(job[0], job[1], sglang_root),
-                                    modules.values()))
+        jobs = list(modules.values())
+
+        def build(job, wait):
+            return build_cute_dsl(job[0], job[1], sglang_root, wait)
+
+        with ThreadPoolExecutor(max_workers=min(len(jobs), CUTE_PREPARE_JOBS)) as pool:
+            first = list(pool.map(lambda job: build(job, False), jobs))
+            held_elsewhere = [job for job, reply in zip(jobs, first) if reply is None]
+            replies = [reply for reply in first if reply is not None]
+            replies += pool.map(lambda job: build(job, True), held_elsewhere)
     return dict(kernel=f"{len(modules)} CuTe DSL modules of {len(entries)} entries",
                 cached=all(reply["cached"] for reply in replies),
                 seconds=time.monotonic() - start)
