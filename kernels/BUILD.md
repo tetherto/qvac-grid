@@ -464,9 +464,9 @@ fused MoE, sampling and communication runtime recipes. FlashMLA needs nvcc
 ([build guide](../docs/BUILD.md)). The CuTe DSL MXFP8 linears and the
 TRT-LLM MXFP4 experts compile at run time; `tuning.json` carries B300
 autotune winners for both, recorded with FlashInfer 0.7.4 at the build's
-SGLang commit (see the table's `provenance`). The expert winners are those
-of MXFP4 experts; a checkpoint with NVFP4 experts runs its experts with the
-kernel's default config. No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
+SGLang commit (see the table's `provenance`). It also carries the expert
+winners of a checkpoint with NVFP4 experts, recorded in that checkpoint's
+own reference run. No Hopper Marlin, FA3 or H100 tuning records are copied. The DSpark,
 mHC and low-ratio stream policies carry SM100's row limits: the side streams
 run at every decode and verify row count, and the DSpark draft captures its
 separate QKV stream up to 128 rows.
@@ -482,8 +482,8 @@ set, policies and data, except for what depends on the world size: the
 fused MoE and attention post collectives
 (`moe_finalize_all_reduce_mhc_post_8_*`) and `custom_all_reduce_bf16_t_8_true`,
 `kernel_dispatch.json` preferring the custom all-reduce at world size 8, and
-a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes), which also
-holds the expert winners of a checkpoint with NVFP4 experts. The NVLink
+a `tuning.json` recorded at TP8 (per-rank GEMM and MoE shapes, for both
+expert formats). The NVLink
 vocabulary gather has a world-size 8 push module; at eight ranks it needs
 multicast and, without it, uses NCCL. Both packages can share one artifact
 root: startup takes the one whose records serve the launch's TP size.

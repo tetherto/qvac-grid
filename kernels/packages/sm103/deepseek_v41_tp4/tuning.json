@@ -6,7 +6,7 @@
   "evidence": "b300-host:<work>/sm103/runs",
   "flashinfer_autotune": {
    "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
-   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. DeepSeek V4.1 Flash, TP4 with DSpark and chunked prefill 8192 (the B300 TP4 catalog layout): TRT-LLM MXFP4 MoE and CuTe DSL MXFP8 GEMM winners. The first two caches are the target and draft models' and have no shape in common. The last source tuned the CuTe DSL MXFP8 GEMMs at M 16384, which 8192-token chunks do not reach but a launch with larger chunks does: FlashInfer's mm_mxfp8 (backend cute-dsl, bf16 output, operands from mxfp8_quantize with swizzled scales) under autotune for the seven rank-local shapes that have that bucket in the earlier table.",
+   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. DeepSeek V4.1 Flash, TP4 with DSpark and chunked prefill 8192 (the B300 TP4 catalog layout): TRT-LLM MXFP4 MoE and CuTe DSL MXFP8 GEMM winners. The first two caches are the target and draft models' and have no shape in common. The last source tuned the CuTe DSL MXFP8 GEMMs at M 16384, which 8192-token chunks do not reach but a launch with larger chunks does: FlashInfer's mm_mxfp8 (backend cute-dsl, bf16 output, operands from mxfp8_quantize with swizzled scales) under autotune for the seven rank-local shapes that have that bucket in the earlier table. A checkpoint with NVFP4 experts was recorded the same way in its own reference server, TP4 with DSpark and chunked prefill 8192; every rank's cache was identical to rank 0's. The first start tuned the target model and ran out of memory at CUDA graph capture; a restart from the saved cache with static memory fraction 0.8 left that cache unchanged, tuned the draft model and served the probe and the requests. tools/aot/clone_autotune_package.py --add-moe-formats added the NVFP4 MoE rows of the target cache listed under added_moe_sources (the table's _source.added_moe records it). That checkpoint's DSpark draft has MXFP4 experts, and its other shapes keep the winners above.",
    "sources": [
     {
      "file": "dsv41-tp4/autotune/1b56489fcb968eb2-rank_tp0_pp0_dp0.json",
@@ -19,6 +19,12 @@
     {
      "file": "dsv41-mxfp8-tp4/cache.json",
      "sha256": "e8a8a673cc027240d2808bd5366dcf86de518b897547484567537510b80c0e6d"
+    }
+   ],
+   "added_moe_sources": [
+    {
+     "file": "dsv41-nvfp4-tp4/sglang-cache/flashinfer/autotune/0.7.4/sm103/2aaf9182a43e685b/rank_tp0_pp0_dp0.json",
+     "sha256": "d23e970a19f91a11bb20d176db5c019cd6a91c2b5c12eb7e49b047a41196f835"
     }
    ]
   }
@@ -35,7 +41,18 @@
     "gpu": "NVIDIA B300 SXM6 AC"
    },
    "_source": {
-    "flashinfer_cache_sha256": "d1310b30918976a995bbfce4a1bff8c8a54495b42ce78802f363d915155ed213"
+    "flashinfer_cache_sha256": "d1310b30918976a995bbfce4a1bff8c8a54495b42ce78802f363d915155ed213",
+    "added_moe": [
+     {
+      "flashinfer_cache_sha256": "d23e970a19f91a11bb20d176db5c019cd6a91c2b5c12eb7e49b047a41196f835",
+      "formats": [
+       [
+        "17826818",
+        "17826818"
+       ]
+      ]
+     }
+    ]
    },
    "flashinfer": [
     {
@@ -4652,6 +4669,518 @@
       "5120",
       "5120",
       "640",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      29
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      36
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 4,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      282
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 8,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      42
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 16,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      7
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 32,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      11
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 64,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      322
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 128,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      49
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      220
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      16,
+      219
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      42
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1024,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      202
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1280,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      32,
+      346
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1536,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      53
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      69
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
+     "hidden_size": 5120,
+     "intermediate_size": 576,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      64,
+      22
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "576",
       "3",
       "True",
       "0",
