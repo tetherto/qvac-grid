@@ -1243,14 +1243,14 @@
     {
       "name": "serving",
       "file": "serving.json",
-      "sha256": "85b8267b9a8bd5c36dd8d23c2c81fb52fd3936dfd6254aaf64e40ac9770aeac1",
-      "bytes": 1241
+      "sha256": "ecffcef6d4907eabc6d00b308b1aba784a4e9caa54082200e0218758f28f48a5",
+      "bytes": 1243
     },
     {
       "name": "tuning",
       "file": "tuning.json",
-      "sha256": "35bdfaf8de670377f050dc5ce7242a9e92f59abd3e51a9412fba68f1ecd03be7",
-      "bytes": 25032
+      "sha256": "b7a167a35bca46268a23060af0aaa3570776a8afcd0baf291d34736308c40bf9",
+      "bytes": 27406
     },
     {
       "name": "triton_call_abis",
