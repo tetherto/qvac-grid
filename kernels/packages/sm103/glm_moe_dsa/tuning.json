@@ -6,19 +6,19 @@
   "evidence": "b300-host:<work>/sm103/runs",
   "flashinfer_autotune": {
    "upstream_sglang_commit": "999a6fa3dc7cb4f9e10d7be8fab9ce5853ae2d4d",
-   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. GLM-5.3: block FP8 at TP8, block FP8 with attention DP8 + EP8, and NVFP4 experts with attention DP8 + EP8 (no speculative decoding). The buckets are the ones upstream tunes at this commit: FP8 with 256 experts (TP8) to M 2048, FP8 and FP4 with 32 local experts (EP8) to 16384. The FP8 EP8 bucket 768 chose the fallback tactic and has no row. Shapes above these buckets use the default tactic, as upstream does.",
+   "description": "Recorded at the build's SGLang commit with FlashInfer 0.7.4 on a B300 node (Confidential Computing on; FlashInfer times the MoE and MXFP8 candidates inside CUDA graphs). Upstream reference servers ran with FlashInfer autotuning through startup, an 8-prompt greedy probe and 32 requests at concurrency 16; every rank's cache was identical to rank 0's. The rank-0 caches listed under sources were merged in that order, first wins per shape: the winning runner's name is not part of the comparison, so a later re-tune of a shape is dropped (the table's _source records the merged cache). tools/aot/clone_autotune_package.py imported the merged cache into the prepared template; its rows keep only the package's runners and MoE operations. GLM-5.3: block FP8 at TP8, block FP8 with attention DP8 + EP8, and NVFP4 experts with attention DP8 + EP8 (no speculative decoding). The buckets are the ones upstream tunes at this commit: FP8 with 256 experts (TP8) to M 2048, FP8 and FP4 with 32 local experts (EP8) to 16384. Two buckets chose the fallback tactic and have no row: NVFP4 EP8 at M 1280 and FP8 TP8 at M 32. Shapes above these buckets use the default tactic, as upstream does.",
    "sources": [
     {
      "file": "glm53-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/e1611c658513bea1/rank_tp0_pp0_dp0.json",
-     "sha256": "48f4d88f7f7e7bbb6fde70c8f8b345a7036c9ff4019c4a0b2aba33f859d46e6c"
+     "sha256": "ad903215f358c497288fd252a9402efa34e20a3eb6393ba308326f3c33d99bcd"
     },
     {
      "file": "glm53-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/111239700e16bd57/rank_tp0_pp0_dp0.json",
-     "sha256": "3c123675e8d9ef99d706a9283ddadde0c66cb3c77a8a914c5ebd2527f0777f47"
+     "sha256": "ca885e996c44cbfd053a530dfab3f122b6717009f83ac8294f4e4a09ec29bab0"
     },
     {
      "file": "glm53-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/5732a9a49e2d312c/rank_tp0_pp0_dp0.json",
-     "sha256": "3cffd869666326a6faa1d7e0e43c828af06dce6868e9550aa0d7dedc61b65e19"
+     "sha256": "d19fa92b5fb01e058ae49561d08a33e2acf9cdde240bdc25f34afee187763a7c"
     }
    ]
   }
@@ -27,15 +27,15 @@
   {
    "_metadata": {
     "flashinfer_version": "0.7.4",
-    "cuda_version": "13.0",
-    "cublas_version": "13.1.1",
+    "cuda_version": "13.2",
+    "cublas_version": "13.4.1",
     "cudnn_version": "92400",
     "cudnn_frontend_version": "1.32.1",
-    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:0f4e32753c3712c2fdc56593bc859d4000253ff42d770ea6aabeed97a9432f46;nvidia-cutlass-dsl-libs-base==4.8.0:2b61aa3eb0bbe28c6ff12ab425f8519c66e2c952afee9358bd7e589e2bc664e3;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu130:d243cfda1c52e86b9e90b6e0d78e81ca5523b140feb4b3a19ce6148421587e7e",
+    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:825dad01c3b2a57ec6b8cb0f0746fb84806cd011e5c4dd0cae3d7f9facb0f8e3;nvidia-cutlass-dsl-libs-base==4.8.0:268f4374ce2d44816ae0edcf59ba19f447a43caedcb2b0db529f4bd1f9cf949b;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu132:fc97cef035456ed66ff606e0587dd19c04484b1e2ba475abaee158f1a1534c7a",
     "gpu": "NVIDIA B300 SXM6 AC"
    },
    "_source": {
-    "flashinfer_cache_sha256": "a332a70f68b7c70253f77201ed6b33e042e34fa94c1f31bd723156eac47473ef"
+    "flashinfer_cache_sha256": "e412084a32608654d4ee735a375380b1778223a540f289e399e7c73994ca70f8"
    },
    "flashinfer": [],
    "triton": [],
@@ -50,8 +50,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      0
+      16,
+      96
      ],
      "extras": [
       "Module",
@@ -83,7 +83,7 @@
      "output_width": 6144,
      "tactic": [
       32,
-      64
+      218
      ],
      "extras": [
       "Module",
@@ -114,8 +114,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      69
+      32,
+      251
      ],
      "extras": [
       "Module",
@@ -146,8 +146,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      173
+      32,
+      159
      ],
      "extras": [
       "Module",
@@ -179,7 +179,7 @@
      "output_width": 6144,
      "tactic": [
       32,
-      114
+      58
      ],
      "extras": [
       "Module",
@@ -210,8 +210,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      26
+      16,
+      173
      ],
      "extras": [
       "Module",
@@ -242,8 +242,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      64,
-      60
+      8,
+      189
      ],
      "extras": [
       "Module",
@@ -275,7 +275,7 @@
      "output_width": 6144,
      "tactic": [
       8,
-      317
+      351
      ],
      "extras": [
       "Module",
@@ -306,8 +306,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      32,
-      128
+      16,
+      208
      ],
      "extras": [
       "Module",
@@ -339,7 +339,7 @@
      "output_width": 6144,
      "tactic": [
       32,
-      116
+      360
      ],
      "extras": [
       "Module",
@@ -370,8 +370,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      64,
-      52
+      32,
+      89
      ],
      "extras": [
       "Module",
@@ -402,40 +402,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      32,
-      236
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "32",
-      "256",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "6144",
-      "6144",
-      "2048",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1280,
-     "hidden_size": 6144,
-     "intermediate_size": 2048,
-     "num_experts": 256,
-     "num_local_experts": 32,
-     "top_k": 8,
-     "output_width": 6144,
-     "tactic": [
       128,
-      55
+      45
      ],
      "extras": [
       "Module",
@@ -467,7 +435,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      55
+      93
      ],
      "extras": [
       "Module",
@@ -498,8 +466,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      64,
-      68
+      256,
+      7
      ],
      "extras": [
       "Module",
@@ -531,7 +499,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      30
+      63
      ],
      "extras": [
       "Module",
@@ -563,7 +531,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      59
+      91
      ],
      "extras": [
       "Module",
@@ -594,8 +562,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      128,
-      49
+      256,
+      4
      ],
      "extras": [
       "Module",
@@ -627,7 +595,7 @@
      "output_width": 6144,
      "tactic": [
       256,
-      6
+      4
      ],
      "extras": [
       "Module",
@@ -659,7 +627,7 @@
      "output_width": 6144,
      "tactic": [
       256,
-      6
+      4
      ],
      "extras": [
       "Module",
@@ -754,8 +722,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      10
+      32,
+      12
      ],
      "extras": [
       "Module",
@@ -786,8 +754,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      2
+      16,
+      10
      ],
      "extras": [
       "Module",
@@ -851,7 +819,7 @@
      "output_width": 6144,
      "tactic": [
       16,
-      11
+      12
      ],
      "extras": [
       "Module",
@@ -882,40 +850,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      0
-     ],
-     "extras": [
-      "Module",
-      "8",
-      "256",
-      "256",
-      "0",
-      "1050629",
-      "1050629",
-      "1",
-      "6144",
-      "6144",
-      "256",
-      "3",
-      "False",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp8_block_scale_moe",
-     "m_bucket": 32,
-     "hidden_size": 6144,
-     "intermediate_size": 256,
-     "num_experts": 256,
-     "num_local_experts": 256,
-     "top_k": 8,
-     "output_width": 6144,
-     "tactic": [
       32,
-      3
+      2
      ],
      "extras": [
       "Module",
@@ -946,7 +882,7 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
+      8,
       7
      ],
      "extras": [
@@ -978,8 +914,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      11
+      8,
+      1
      ],
      "extras": [
       "Module",
@@ -1043,7 +979,7 @@
      "output_width": 6144,
      "tactic": [
       64,
-      13
+      1
      ],
      "extras": [
       "Module",
@@ -1075,7 +1011,7 @@
      "output_width": 6144,
      "tactic": [
       64,
-      7
+      5
      ],
      "extras": [
       "Module",
@@ -1170,8 +1106,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      64,
-      1
+      128,
+      7
      ],
      "extras": [
       "Module",
@@ -1203,7 +1139,7 @@
      "output_width": 6144,
      "tactic": [
       64,
-      5
+      7
      ],
      "extras": [
       "Module",
@@ -1266,8 +1202,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      8,
-      3
+      16,
+      11
      ],
      "extras": [
       "Module",
@@ -1299,7 +1235,7 @@
      "output_width": 6144,
      "tactic": [
       32,
-      15
+      6
      ],
      "extras": [
       "Module",
@@ -1331,7 +1267,7 @@
      "output_width": 6144,
      "tactic": [
       16,
-      7
+      5
      ],
      "extras": [
       "Module",
@@ -1362,8 +1298,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      15
+      32,
+      14
      ],
      "extras": [
       "Module",
@@ -1427,7 +1363,7 @@
      "output_width": 6144,
      "tactic": [
       16,
-      7
+      10
      ],
      "extras": [
       "Module",
@@ -1458,8 +1394,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      12
+      32,
+      8
      ],
      "extras": [
       "Module",
@@ -1490,8 +1426,8 @@
      "top_k": 8,
      "output_width": 6144,
      "tactic": [
-      16,
-      15
+      64,
+      10
      ],
      "extras": [
       "Module",
@@ -1578,6 +1514,38 @@
     },
     {
      "op": "flashinfer::trtllm_fp8_block_scale_moe",
+     "m_bucket": 768,
+     "hidden_size": 6144,
+     "intermediate_size": 2048,
+     "num_experts": 256,
+     "num_local_experts": 32,
+     "top_k": 8,
+     "output_width": 6144,
+     "tactic": [
+      128,
+      13
+     ],
+     "extras": [
+      "Module",
+      "8",
+      "32",
+      "256",
+      "0",
+      "1050629",
+      "1050629",
+      "1",
+      "6144",
+      "6144",
+      "2048",
+      "3",
+      "False",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp8_block_scale_moe",
      "m_bucket": 1024,
      "hidden_size": 6144,
      "intermediate_size": 2048,
@@ -1619,7 +1587,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      13
+      5
      ],
      "extras": [
       "Module",
@@ -1651,7 +1619,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      5
+      13
      ],
      "extras": [
       "Module",
@@ -1779,7 +1747,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      7
+      5
      ],
      "extras": [
       "Module",
@@ -1811,7 +1779,7 @@
      "output_width": 6144,
      "tactic": [
       128,
-      7
+      5
      ],
      "extras": [
       "Module",
