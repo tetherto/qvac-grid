@@ -10,41 +10,41 @@
    "sources": [
     {
      "file": "dsv41-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/54bf03a0eecc9cb9/rank_tp0_pp0_dp0.json",
-     "sha256": "a5b126874d33764424c05c02477ab90ff52e2c2c45df217745a3453b4c77bf2d"
+     "sha256": "dded04468a64facd85d6c2caea5652d90fb7276f735b3c64aa4e6956a715fba8"
     },
     {
      "file": "dsv41-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/ba495fb20d948957/rank_tp0_pp0_dp0.json",
-     "sha256": "e69a9ad85af2c53e98d18af67f8c4fcc2848115bf4673e30b078e49bf4a9ad09"
+     "sha256": "0f2fb480d3b1e6d781d6d5d8ebec24a876bbe5e0b616b45f8610a21409c02be3"
     },
     {
      "file": "dsv41-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/e9151898e64ead13/rank_tp0_pp0_dp0.json",
-     "sha256": "f98b9d1c85ab90b52ea450cec61474543765df5415f101cdd9ab65ee6fd082a3"
+     "sha256": "d1db3cf30636d9633bd15d1bba8060ee9d9cdaa6c0b9cf5d2487146f62b87bf8"
     },
     {
      "file": "dsv41-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/15c3186bdfadfa92/rank_tp0_pp0_dp0.json",
-     "sha256": "0f516c54f666aa71358114216e7f5bd68faaf50095da29c7df4393b7fee426f9"
+     "sha256": "9e91b4d8e3989751cd428d41094a056cd11d5c92a556663c3bd17771776022e1"
     },
     {
      "file": "dsv41-mxfp8-dp/cache.json",
-     "sha256": "7786fe027d6e90ee70d457a9c9cfa4194d01eed776e415de823f5cbff9c9de31"
+     "sha256": "86cf1aa9e83ee7a34840aa2da0b7666805a09f0abceda377a2c2082dad975900"
     }
    ],
    "added_moe_sources": [
     {
-     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/546d77faa6385beb/rank_tp0_pp0_dp0.json",
-     "sha256": "bd2bc423e60eb403f049deb3bc8fd635201db843016b9fdc7b7c67e085f450ef"
+     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/1863dc971a17a9cb/rank_tp0_pp0_dp0.json",
+     "sha256": "8fbfdaa56a2f821197d06d230aa9c3ec3147c891c86b2021f51e09ff18de3170"
     },
     {
-     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/bf01d3d4a84a05a2/rank_tp0_pp0_dp0.json",
-     "sha256": "c5a66f765ad3eb0966b5561e58776c02136c7f6f0b45257cea43f68cce35bfd6"
+     "file": "dsv41-nvfp4-dp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/78bd4c1e250069e6/rank_tp0_pp0_dp0.json",
+     "sha256": "eef3c53e32d712b0f4affeab5d8a76722d029d577c79887b3ce38028bac7e5d9"
     },
     {
-     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/a93e6e9572b3fcef/rank_tp0_pp0_dp0.json",
-     "sha256": "c57fda1573b005dea9dce37179f44884f493048078164720892a7aef77a95bdf"
+     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/445d0350d3a88baa/rank_tp0_pp0_dp0.json",
+     "sha256": "eef84ec4646546427fe3fc1dfe9da1dd00568e97a9cca16146f811a0f4b41f88"
     },
     {
-     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/a169cc42fe8796cb/rank_tp0_pp0_dp0.json",
-     "sha256": "219c44aee3fc9208b544b7f3751cb187863da7e89dbcefb3b002fb4fe8158df1"
+     "file": "dsv41-nvfp4-tp8/sglang-cache/flashinfer/autotune/0.7.4/sm103/e51c8ab255d71152/rank_tp0_pp0_dp0.json",
+     "sha256": "f69f724f3fb7e1c738b91f59e84fe0a0dbc15806218314bb9a3c70b9f6403436"
     }
    ]
   }
@@ -53,18 +53,18 @@
   {
    "_metadata": {
     "flashinfer_version": "0.7.4",
-    "cuda_version": "13.0",
-    "cublas_version": "13.1.1",
+    "cuda_version": "13.2",
+    "cublas_version": "13.4.1",
     "cudnn_version": "92400",
     "cudnn_frontend_version": "1.32.1",
-    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:0f4e32753c3712c2fdc56593bc859d4000253ff42d770ea6aabeed97a9432f46;nvidia-cutlass-dsl-libs-base==4.8.0:2b61aa3eb0bbe28c6ff12ab425f8519c66e2c952afee9358bd7e589e2bc664e3;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu130:d243cfda1c52e86b9e90b6e0d78e81ca5523b140feb4b3a19ce6148421587e7e",
+    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:825dad01c3b2a57ec6b8cb0f0746fb84806cd011e5c4dd0cae3d7f9facb0f8e3;nvidia-cutlass-dsl-libs-base==4.8.0:268f4374ce2d44816ae0edcf59ba19f447a43caedcb2b0db529f4bd1f9cf949b;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu132:fc97cef035456ed66ff606e0587dd19c04484b1e2ba475abaee158f1a1534c7a",
     "gpu": "NVIDIA B300 SXM6 AC"
    },
    "_source": {
-    "flashinfer_cache_sha256": "b5899662635250255ed76a9f0dba6716bc8682f1d547123349421ce33b2e3d56",
+    "flashinfer_cache_sha256": "12b180f099cdc53678f2f9d3914783c3a7a940b3362c087a9fbb20b276dfa80a",
     "added_moe": [
      {
-      "flashinfer_cache_sha256": "12ebaf17db222e97afadaa135d8dcd3a4a0d6935e5da1f0918c65a6cbdfd4cde",
+      "flashinfer_cache_sha256": "57e4b3dd129933d8a2c0c37c97257706dfcb63f97d6d47460f0ab0a011aacaa4",
       "formats": [
        [
         "17826818",
@@ -77,1467 +77,9 @@
    "flashinfer": [
     {
      "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 1,
      "n": 576,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      256,
-      16,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 2,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      512,
-      4,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 4,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      256,
-      16,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 8,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      512,
-      8,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 16,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       2,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 32,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 64,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       1,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 128,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       2,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 256,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       4,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 512,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       2,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 768,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1024,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1280,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       2
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1536,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       2,
-       1
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1792,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2048,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2560,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       2,
-       1
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3072,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 4096,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 8192,
-     "n": 576,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       2,
-       1
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 1,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      512,
-      4,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 2,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      256,
-      16,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 4,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      256,
-      16,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 8,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      512,
-      4,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 16,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 32,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       1,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 64,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       2,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 128,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       4,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 256,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       4,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 512,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       4,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 768,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       64
-      ],
-      [
-       1,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1024,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1280,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       1,
-       2
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1536,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1792,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       2,
-       2
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2048,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2560,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       2,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3072,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 4096,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       2,
-       4
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 8192,
-     "n": 1792,
-     "k": 5120,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       1,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 1,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      16,
-      8,
-      256,
-      5,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 2,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      16,
-      8,
-      256,
-      5,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 4,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      16,
-      8,
-      256,
-      5,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 8,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      32,
-      8,
-      256,
-      4,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 16,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       2,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 32,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       2,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 64,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       128
-      ],
-      [
-       4,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 128,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 256,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       2,
-       2
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 512,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 768,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       2,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1024,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       2,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1280,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       128
-      ],
-      [
-       2,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1536,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 1792,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       64
-      ],
-      [
-       2,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2048,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2560,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3072,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       1,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 4096,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       4,
-       1
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 8192,
-     "n": 4096,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
-       4,
-       4
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 1,
-     "n": 4608,
-     "k": 5120,
-     "tactic": [
-      16,
-      8,
-      256,
-      8,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2,
-     "n": 4608,
      "k": 5120,
      "tactic": [
       [
@@ -1560,14 +102,14 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 4,
-     "n": 4608,
+     "m_bucket": 2,
+     "n": 576,
      "k": 5120,
      "tactic": [
       16,
       8,
       256,
-      8,
+      16,
       2
      ],
      "extras": [
@@ -1578,14 +120,14 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 8,
-     "n": 4608,
+     "m_bucket": 4,
+     "n": 576,
      "k": 5120,
      "tactic": [
-      32,
+      16,
       8,
       512,
-      2,
+      8,
       2
      ],
      "extras": [
@@ -1595,14 +137,98 @@
     },
     {
      "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 8,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      256,
+      16,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
      "m_bucket": 16,
-     "n": 4608,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      16,
+      16,
+      256,
+      4,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 32,
+     "n": 576,
      "k": 5120,
      "tactic": [
       [
        128,
        256
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 64,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       1
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 128,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
       ],
       [
        4,
@@ -1620,13 +246,301 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 32,
-     "n": 4608,
+     "m_bucket": 256,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       4,
+       1
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 512,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       2,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 768,
+     "n": 576,
      "k": 5120,
      "tactic": [
       [
        128,
        256
+      ],
+      [
+       2,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1024,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       2,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1280,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       1,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1536,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       192
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1792,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2048,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2560,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3072,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3584,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 4096,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 8192,
+     "n": 576,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       64
       ],
       [
        4,
@@ -1643,13 +557,115 @@
     },
     {
      "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 1,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      256,
+      16,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 2,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      256,
+      16,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 4,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      512,
+      8,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 64,
-     "n": 4608,
+     "m_bucket": 8,
+     "n": 1792,
      "k": 5120,
      "tactic": [
       [
        128,
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 16,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       2,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 32,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
        64
       ],
       [
@@ -1668,8 +684,56 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 64,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 128,
-     "n": 4608,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       1,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 256,
+     "n": 1792,
      "k": 5120,
      "tactic": [
       [
@@ -1678,6 +742,126 @@
       ],
       [
        4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 512,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 768,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       2,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1024,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       4
+      ],
+      true,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1280,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       192
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1536,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       2,
        1
       ],
       true,
@@ -1692,8 +876,128 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 256,
-     "n": 4608,
+     "m_bucket": 1792,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2048,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       192
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2560,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       192
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3072,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3584,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 4096,
+     "n": 1792,
      "k": 5120,
      "tactic": [
       [
@@ -1716,13 +1020,595 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 8192,
+     "n": 1792,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       4,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 1,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      32,
+      8,
+      256,
+      5,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 2,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      32,
+      8,
+      256,
+      4,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 4,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      32,
+      8,
+      256,
+      4,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 8,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      32,
+      8,
+      256,
+      4,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 16,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       2,
+       1
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 32,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       4,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 64,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       2,
+       1
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 128,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       64
+      ],
+      [
+       1,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 256,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 512,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 768,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       4,
+       2
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1024,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1280,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       2,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1536,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 1792,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2048,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       2,
+       4
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2560,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       1,
+       2
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3072,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       2,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3584,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       192
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 4096,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 8192,
+     "n": 4096,
+     "k": 1280,
+     "tactic": [
+      [
+       256,
+       256
+      ],
+      [
+       4,
+       4
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 1,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      256,
+      8,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 2,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      512,
+      4,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 4,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      16,
+      8,
+      512,
+      4,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 8,
      "n": 4608,
      "k": 5120,
      "tactic": [
       [
        128,
-       64
+       8
+      ],
+      [
+       1,
+       1
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 16,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
       ],
       [
        4,
@@ -1740,7 +1626,79 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 768,
+     "m_bucket": 32,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       8
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 64,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       256,
+       128
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 128,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       192
+      ],
+      [
+       4,
+       1
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 256,
      "n": 4608,
      "k": 5120,
      "tactic": [
@@ -1751,6 +1709,54 @@
       [
        1,
        1
+      ],
+      false,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 512,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 768,
+     "n": 4608,
+     "k": 5120,
+     "tactic": [
+      [
+       128,
+       256
+      ],
+      [
+       4,
+       2
       ],
       true,
       false,
@@ -1769,15 +1775,15 @@
      "k": 5120,
      "tactic": [
       [
-       256,
-       128
+       128,
+       256
       ],
       [
-       4,
-       4
+       2,
+       2
       ],
-      true,
       false,
+      true,
       1
      ],
      "extras": [
@@ -1797,10 +1803,10 @@
        256
       ],
       [
-       1,
-       2
+       2,
+       1
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -1821,11 +1827,11 @@
        256
       ],
       [
-       2,
+       4,
        4
       ],
       true,
-      true,
+      false,
       1
      ],
      "extras": [
@@ -1842,14 +1848,14 @@
      "tactic": [
       [
        256,
-       64
+       256
       ],
       [
-       2,
+       4,
        1
       ],
       false,
-      false,
+      true,
       1
      ],
      "extras": [
@@ -1869,11 +1875,11 @@
        256
       ],
       [
-       2,
+       4,
        4
       ],
-      true,
-      true,
+      false,
+      false,
       1
      ],
      "extras": [
@@ -1890,13 +1896,13 @@
      "tactic": [
       [
        256,
-       192
+       128
       ],
       [
        2,
-       4
+       1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -1913,14 +1919,14 @@
      "k": 5120,
      "tactic": [
       [
-       256,
-       256
+       128,
+       128
       ],
       [
-       4,
-       4
+       1,
+       1
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -1937,14 +1943,14 @@
      "k": 5120,
      "tactic": [
       [
-       128,
-       256
+       256,
+       64
       ],
       [
        2,
        2
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -1961,12 +1967,12 @@
      "k": 5120,
      "tactic": [
       [
-       128,
-       64
+       256,
+       192
       ],
       [
-       2,
-       4
+       4,
+       1
       ],
       false,
       false,
@@ -1986,11 +1992,11 @@
      "tactic": [
       [
        128,
-       256
+       192
       ],
       [
-       1,
-       2
+       4,
+       1
       ],
       false,
       false,
@@ -2009,14 +2015,14 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       64
+       128,
+       128
       ],
       [
-       4,
-       2
+       2,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2033,14 +2039,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       256
+       256,
+       192
       ],
       [
-       1,
-       2
+       4,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2058,14 +2064,14 @@
      "tactic": [
       [
        128,
-       256
+       64
       ],
       [
-       4,
-       4
+       2,
+       1
       ],
-      false,
       true,
+      false,
       1
      ],
      "extras": [
@@ -2082,11 +2088,11 @@
      "tactic": [
       [
        128,
-       192
+       128
       ],
       [
        4,
-       2
+       4
       ],
       true,
       false,
@@ -2105,14 +2111,14 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       256
+       128,
+       64
       ],
       [
        2,
-       1
+       2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2129,14 +2135,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       192
+       256,
+       128
       ],
       [
-       4,
-       4
+       2,
+       1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2153,14 +2159,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       192
+       256,
+       256
       ],
       [
-       1,
+       4,
        2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2182,9 +2188,9 @@
       ],
       [
        4,
-       1
+       2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2202,11 +2208,11 @@
      "tactic": [
       [
        128,
-       128
+       192
       ],
       [
-       2,
-       1
+       1,
+       4
       ],
       true,
       false,
@@ -2226,13 +2232,13 @@
      "tactic": [
       [
        128,
-       128
+       256
       ],
       [
-       2,
+       1,
        2
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2249,15 +2255,15 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       64
+       128,
+       256
       ],
       [
-       4,
-       2
+       1,
+       1
       ],
-      false,
-      false,
+      true,
+      true,
       1
      ],
      "extras": [
@@ -2274,14 +2280,14 @@
      "tactic": [
       [
        256,
-       192
+       256
       ],
       [
        4,
-       2
+       4
       ],
-      true,
       false,
+      true,
       1
      ],
      "extras": [
@@ -2297,14 +2303,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       64
+       256,
+       256
       ],
       [
-       4,
+       2,
        1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2321,12 +2327,12 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       128
+       128,
+       192
       ],
       [
-       2,
-       4
+       1,
+       2
       ],
       true,
       false,
@@ -2345,7 +2351,7 @@
      "k": 288,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
@@ -2369,14 +2375,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       64
+       256,
+       128
       ],
       [
-       4,
-       2
+       2,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2393,14 +2399,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       192
+       256,
+       128
       ],
       [
-       2,
-       4
+       4,
+       1
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2417,14 +2423,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       64
+       256,
+       192
       ],
       [
-       1,
+       2,
        2
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2441,12 +2447,12 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       64
+       128,
+       256
       ],
       [
-       4,
-       4
+       1,
+       1
       ],
       false,
       false,
@@ -2465,14 +2471,14 @@
      "k": 288,
      "tactic": [
       [
-       256,
-       256
+       128,
+       128
       ],
       [
-       2,
+       4,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2489,14 +2495,14 @@
      "k": 288,
      "tactic": [
       [
-       128,
-       128
+       256,
+       256
       ],
       [
        4,
-       2
+       1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2531,22 +2537,16 @@
     },
     {
      "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
      "m_bucket": 2,
      "n": 5120,
      "k": 1024,
      "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      1
+      32,
+      8,
+      256,
+      4,
+      2
      ],
      "extras": [
       "torch.bfloat16",
@@ -2560,11 +2560,11 @@
      "n": 5120,
      "k": 1024,
      "tactic": [
-      32,
+      16,
       8,
       256,
       4,
-      1
+      2
      ],
      "extras": [
       "torch.bfloat16",
@@ -2582,7 +2582,7 @@
       8,
       256,
       4,
-      2
+      1
      ],
      "extras": [
       "torch.bfloat16",
@@ -2591,22 +2591,16 @@
     },
     {
      "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
      "m_bucket": 16,
      "n": 5120,
      "k": 1024,
      "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       4,
-       2
-      ],
-      false,
-      false,
-      1
+      16,
+      8,
+      256,
+      4,
+      2
      ],
      "extras": [
       "torch.bfloat16",
@@ -2621,14 +2615,14 @@
      "k": 1024,
      "tactic": [
       [
-       256,
-       256
+       128,
+       192
       ],
       [
-       4,
+       1,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2650,7 +2644,7 @@
       ],
       [
        2,
-       1
+       4
       ],
       false,
       false,
@@ -2670,14 +2664,14 @@
      "tactic": [
       [
        256,
-       192
+       256
       ],
       [
-       2,
-       2
+       4,
+       4
       ],
       false,
-      false,
+      true,
       1
      ],
      "extras": [
@@ -2693,14 +2687,14 @@
      "k": 1024,
      "tactic": [
       [
-       256,
-       128
+       128,
+       256
       ],
       [
-       2,
-       4
+       4,
+       2
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2718,13 +2712,13 @@
      "tactic": [
       [
        128,
-       192
+       64
       ],
       [
        4,
-       2
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2742,13 +2736,13 @@
      "tactic": [
       [
        128,
-       128
+       256
       ],
       [
-       1,
+       4,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2766,11 +2760,11 @@
      "tactic": [
       [
        128,
-       64
+       256
       ],
       [
-       1,
-       1
+       4,
+       4
       ],
       false,
       false,
@@ -2789,14 +2783,14 @@
      "k": 1024,
      "tactic": [
       [
-       256,
-       192
+       128,
+       128
       ],
       [
        4,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2813,11 +2807,11 @@
      "k": 1024,
      "tactic": [
       [
-       256,
+       128,
        128
       ],
       [
-       2,
+       4,
        2
       ],
       false,
@@ -2837,14 +2831,14 @@
      "k": 1024,
      "tactic": [
       [
-       128,
-       192
+       256,
+       256
       ],
       [
-       2,
-       1
+       4,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -2862,11 +2856,11 @@
      "tactic": [
       [
        128,
-       128
+       192
       ],
       [
        1,
-       4
+       2
       ],
       false,
       false,
@@ -2885,14 +2879,14 @@
      "k": 1024,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
-       1,
+       4,
        2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2909,14 +2903,14 @@
      "k": 1024,
      "tactic": [
       [
-       256,
-       64
+       128,
+       256
       ],
       [
        2,
        1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -2933,12 +2927,12 @@
      "k": 1024,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
        4,
-       1
+       4
       ],
       true,
       false,
@@ -2957,7 +2951,7 @@
      "k": 1024,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
@@ -3019,48 +3013,6 @@
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8WarpSplitKRunner",
      "m_bucket": 2,
-     "n": 5120,
-     "k": 2304,
-     "tactic": [
-      32,
-      8,
-      256,
-      4,
-      2
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 4,
-     "n": 5120,
-     "k": 2304,
-     "tactic": [
-      [
-       128,
-       8
-      ],
-      [
-       1,
-       1
-      ],
-      true,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8WarpSplitKRunner",
-     "m_bucket": 8,
      "n": 5120,
      "k": 2304,
      "tactic": [
@@ -3077,20 +3029,56 @@
     },
     {
      "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 4,
+     "n": 5120,
+     "k": 2304,
+     "tactic": [
+      32,
+      8,
+      256,
+      4,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8WarpSplitKRunner",
+     "m_bucket": 8,
+     "n": 5120,
+     "k": 2304,
+     "tactic": [
+      32,
+      8,
+      256,
+      8,
+      2
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 16,
      "n": 5120,
      "k": 2304,
      "tactic": [
       [
-       256,
+       128,
        64
       ],
       [
-       4,
-       1
+       1,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -3107,14 +3095,14 @@
      "k": 2304,
      "tactic": [
       [
-       128,
-       128
+       256,
+       192
       ],
       [
        2,
-       4
+       2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -3131,15 +3119,15 @@
      "k": 2304,
      "tactic": [
       [
-       256,
-       128
+       128,
+       256
       ],
       [
        4,
        4
       ],
       false,
-      false,
+      true,
       1
      ],
      "extras": [
@@ -3155,14 +3143,14 @@
      "k": 2304,
      "tactic": [
       [
-       256,
-       256
+       128,
+       192
       ],
       [
-       2,
+       4,
        1
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -3180,14 +3168,14 @@
      "tactic": [
       [
        128,
-       256
+       64
       ],
       [
        4,
        4
       ],
-      false,
       true,
+      false,
       1
      ],
      "extras": [
@@ -3203,12 +3191,12 @@
      "k": 2304,
      "tactic": [
       [
-       128,
-       192
+       256,
+       128
       ],
       [
-       1,
-       1
+       2,
+       4
       ],
       true,
       false,
@@ -3232,7 +3220,7 @@
       ],
       [
        4,
-       1
+       2
       ],
       true,
       true,
@@ -3251,12 +3239,12 @@
      "k": 2304,
      "tactic": [
       [
-       128,
-       256
+       256,
+       192
       ],
       [
        2,
-       2
+       4
       ],
       true,
       false,
@@ -3275,14 +3263,14 @@
      "k": 2304,
      "tactic": [
       [
-       256,
-       256
+       128,
+       192
       ],
       [
        4,
        2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -3303,8 +3291,8 @@
        256
       ],
       [
-       4,
-       4
+       2,
+       1
       ],
       false,
       false,
@@ -3324,13 +3312,13 @@
      "tactic": [
       [
        128,
-       64
+       256
       ],
       [
-       4,
+       1,
        4
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -3348,6 +3336,54 @@
      "tactic": [
       [
        256,
+       192
+      ],
+      [
+       4,
+       4
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 2560,
+     "n": 5120,
+     "k": 2304,
+     "tactic": [
+      [
+       256,
+       64
+      ],
+      [
+       2,
+       1
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 3072,
+     "n": 5120,
+     "k": 2304,
+     "tactic": [
+      [
+       128,
        256
       ],
       [
@@ -3366,7 +3402,7 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 2560,
+     "m_bucket": 3584,
      "n": 5120,
      "k": 2304,
      "tactic": [
@@ -3375,56 +3411,8 @@
        192
       ],
       [
-       1,
-       4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3072,
-     "n": 5120,
-     "k": 2304,
-     "tactic": [
-      [
-       256,
-       256
-      ],
-      [
        4,
        4
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 5120,
-     "k": 2304,
-     "tactic": [
-      [
-       256,
-       192
-      ],
-      [
-       2,
-       1
       ],
       false,
       false,
@@ -3468,13 +3456,13 @@
      "tactic": [
       [
        256,
-       192
+       256
       ],
       [
        2,
-       1
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -3492,14 +3480,14 @@
      "tactic": [
       [
        128,
-       128
+       64
       ],
       [
        1,
-       4
+       2
       ],
       false,
-      false,
+      true,
       1
      ],
      "extras": [
@@ -3515,8 +3503,32 @@
      "k": 8192,
      "tactic": [
       [
+       256,
+       256
+      ],
+      [
+       2,
+       4
+      ],
+      false,
+      true,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 4,
+     "n": 5120,
+     "k": 8192,
+     "tactic": [
+      [
        128,
-       192
+       16
       ],
       [
        4,
@@ -3534,40 +3546,16 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 4,
-     "n": 5120,
-     "k": 8192,
-     "tactic": [
-      [
-       128,
-       192
-      ],
-      [
-       1,
-       4
-      ],
-      false,
-      true,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 8,
      "n": 5120,
      "k": 8192,
      "tactic": [
       [
-       256,
-       192
+       128,
+       256
       ],
       [
-       2,
+       1,
        2
       ],
       false,
@@ -3587,15 +3575,15 @@
      "k": 8192,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
-       2,
+       4,
        4
       ],
       false,
-      false,
+      true,
       1
      ],
      "extras": [
@@ -3611,15 +3599,15 @@
      "k": 8192,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
-       2,
-       4
+       4,
+       1
       ],
-      false,
       true,
+      false,
       1
      ],
      "extras": [
@@ -3635,15 +3623,15 @@
      "k": 8192,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
        2,
-       2
+       4
       ],
-      true,
-      true,
+      false,
+      false,
       1
      ],
      "extras": [
@@ -3660,13 +3648,13 @@
      "tactic": [
       [
        128,
-       128
+       192
       ],
       [
-       1,
+       4,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -3688,9 +3676,9 @@
       ],
       [
        4,
-       1
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -3707,15 +3695,15 @@
      "k": 8192,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
-       1,
-       1
+       4,
+       4
       ],
       false,
-      true,
+      false,
       1
      ],
      "extras": [
@@ -3731,14 +3719,14 @@
      "k": 8192,
      "tactic": [
       [
-       128,
-       128
+       256,
+       192
       ],
       [
-       4,
+       2,
        4
       ],
-      false,
+      true,
       true,
       1
      ],
@@ -3755,15 +3743,15 @@
      "k": 8192,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
        4,
-       2
+       4
       ],
-      false,
       true,
+      false,
       1
      ],
      "extras": [
@@ -3779,11 +3767,11 @@
      "k": 8192,
      "tactic": [
       [
-       256,
-       192
+       128,
+       128
       ],
       [
-       4,
+       2,
        2
       ],
       false,
@@ -3804,14 +3792,14 @@
      "tactic": [
       [
        256,
-       256
+       64
       ],
       [
        4,
-       4
+       2
       ],
       false,
-      true,
+      false,
       1
      ],
      "extras": [
@@ -3827,12 +3815,12 @@
      "k": 8192,
      "tactic": [
       [
-       256,
-       192
+       128,
+       256
       ],
       [
-       2,
-       2
+       1,
+       1
       ],
       false,
       false,
@@ -3875,14 +3863,14 @@
      "k": 8192,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
        4,
-       1
+       4
       ],
-      true,
+      false,
       true,
       1
      ],
@@ -3900,10 +3888,10 @@
      "tactic": [
       [
        128,
-       256
+       64
       ],
       [
-       4,
+       1,
        4
       ],
       false,
@@ -3924,14 +3912,14 @@
      "tactic": [
       [
        128,
-       192
+       256
       ],
       [
-       4,
-       4
+       1,
+       2
       ],
-      false,
-      false,
+      true,
+      true,
       1
      ],
      "extras": [
@@ -3947,15 +3935,15 @@
      "k": 8192,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
-       4,
-       4
+       2,
+       1
       ],
-      true,
       false,
+      true,
       1
      ],
      "extras": [
@@ -3996,13 +3984,13 @@
      "tactic": [
       [
        128,
-       128
+       192
       ],
       [
-       2,
+       4,
        4
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -4023,7 +4011,7 @@
        64
       ],
       [
-       2,
+       4,
        2
       ],
       true,
@@ -4043,8 +4031,8 @@
      "k": 6144,
      "tactic": [
       [
-       128,
-       192
+       256,
+       256
       ],
       [
        4,
@@ -4068,13 +4056,13 @@
      "tactic": [
       [
        256,
-       128
+       192
       ],
       [
        2,
-       2
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -4092,11 +4080,11 @@
      "tactic": [
       [
        128,
-       192
+       64
       ],
       [
-       4,
-       4
+       2,
+       2
       ],
       true,
       false,
@@ -4120,7 +4108,7 @@
       ],
       [
        2,
-       1
+       2
       ],
       false,
       false,
@@ -4140,11 +4128,11 @@
      "tactic": [
       [
        128,
-       192
+       64
       ],
       [
        4,
-       1
+       2
       ],
       true,
       false,
@@ -4163,14 +4151,14 @@
      "k": 6144,
      "tactic": [
       [
-       128,
-       64
+       256,
+       192
       ],
       [
-       1,
-       2
+       4,
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -4188,13 +4176,13 @@
      "tactic": [
       [
        128,
-       256
+       192
       ],
       [
-       2,
+       4,
        2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -4211,12 +4199,12 @@
      "k": 6144,
      "tactic": [
       [
-       128,
-       64
+       256,
+       192
       ],
       [
-       4,
-       4
+       2,
+       2
       ],
       false,
       false,
@@ -4235,8 +4223,8 @@
      "k": 6144,
      "tactic": [
       [
-       128,
-       192
+       256,
+       256
       ],
       [
        4,
@@ -4259,14 +4247,14 @@
      "k": 6144,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
-       4,
+       1,
        4
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -4404,7 +4392,7 @@
      "tactic": [
       [
        256,
-       256
+       192
       ],
       [
        2,
@@ -4498,11 +4486,11 @@
      "n": 32768,
      "k": 1280,
      "tactic": [
-      32,
+      16,
       8,
       256,
-      4,
-      1
+      5,
+      2
      ],
      "extras": [
       "torch.bfloat16",
@@ -4534,10 +4522,10 @@
      "n": 32768,
      "k": 1280,
      "tactic": [
-      32,
+      16,
       8,
       256,
-      4,
+      5,
       1
      ],
      "extras": [
@@ -4572,10 +4560,10 @@
      "tactic": [
       [
        128,
-       192
+       256
       ],
       [
-       2,
+       4,
        4
       ],
       false,
@@ -4596,30 +4584,6 @@
      "tactic": [
       [
        128,
-       128
-      ],
-      [
-       2,
-       2
-      ],
-      false,
-      false,
-      1
-     ],
-     "extras": [
-      "torch.bfloat16",
-      "True"
-     ]
-    },
-    {
-     "op": "mxfp8_gemm",
-     "runner": "CuteDSLMxfp8GemmRunner",
-     "m_bucket": 64,
-     "n": 32768,
-     "k": 1280,
-     "tactic": [
-      [
-       256,
        256
       ],
       [
@@ -4638,19 +4602,43 @@
     {
      "op": "mxfp8_gemm",
      "runner": "CuteDSLMxfp8GemmRunner",
+     "m_bucket": 64,
+     "n": 32768,
+     "k": 1280,
+     "tactic": [
+      [
+       128,
+       128
+      ],
+      [
+       1,
+       2
+      ],
+      true,
+      false,
+      1
+     ],
+     "extras": [
+      "torch.bfloat16",
+      "True"
+     ]
+    },
+    {
+     "op": "mxfp8_gemm",
+     "runner": "CuteDSLMxfp8GemmRunner",
      "m_bucket": 128,
      "n": 32768,
      "k": 1280,
      "tactic": [
       [
        128,
-       192
+       256
       ],
       [
        2,
-       2
+       4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -4667,12 +4655,12 @@
      "k": 1280,
      "tactic": [
       [
-       256,
-       192
+       128,
+       256
       ],
       [
        2,
-       4
+       1
       ],
       false,
       false,
@@ -4692,11 +4680,11 @@
      "tactic": [
       [
        128,
-       128
+       256
       ],
       [
        4,
-       1
+       4
       ],
       false,
       false,
@@ -4715,14 +4703,14 @@
      "k": 1280,
      "tactic": [
       [
-       128,
+       256,
        256
       ],
       [
        4,
        4
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -4739,12 +4727,12 @@
      "k": 1280,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
-       4,
-       4
+       1,
+       2
       ],
       true,
       false,
@@ -4764,11 +4752,11 @@
      "tactic": [
       [
        256,
-       256
+       192
       ],
       [
        2,
-       4
+       1
       ],
       false,
       false,
@@ -4787,12 +4775,12 @@
      "k": 1280,
      "tactic": [
       [
-       256,
-       128
+       128,
+       256
       ],
       [
-       2,
-       2
+       4,
+       4
       ],
       true,
       false,
@@ -4859,14 +4847,14 @@
      "k": 1280,
      "tactic": [
       [
-       256,
-       256
+       128,
+       192
       ],
       [
        4,
-       4
+       1
       ],
-      true,
+      false,
       false,
       1
      ],
@@ -4884,11 +4872,11 @@
      "tactic": [
       [
        128,
-       256
+       128
       ],
       [
-       4,
-       4
+       1,
+       1
       ],
       false,
       false,
@@ -4907,14 +4895,14 @@
      "k": 1280,
      "tactic": [
       [
-       256,
+       128,
        256
       ],
       [
-       4,
-       4
+       1,
+       2
       ],
-      false,
+      true,
       false,
       1
      ],
@@ -4931,12 +4919,12 @@
      "k": 1280,
      "tactic": [
       [
-       256,
+       128,
        192
       ],
       [
        2,
-       4
+       1
       ],
       false,
       false,
@@ -4959,7 +4947,7 @@
        192
       ],
       [
-       2,
+       4,
        1
       ],
       false,
@@ -4985,7 +4973,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      265
+      564
      ],
      "extras": [
       "Module",
@@ -5017,7 +5005,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      216
+      361
      ],
      "extras": [
       "Module",
@@ -5049,7 +5037,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      53
+      682
      ],
      "extras": [
       "Module",
@@ -5081,7 +5069,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      513
+      137
      ],
      "extras": [
       "Module",
@@ -5113,7 +5101,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      233
+      1152
      ],
      "extras": [
       "Module",
@@ -5144,8 +5132,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      16,
-      596
+      8,
+      369
      ],
      "extras": [
       "Module",
@@ -5177,7 +5165,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      487
+      908
      ],
      "extras": [
       "Module",
@@ -5208,8 +5196,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      8,
-      531
+      16,
+      324
      ],
      "extras": [
       "Module",
@@ -5241,7 +5229,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      409
+      21
      ],
      "extras": [
       "Module",
@@ -5273,7 +5261,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      477
+      344
      ],
      "extras": [
       "Module",
@@ -5304,8 +5292,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      32,
-      296
+      16,
+      321
      ],
      "extras": [
       "Module",
@@ -5337,7 +5325,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      477
+      412
      ],
      "extras": [
       "Module",
@@ -5368,8 +5356,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      128,
-      24
+      32,
+      335
      ],
      "extras": [
       "Module",
@@ -5400,8 +5388,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      64,
-      15
+      128,
+      20
      ],
      "extras": [
       "Module",
@@ -5425,6 +5413,38 @@
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1792,
+     "hidden_size": 5120,
+     "intermediate_size": 384,
+     "num_experts": 128,
+     "num_local_experts": 128,
+     "top_k": 3,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      3
+     ],
+     "extras": [
+      "Module",
+      "3",
+      "128",
+      "128",
+      "0",
+      "17827853",
+      "17826828",
+      "0",
+      "5120",
+      "5120",
+      "384",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 2048,
      "hidden_size": 5120,
      "intermediate_size": 384,
      "num_experts": 128,
@@ -5456,38 +5476,6 @@
     },
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 2048,
-     "hidden_size": 5120,
-     "intermediate_size": 384,
-     "num_experts": 128,
-     "num_local_experts": 128,
-     "top_k": 3,
-     "output_width": 5120,
-     "tactic": [
-      64,
-      4
-     ],
-     "extras": [
-      "Module",
-      "3",
-      "128",
-      "128",
-      "0",
-      "17827853",
-      "17826828",
-      "0",
-      "5120",
-      "5120",
-      "384",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 1,
      "hidden_size": 5120,
      "intermediate_size": 384,
@@ -5496,8 +5484,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      16,
-      499
+      8,
+      1325
      ],
      "extras": [
       "Module",
@@ -5528,8 +5516,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      571
+      8,
+      1348
      ],
      "extras": [
       "Module",
@@ -5560,8 +5548,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      1234
+      16,
+      240
      ],
      "extras": [
       "Module",
@@ -5593,7 +5581,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      992
+      1239
      ],
      "extras": [
       "Module",
@@ -5624,8 +5612,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      587
+      16,
+      35
      ],
      "extras": [
       "Module",
@@ -5657,7 +5645,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      216
+      63
      ],
      "extras": [
       "Module",
@@ -5689,7 +5677,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      1222
+      930
      ],
      "extras": [
       "Module",
@@ -5720,8 +5708,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      462
+      16,
+      761
      ],
      "extras": [
       "Module",
@@ -5785,7 +5773,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      390
+      453
      ],
      "extras": [
       "Module",
@@ -5817,7 +5805,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      119
+      558
      ],
      "extras": [
       "Module",
@@ -5849,7 +5837,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      7
+      11
      ],
      "extras": [
       "Module",
@@ -5880,8 +5868,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      104
+      128,
+      23
      ],
      "extras": [
       "Module",
@@ -5912,8 +5900,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      553
+      128,
+      23
      ],
      "extras": [
       "Module",
@@ -5945,7 +5933,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      11
+      3
      ],
      "extras": [
       "Module",
@@ -5977,7 +5965,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      11
+      3
      ],
      "extras": [
       "Module",
@@ -6009,7 +5997,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      68
+      38
      ],
      "extras": [
       "Module",
@@ -6040,8 +6028,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      32,
-      164
+      8,
+      514
      ],
      "extras": [
       "Module",
@@ -6073,7 +6061,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      215
+      516
      ],
      "extras": [
       "Module",
@@ -6104,8 +6092,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      32,
-      46
+      16,
+      665
      ],
      "extras": [
       "Module",
@@ -6137,7 +6125,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      1259
+      1156
      ],
      "extras": [
       "Module",
@@ -6168,8 +6156,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      16,
-      473
+      8,
+      585
      ],
      "extras": [
       "Module",
@@ -6201,7 +6189,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      554
+      623
      ],
      "extras": [
       "Module",
@@ -6233,7 +6221,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      516
+      1302
      ],
      "extras": [
       "Module",
@@ -6264,8 +6252,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      16,
-      21
+      8,
+      796
      ],
      "extras": [
       "Module",
@@ -6296,8 +6284,8 @@
      "top_k": 3,
      "output_width": 5120,
      "tactic": [
-      32,
-      420
+      16,
+      55
      ],
      "extras": [
       "Module",
@@ -6329,7 +6317,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      324
+      358
      ],
      "extras": [
       "Module",
@@ -6361,7 +6349,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      354
+      430
      ],
      "extras": [
       "Module",
@@ -6393,7 +6381,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      190
+      549
      ],
      "extras": [
       "Module",
@@ -6426,6 +6414,38 @@
      "tactic": [
       256,
       0
+     ],
+     "extras": [
+      "Module",
+      "3",
+      "16",
+      "128",
+      "0",
+      "17827853",
+      "17826828",
+      "0",
+      "5120",
+      "5120",
+      "2304",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 1792,
+     "hidden_size": 5120,
+     "intermediate_size": 2304,
+     "num_experts": 128,
+     "num_local_experts": 16,
+     "top_k": 3,
+     "output_width": 5120,
+     "tactic": [
+      128,
+      30
      ],
      "extras": [
       "Module",
@@ -6488,8 +6508,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      1228
+      32,
+      21
      ],
      "extras": [
       "Module",
@@ -6520,8 +6540,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      1349
+      32,
+      494
      ],
      "extras": [
       "Module",
@@ -6552,8 +6572,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      555
+      16,
+      612
      ],
      "extras": [
       "Module",
@@ -6585,7 +6605,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      140
+      239
      ],
      "extras": [
       "Module",
@@ -6617,7 +6637,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      914
+      1034
      ],
      "extras": [
       "Module",
@@ -6648,8 +6668,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      16,
-      47
+      8,
+      585
      ],
      "extras": [
       "Module",
@@ -6680,8 +6700,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      988
+      16,
+      326
      ],
      "extras": [
       "Module",
@@ -6713,7 +6733,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      718
+      360
      ],
      "extras": [
       "Module",
@@ -6777,7 +6797,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      391
+      776
      ],
      "extras": [
       "Module",
@@ -6808,8 +6828,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      16,
-      783
+      128,
+      19
      ],
      "extras": [
       "Module",
@@ -6841,7 +6861,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      25
+      22
      ],
      "extras": [
       "Module",
@@ -6873,7 +6893,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      23
+      22
      ],
      "extras": [
       "Module",
@@ -6905,7 +6925,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      22
+      21
      ],
      "extras": [
       "Module",
@@ -6969,7 +6989,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      21
+      26
      ],
      "extras": [
       "Module",
@@ -7001,7 +7021,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      119
+      209
      ],
      "extras": [
       "Module",
@@ -7033,7 +7053,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      67
+      311
      ],
      "extras": [
       "Module",
@@ -7064,8 +7084,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      338
+      32,
+      157
      ],
      "extras": [
       "Module",
@@ -7096,8 +7116,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      8,
-      224
+      32,
+      93
      ],
      "extras": [
       "Module",
@@ -7129,7 +7149,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      303
+      225
      ],
      "extras": [
       "Module",
@@ -7161,7 +7181,7 @@
      "output_width": 5120,
      "tactic": [
       16,
-      181
+      189
      ],
      "extras": [
       "Module",
@@ -7192,8 +7212,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      16,
-      28
+      8,
+      40
      ],
      "extras": [
       "Module",
@@ -7217,6 +7237,70 @@
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 128,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      199
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 256,
+     "hidden_size": 5120,
+     "intermediate_size": 320,
+     "num_experts": 384,
+     "num_local_experts": 384,
+     "top_k": 6,
+     "output_width": 5120,
+     "tactic": [
+      8,
+      319
+     ],
+     "extras": [
+      "Module",
+      "6",
+      "384",
+      "384",
+      "0",
+      "17826818",
+      "17826818",
+      "0",
+      "5120",
+      "5120",
+      "320",
+      "3",
+      "True",
+      "0",
+      "False",
+      "False"
+     ]
+    },
+    {
+     "op": "flashinfer::trtllm_fp4_block_scale_moe",
+     "m_bucket": 512,
      "hidden_size": 5120,
      "intermediate_size": 320,
      "num_experts": 384,
@@ -7248,70 +7332,6 @@
     },
     {
      "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 256,
-     "hidden_size": 5120,
-     "intermediate_size": 320,
-     "num_experts": 384,
-     "num_local_experts": 384,
-     "top_k": 6,
-     "output_width": 5120,
-     "tactic": [
-      16,
-      212
-     ],
-     "extras": [
-      "Module",
-      "6",
-      "384",
-      "384",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "5120",
-      "5120",
-      "320",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 512,
-     "hidden_size": 5120,
-     "intermediate_size": 320,
-     "num_experts": 384,
-     "num_local_experts": 384,
-     "top_k": 6,
-     "output_width": 5120,
-     "tactic": [
-      16,
-      309
-     ],
-     "extras": [
-      "Module",
-      "6",
-      "384",
-      "384",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "5120",
-      "5120",
-      "320",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
      "m_bucket": 768,
      "hidden_size": 5120,
      "intermediate_size": 320,
@@ -7320,8 +7340,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      122
+      64,
+      18
      ],
      "extras": [
       "Module",
@@ -7352,8 +7372,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      339
+      64,
+      23
      ],
      "extras": [
       "Module",
@@ -7384,8 +7404,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      114
+      64,
+      22
      ],
      "extras": [
       "Module",
@@ -7417,7 +7437,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      67
+      18
      ],
      "extras": [
       "Module",
@@ -7449,7 +7469,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      6
+      71
      ],
      "extras": [
       "Module",
@@ -7481,7 +7501,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      7
+      58
      ],
      "extras": [
       "Module",
@@ -7513,7 +7533,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      348
+      13
      ],
      "extras": [
       "Module",
@@ -7545,7 +7565,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      220
+      179
      ],
      "extras": [
       "Module",
@@ -7577,7 +7597,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      337
+      382
      ],
      "extras": [
       "Module",
@@ -7609,7 +7629,7 @@
      "output_width": 5120,
      "tactic": [
       8,
-      112
+      43
      ],
      "extras": [
       "Module",
@@ -7640,8 +7660,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      338
+      16,
+      29
      ],
      "extras": [
       "Module",
@@ -7672,8 +7692,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      32,
-      152
+      8,
+      27
      ],
      "extras": [
       "Module",
@@ -7704,8 +7724,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      16,
-      177
+      32,
+      280
      ],
      "extras": [
       "Module",
@@ -7737,7 +7757,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      19
+      91
      ],
      "extras": [
       "Module",
@@ -7769,7 +7789,7 @@
      "output_width": 5120,
      "tactic": [
       64,
-      18
+      67
      ],
      "extras": [
       "Module",
@@ -7800,8 +7820,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      64,
-      66
+      32,
+      338
      ],
      "extras": [
       "Module",
@@ -7832,8 +7852,8 @@
      "top_k": 6,
      "output_width": 5120,
      "tactic": [
-      64,
-      66
+      128,
+      54
      ],
      "extras": [
       "Module",
@@ -7865,7 +7885,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      79
+      54
      ],
      "extras": [
       "Module",
@@ -7897,39 +7917,7 @@
      "output_width": 5120,
      "tactic": [
       128,
-      78
-     ],
-     "extras": [
-      "Module",
-      "6",
-      "48",
-      "384",
-      "0",
-      "17826818",
-      "17826818",
-      "0",
-      "5120",
-      "5120",
-      "2304",
-      "3",
-      "True",
-      "0",
-      "False",
-      "False"
-     ]
-    },
-    {
-     "op": "flashinfer::trtllm_fp4_block_scale_moe",
-     "m_bucket": 1536,
-     "hidden_size": 5120,
-     "intermediate_size": 2304,
-     "num_experts": 384,
-     "num_local_experts": 48,
-     "top_k": 6,
-     "output_width": 5120,
-     "tactic": [
-      128,
-      60
+      94
      ],
      "extras": [
       "Module",
@@ -7961,7 +7949,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      218
+      345
      ],
      "extras": [
       "Module",
@@ -7993,7 +7981,7 @@
      "output_width": 5120,
      "tactic": [
       32,
-      218
+      345
      ],
      "extras": [
       "Module",
