@@ -13,15 +13,15 @@
   {
    "_metadata": {
     "flashinfer_version": "0.7.4",
-    "cuda_version": "13.0",
-    "cublas_version": "13.1.1",
+    "cuda_version": "13.2",
+    "cublas_version": "13.4.1",
     "cudnn_version": "92400",
     "cudnn_frontend_version": "1.32.1",
-    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:2971a66c99863e19ed0b0a24f07be1f4ef23fede5fb6f08a38fffa092fc665eb;nvidia-cutlass-dsl-libs-base==4.8.0:a212d52949d31f6e076b3b29d69ec6fca4c86420bcd385e7298759e353450e4c;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu130:08100c3f7400f6c8ebf6812123a364d0104f62d2d207bf9f44340cb18be7b39c",
+    "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:2f9263c235c1e92b3b1bd515c496b90e0aad32c85a9866131205eb194de6d0b8;nvidia-cutlass-dsl-libs-base==4.8.0:85234a1ec057f9070eefe3ef26b0281a97220971462aee09dec6a629e28195ba;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu132:430700990f40d9fa9bf2c5c727127f11a814b5d641e44a6ff5d1aa6d7cd539ab",
     "gpu": "NVIDIA GeForce RTX 5090"
    },
    "_source": {
-    "flashinfer_cache_sha256": "5ab27f7129a2988b2b01ef7a35756a1954779b550b170661aeb9a1147eb40a60"
+    "flashinfer_cache_sha256": "e1c156d8c0e2ef80ac545035e3195b8c45b9d632940bf7331b42a5f9dfa58fad"
    },
    "flashinfer": [
     {
@@ -30,7 +30,7 @@
      "m_bucket": 1,
      "n": 5120,
      "k": 8704,
-     "tactic": 4,
+     "tactic": 6,
      "extras": []
     },
     {
@@ -39,7 +39,7 @@
      "m_bucket": 2,
      "n": 5120,
      "k": 8704,
-     "tactic": 4,
+     "tactic": 6,
      "extras": []
     },
     {
@@ -102,7 +102,7 @@
      "m_bucket": 1,
      "n": 5120,
      "k": 17408,
-     "tactic": 6,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -111,7 +111,7 @@
      "m_bucket": 2,
      "n": 5120,
      "k": 17408,
-     "tactic": 6,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -129,7 +129,7 @@
      "m_bucket": 8,
      "n": 5120,
      "k": 17408,
-     "tactic": 4,
+     "tactic": 6,
      "extras": []
     },
     {
@@ -156,7 +156,7 @@
      "m_bucket": 2,
      "n": 17408,
      "k": 5120,
-     "tactic": 0,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -183,7 +183,7 @@
      "m_bucket": 16,
      "n": 17408,
      "k": 5120,
-     "tactic": 0,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -201,7 +201,7 @@
      "m_bucket": 64,
      "n": 17408,
      "k": 5120,
-     "tactic": 12,
+     "tactic": 14,
      "extras": []
     },
     {
@@ -237,7 +237,7 @@
      "m_bucket": 8,
      "n": 34816,
      "k": 5120,
-     "tactic": 0,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -264,7 +264,7 @@
      "m_bucket": 2,
      "n": 124160,
      "k": 5120,
-     "tactic": 12,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -273,7 +273,7 @@
      "m_bucket": 4,
      "n": 124160,
      "k": 5120,
-     "tactic": 12,
+     "tactic": 6,
      "extras": []
     },
     {
@@ -282,7 +282,7 @@
      "m_bucket": 8,
      "n": 124160,
      "k": 5120,
-     "tactic": 4,
+     "tactic": 0,
      "extras": []
     },
     {
@@ -291,7 +291,7 @@
      "m_bucket": 16,
      "n": 124160,
      "k": 5120,
-     "tactic": 4,
+     "tactic": 6,
      "extras": []
     },
     {
@@ -300,7 +300,7 @@
      "m_bucket": 32,
      "n": 124160,
      "k": 5120,
-     "tactic": 0,
+     "tactic": 12,
      "extras": []
     },
     {
@@ -318,7 +318,7 @@
      "m_bucket": 2,
      "n": 248320,
      "k": 5120,
-     "tactic": 2,
+     "tactic": 4,
      "extras": []
     },
     {
@@ -336,7 +336,7 @@
      "m_bucket": 1,
      "n": 5120,
      "k": 3072,
-     "tactic": 2,
+     "tactic": 3,
      "extras": [
       "torch.float8_e4m3fn",
       "torch.float8_e4m3fn",
@@ -362,7 +362,7 @@
      "m_bucket": 4,
      "n": 5120,
      "k": 3072,
-     "tactic": 4,
+     "tactic": 2,
      "extras": [
       "torch.float8_e4m3fn",
       "torch.float8_e4m3fn",
@@ -401,7 +401,7 @@
      "m_bucket": 32,
      "n": 5120,
      "k": 3072,
-     "tactic": 2,
+     "tactic": 1,
      "extras": [
       "torch.float8_e4m3fn",
       "torch.float8_e4m3fn",
@@ -463,327 +463,484 @@
     {
      "op": "fp8_gemm",
      "runner": "CublasFp8GemmRunner",
+     "m_bucket": 1,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 2,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 8,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 1,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 16,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 2,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 32,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 3,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 64,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 1,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 128,
+     "n": 7168,
+     "k": 5120,
+     "tactic": 2,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 2,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
      "m_bucket": 4,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 8,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 1,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 16,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 3,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 32,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 64,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 1,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 128,
+     "n": 8192,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 1,
+     "n": 14336,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 2,
+     "n": 14336,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 4,
+     "n": 14336,
+     "k": 5120,
+     "tactic": 3,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 8,
+     "n": 14336,
+     "k": 5120,
+     "tactic": 3,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 16,
+     "n": 14336,
+     "k": 5120,
+     "tactic": 6,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 1,
+     "n": 16384,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 2,
+     "n": 16384,
+     "k": 5120,
+     "tactic": 0,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 4,
+     "n": 16384,
+     "k": 5120,
+     "tactic": 3,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 8,
+     "n": 16384,
+     "k": 5120,
+     "tactic": 2,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp8_gemm",
+     "runner": "CublasFp8GemmRunner",
+     "m_bucket": 16,
+     "n": 16384,
+     "k": 5120,
+     "tactic": 6,
+     "extras": [
+      "torch.float8_e4m3fn",
+      "torch.float8_e4m3fn",
+      "torch.bfloat16"
+     ]
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 768,
      "n": 5120,
-     "k": 6144,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "k": 8704,
+     "tactic": 26,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 1,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1792,
+     "n": 5120,
+     "k": 8704,
+     "tactic": 26,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 2,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 2560,
+     "n": 5120,
+     "k": 8704,
+     "tactic": 25,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 4,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 3584,
+     "n": 5120,
+     "k": 8704,
+     "tactic": 25,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 8,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 16,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 2,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
      "m_bucket": 32,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 3,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "n": 5120,
+     "k": 17408,
+     "tactic": 4,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
      "m_bucket": 64,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "n": 5120,
+     "k": 17408,
+     "tactic": 4,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
      "m_bucket": 128,
-     "n": 7168,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "n": 5120,
+     "k": 17408,
+     "tactic": 12,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 1,
-     "n": 8192,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 768,
+     "n": 5120,
+     "k": 17408,
+     "tactic": 26,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 2,
-     "n": 8192,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1792,
+     "n": 5120,
+     "k": 17408,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 8,
-     "n": 8192,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 3072,
+     "n": 5120,
+     "k": 17408,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 16,
-     "n": 8192,
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 256,
+     "n": 17408,
      "k": 5120,
-     "tactic": 3,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1280,
+     "n": 17408,
+     "k": 5120,
+     "tactic": 26,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1792,
+     "n": 17408,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 2560,
+     "n": 17408,
+     "k": 5120,
+     "tactic": 25,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 3584,
+     "n": 17408,
+     "k": 5120,
+     "tactic": 25,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
      "m_bucket": 32,
-     "n": 8192,
+     "n": 34816,
      "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "tactic": 4,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
      "m_bucket": 64,
-     "n": 8192,
+     "n": 34816,
      "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 128,
-     "n": 8192,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 1,
-     "n": 14336,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 4,
-     "n": 14336,
-     "k": 5120,
-     "tactic": 3,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 8,
-     "n": 14336,
-     "k": 5120,
-     "tactic": 3,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 16,
-     "n": 14336,
-     "k": 5120,
-     "tactic": 6,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 1,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 2,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 0,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 4,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 3,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 8,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 2,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 16,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 6,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ]
+     "tactic": 8,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
      "op": "fp8_gemm",
@@ -791,7 +948,7 @@
      "m_bucket": 1280,
      "n": 5120,
      "k": 3072,
-     "tactic": 2,
+     "tactic": 3,
      "extras": [
       "torch.float8_e4m3fn",
       "torch.float8_e4m3fn",
@@ -830,20 +987,6 @@
     {
      "op": "fp8_gemm",
      "runner": "CublasFp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 5120,
-     "k": 3072,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
      "m_bucket": 4096,
      "n": 7168,
      "k": 5120,
@@ -872,187 +1015,15 @@
     {
      "op": "fp8_gemm",
      "runner": "CublasFp8GemmRunner",
-     "m_bucket": 4096,
-     "n": 8192,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 3584,
-     "n": 14336,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
      "m_bucket": 3072,
      "n": 16384,
      "k": 5120,
-     "tactic": 1,
+     "tactic": 4,
      "extras": [
       "torch.float8_e4m3fn",
       "torch.float8_e4m3fn",
       "torch.bfloat16"
      ],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp8_gemm",
-     "runner": "CublasFp8GemmRunner",
-     "m_bucket": 4096,
-     "n": 16384,
-     "k": 5120,
-     "tactic": 1,
-     "extras": [
-      "torch.float8_e4m3fn",
-      "torch.float8_e4m3fn",
-      "torch.bfloat16"
-     ],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 5120,
-     "k": 8704,
-     "tactic": 26,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 1792,
-     "n": 5120,
-     "k": 8704,
-     "tactic": 24,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 3072,
-     "n": 5120,
-     "k": 8704,
-     "tactic": 24,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 32,
-     "n": 5120,
-     "k": 17408,
-     "tactic": 4,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 64,
-     "n": 5120,
-     "k": 17408,
-     "tactic": 4,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 128,
-     "n": 5120,
-     "k": 17408,
-     "tactic": 12,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 768,
-     "n": 5120,
-     "k": 17408,
-     "tactic": 26,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 1792,
-     "n": 5120,
-     "k": 17408,
-     "tactic": 24,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 256,
-     "n": 17408,
-     "k": 5120,
-     "tactic": 24,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 1280,
-     "n": 17408,
-     "k": 5120,
-     "tactic": 26,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 3584,
-     "n": 17408,
-     "k": 5120,
-     "tactic": 24,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 32,
-     "n": 34816,
-     "k": 5120,
-     "tactic": 4,
-     "extras": [],
-     "recorded_by": "tools/aot/tune_identical_tactics.py"
-    },
-    {
-     "op": "fp4_gemm",
-     "runner": "CutlassFp4GemmRunner",
-     "m_bucket": 64,
-     "n": 34816,
-     "k": 5120,
-     "tactic": 12,
-     "extras": [],
      "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
     {
@@ -1062,6 +1033,86 @@
      "n": 124160,
      "k": 5120,
      "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1024,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1280,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1792,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 2048,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 2560,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 3072,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 3584,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 4096,
+     "n": 124160,
+     "k": 5120,
+     "tactic": 24,
      "extras": [],
      "recorded_by": "tools/aot/tune_identical_tactics.py"
     },
@@ -1102,6 +1153,56 @@
      "n": 248320,
      "k": 5120,
      "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 512,
+     "n": 248320,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1024,
+     "n": 248320,
+     "k": 5120,
+     "tactic": 27,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1280,
+     "n": 248320,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1536,
+     "n": 248320,
+     "k": 5120,
+     "tactic": 24,
+     "extras": [],
+     "recorded_by": "tools/aot/tune_identical_tactics.py"
+    },
+    {
+     "op": "fp4_gemm",
+     "runner": "CutlassFp4GemmRunner",
+     "m_bucket": 1792,
+     "n": 248320,
+     "k": 5120,
+     "tactic": 27,
      "extras": [],
      "recorded_by": "tools/aot/tune_identical_tactics.py"
     }

@@ -36,7 +36,7 @@
 # snapshot.ubuntu.com intermittently answers 5xx or stalls. apt only warns
 # when an index fails and then cannot find the packages, so apt retries each
 # download with backoff and a bounded timeout.
-ARG CUDA_IMAGE=nvidia/cuda:13.0.3-devel-ubuntu24.04@sha256:b7ae301dea2c162444795462ce17a05f6a516e5a75944b57af5b88540a1a2266
+ARG CUDA_IMAGE=nvidia/cuda:13.2.1-devel-ubuntu24.04@sha256:44a9504c6dfb50b1241464241b02a93871928f373de6f5a644cf5fe9f080aa63
 FROM ${CUDA_IMAGE}
 
 ARG UBUNTU_SNAPSHOT=20260926T000000Z
@@ -63,7 +63,7 @@ RUN mkdir /tmp/apt-nvidia \
 COPY docker/requirements-build.lock /opt/qvac-grid-build/requirements-build.lock
 RUN python3.12 -m venv /opt/qvac-grid-build/venv \
  && /opt/qvac-grid-build/venv/bin/pip install --no-cache-dir --require-hashes --no-deps \
-      --index-url https://download.pytorch.org/whl/cu130 \
+      --index-url https://download.pytorch.org/whl/cu132 \
       --extra-index-url https://pypi.org/simple \
       -r /opt/qvac-grid-build/requirements-build.lock
 

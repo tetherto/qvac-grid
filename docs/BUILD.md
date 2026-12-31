@@ -10,7 +10,7 @@ For tests without CUDA or a checkpoint, skip to [local CI](#local-ci-and-parser-
 ## Quick start: H100 with Docker
 
 This example runs BF16 Qwen3.8-27B on two H100s. You need x86_64 Linux,
-Docker, the NVIDIA Container Toolkit, a CUDA 13.0-compatible driver and
+Docker, the NVIDIA Container Toolkit, a CUDA 13 driver (R580 or newer) and
 network access. Replace the checkpoint path with a directory containing
 the config, tokenizer and safetensors.
 
@@ -60,7 +60,7 @@ are pinned in `cmake/QvacGridDependencies.cmake`.
 | ZeroMQ with cppzmq, msgpack (C++), libunistring, PCRE2 | System packages: `libzmq3-dev cppzmq-dev libmsgpack-cxx-dev libunistring-dev libpcre2-dev` on Ubuntu 24.04; on 22.04 `libzmq3-dev` ships `zmq.hpp` and `libmsgpack-dev` the C++ headers |
 | PNG and JPEG | System packages `libpng-dev libjpeg-turbo8-dev`; CMake's standard package-root overrides apply |
 | BLAKE3 C library 1.8.2 | Fetched by CMake from the SHA-256-pinned BLAKE3 release archive |
-| CUDA 13.0 toolkit | The image's base, or NVIDIA's installer |
+| CUDA 13.2 toolkit | The image's base, or NVIDIA's installer |
 | LibTorch, NCCL, TVM-FFI, XGrammar, and the kernel compilers the run-time sidecar uses (Triton, TileLang, CuTe DSL, FlashInfer, DeepGEMM) | A Python 3.12 virtual environment installed from `docker/requirements-build.lock` |
 | XGrammar C++ headers | The xgrammar 0.2.7 source archive (the wheel ships only the library) |
 
@@ -83,15 +83,8 @@ docker run --rm -v "$PWD:/src" -w /src qvac-grid-build \
   sh -c 'cmake --preset release-sm90 && cmake --build --preset release-sm90 --target qvac_grid_server'
 ```
 
-The image defaults to H100. Set `--build-arg QVAC_GRID_TORCH_CUDA_ARCH_LIST=12.0a`
-for RTX 5090. For B300, FlashMLA requires nvcc 13.1 or later. Use both
-build arguments below.
-
-```bash
-docker build -f docker/build.Dockerfile -t qvac-grid-build-sm103 \
-  --build-arg QVAC_GRID_TORCH_CUDA_ARCH_LIST=10.3a \
-  --build-arg CUDA_IMAGE=nvidia/cuda:13.2.1-devel-ubuntu24.04@sha256:44a9504c6dfb50b1241464241b02a93871928f373de6f5a644cf5fe9f080aa63 .
-```
+The image defaults to H100. Set `--build-arg QVAC_GRID_TORCH_CUDA_ARCH_LIST`
+to `12.0a` for RTX 5090 or `10.3a` for B300.
 
 The locked wheels target x86_64. DGX Spark needs a native ARM64 toolchain
 and compatible libraries. For serving, keep the checkout at `/src` in the
@@ -100,7 +93,7 @@ image or [override the recorded paths](RUNNING.md#compile-sidecar).
 #### Native setup
 
 On x86_64 Linux, install the development packages above. Set `CUDA_RUNFILE`
-to the path of the downloaded CUDA 13.0 toolkit installer. Run the following
+to the path of the downloaded CUDA 13.2 toolkit installer. Run the following
 from the repository root in Bash.
 
 ```bash
@@ -111,7 +104,7 @@ sh "${CUDA_RUNFILE:?Set CUDA_RUNFILE to the installer path}" --silent --toolkit 
 
 python3.12 -m venv "$TOOLCHAIN/venv"
 "$TOOLCHAIN/venv/bin/pip" install --require-hashes --no-deps \
-  --index-url https://download.pytorch.org/whl/cu130 \
+  --index-url https://download.pytorch.org/whl/cu132 \
   --extra-index-url https://pypi.org/simple \
   -r docker/requirements-build.lock
 
@@ -160,7 +153,7 @@ hash-pinned Ubuntu packages into a prefix with
 [shared build inputs](../tools/refactor_gate/README.md#shared-h100-build-inputs).
 
 An Ubuntu 22.04 x86_64 host without Docker, root access or Python 3.12 can
-skip the steps above when clang 22 (`/usr/bin/clang++-22`), a CUDA 13.0
+skip the steps above when clang 22 (`/usr/bin/clang++-22`), a CUDA 13.2
 toolkit, CMake, Ninja and the ZeroMQ, msgpack and libunistring development
 packages are already installed. The `toolchain` phase of
 [`tools/ci/provision-native.sh`](#native-runner-provisioning) needs no root.

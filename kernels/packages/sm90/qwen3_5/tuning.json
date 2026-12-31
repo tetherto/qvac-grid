@@ -76,21 +76,21 @@
     {
       "_metadata": {
         "flashinfer_version": "0.7.4",
-        "cuda_version": "13.0",
-        "cublas_version": "13.1.1",
+        "cuda_version": "13.2",
+        "cublas_version": "13.4.1",
         "cudnn_version": "92400",
         "cudnn_frontend_version": "1.32.1",
-        "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:3a39c9841ae320effc42bfed7706e579fc1a22d18edc550bc603ce71c483b70b;nvidia-cutlass-dsl-libs-base==4.8.0:6cd55588448374d01fb369cb0b78cafd452dc2e9ba7a1746db7719f9054ea731;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1:9139431ee48873ee481885a71e0ebd866c49a65816a2f5678167f201dcf0d3d5",
+        "cutlass_dsl_version": "cpython-312;cpython-312-x86_64-linux-gnu;apache-tvm-ffi==0.1.11:f6723b17f7cb983e4a269ee20b1295a8ed45adeb48e05d78023551a09225591c;nvidia-cutlass-dsl-libs-base==4.8.0:404637641f034c08e284732a3a7597e1fc4167199c35c3454054505f0557e74b;nvidia-cutlass-dsl-libs-core==4.8.0:b13540e90431e787e7a8f471bd4d33c33b7523933b5b752e8875d9193d93a25d;nvidia-cutlass-dsl-libs-cu12==4.8.0:a31ec0fab7c927440115179322b0f5e300ea02537fb0b954b8250f1dd40f07ef;nvidia-cutlass-dsl-libs-cu13==4.8.0:b952427c120d0176c9cca03f49c104d27c4ba748ad4bec082dd196c9238be042;nvidia-cutlass-dsl==4.8.0:b166b4850f417452e6b81c6c1e7a02e358786cbb1eef0a4fc5e7b04cdaceff2e;torch==2.14.1+cu132:70358de9c049dbadf445cfa25228d058defb1f57f9779f4e577da9abbc4695f7",
         "gpu": "NVIDIA H100 80GB HBM3"
       },
       "_source": {
-        "flashinfer_cache_sha256": "9982d04644258b3fcd31b0a1a7f8757db070bc5840b025f695e201d5a92192a3"
+        "flashinfer_cache_sha256": "45c0e6a350bc192452a1cdab9b0425cba740279762ce7257fa367e17f086ba75"
       },
       "flashinfer": [
         {
           "op": "fp8_gemm",
           "runner": "CublasFp8GemmRunner",
-          "m_bucket": 2,
+          "m_bucket": 1,
           "n": 5120,
           "k": 6144,
           "tactic": 0,
@@ -104,6 +104,19 @@
           "op": "fp8_gemm",
           "runner": "CublasFp8GemmRunner",
           "m_bucket": 8,
+          "n": 5120,
+          "k": 6144,
+          "tactic": 0,
+          "extras": [
+            "torch.float8_e4m3fn",
+            "torch.float8_e4m3fn",
+            "torch.bfloat16"
+          ]
+        },
+        {
+          "op": "fp8_gemm",
+          "runner": "CublasFp8GemmRunner",
+          "m_bucket": 16,
           "n": 5120,
           "k": 6144,
           "tactic": 0,
@@ -130,6 +143,19 @@
           "op": "fp8_gemm",
           "runner": "CublasFp8GemmRunner",
           "m_bucket": 2,
+          "n": 14336,
+          "k": 5120,
+          "tactic": 0,
+          "extras": [
+            "torch.float8_e4m3fn",
+            "torch.float8_e4m3fn",
+            "torch.bfloat16"
+          ]
+        },
+        {
+          "op": "fp8_gemm",
+          "runner": "CublasFp8GemmRunner",
+          "m_bucket": 4,
           "n": 14336,
           "k": 5120,
           "tactic": 0,
@@ -158,7 +184,7 @@
           "m_bucket": 16,
           "n": 14336,
           "k": 5120,
-          "tactic": 4,
+          "tactic": 2,
           "extras": [
             "torch.float8_e4m3fn",
             "torch.float8_e4m3fn",
@@ -171,7 +197,7 @@
           "m_bucket": 1,
           "n": 16384,
           "k": 5120,
-          "tactic": 2,
+          "tactic": 0,
           "extras": [
             "torch.float8_e4m3fn",
             "torch.float8_e4m3fn",
@@ -197,19 +223,6 @@
           "m_bucket": 4,
           "n": 16384,
           "k": 5120,
-          "tactic": 0,
-          "extras": [
-            "torch.float8_e4m3fn",
-            "torch.float8_e4m3fn",
-            "torch.bfloat16"
-          ]
-        },
-        {
-          "op": "fp8_gemm",
-          "runner": "CublasFp8GemmRunner",
-          "m_bucket": 8,
-          "n": 16384,
-          "k": 5120,
           "tactic": 2,
           "extras": [
             "torch.float8_e4m3fn",
@@ -220,7 +233,7 @@
         {
           "op": "fp8_gemm",
           "runner": "CublasFp8GemmRunner",
-          "m_bucket": 16,
+          "m_bucket": 8,
           "n": 16384,
           "k": 5120,
           "tactic": 2,

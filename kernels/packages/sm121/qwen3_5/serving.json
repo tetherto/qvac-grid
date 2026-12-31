@@ -1,5 +1,5 @@
 {
- "note": "Prefill limits and reference arguments from pinned SGLang serving nvidia/Qwen3.8-27B-NVFP4 on DGX Spark (GB10).",
+ "note": "Prefill limits and reference arguments from pinned SGLang serving RadixArk/Qwen3.8-27B-NVFP4 on DGX Spark (GB10).",
  "chunked_prefill_size": 8192,
  "max_prefill_tokens": 16384,
  "reference_runs": {
