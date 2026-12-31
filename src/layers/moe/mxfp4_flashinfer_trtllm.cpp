@@ -158,7 +158,8 @@ void Mxfp4FlashinferTrtllmMoEMethod::create_moe_runner(FusedMoE& layer,
     // FlashInfer uses the do_finalize=False placeholder in its tactic key.
     const bool full_shape = !defer || (rows > 96 && rows <= 384);
     auto output = at::empty({rows, full_shape ? hidden : 0}, x.options());
-    const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1))
+    const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1),
+                                                        AutotuneTable::kTrtllmMxfp4MoeFormats)
                                 : std::array<std::int64_t, 2>{-1, -1};
     const auto owned = [](const at::Tensor& t) {
       return tvm::ffi::Optional<tvm::ffi::Tensor>(tvm_bridge::owning_tensor(t));

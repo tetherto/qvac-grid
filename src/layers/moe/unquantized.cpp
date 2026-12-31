@@ -378,6 +378,7 @@ StandardCombineInput UnquantizedFusedMoEMethod::run_trtllm(FusedMoE& layer,
   const auto weights = at::empty({0}, logits.options());
   const auto tactic = trtllm_tuning_
       ? trtllm_tuning_->trtllm_moe_tactic(trtllm_shape_, x.size(0), output.size(1),
+                                          AutotuneTable::kTrtllmBf16MoeFormats,
                                           AutotuneTable::kTrtllmBf16MoeOp)
       : std::array<std::int64_t, 2>{-1, -1};
   const auto optional_tensor = [](const at::Tensor& t) {

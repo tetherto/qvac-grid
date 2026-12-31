@@ -201,7 +201,8 @@ StandardCombineInput Fp8BlockFlashinferTrtllmMoEMethod::run(FusedMoE& layer,
   const auto weights = at::empty({0}, logits.options());
   // AutoTuner.choose_one: a packaged winner for hybrid_bucket(rows), or the
   // untuned [-1, -1] that lets the module choose its tile and config.
-  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1), kOp)
+  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1),
+                                                      AutotuneTable::kTrtllmFp8MoeFormats, kOp)
                               : std::array<std::int64_t, 2>{-1, -1};
   tvm::ffi::Any groups_arg, topk_groups_arg;
   if (routing.num_expert_group) groups_arg = *routing.num_expert_group;
@@ -251,7 +252,8 @@ at::Tensor Fp8BlockFlashinferTrtllmMoEMethod::run_prequantized(FusedMoE& layer, 
   auto output = at::empty({rows, c.hidden_size}, a_q.options().dtype(at::kBFloat16));
   const auto ids = at::empty({0}, a_q.options().dtype(at::kInt));
   const auto weights = at::empty({0}, logits.options());
-  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1), kOp)
+  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1),
+                                                      AutotuneTable::kTrtllmFp8MoeFormats, kOp)
                               : std::array<std::int64_t, 2>{-1, -1};
   tvm::ffi::Any groups_arg, topk_groups_arg;
   if (routing.num_expert_group) groups_arg = *routing.num_expert_group;
@@ -310,7 +312,8 @@ at::Tensor Fp8BlockFlashinferTrtllmMoEMethod::launch_routed(FusedMoE& layer, con
                           given.scalar_type() != at::kBFloat16 || !given.is_contiguous()))
     throw std::invalid_argument("flashinfer_trtllm FP8 routed MoE: the given output does not match the rows");
   auto output = given.defined() ? given : at::empty({rows, c.hidden_size}, a_q.options().dtype(at::kBFloat16));
-  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1), kOp)
+  const auto tactic = tuning_ ? tuning_->trtllm_moe_tactic(tuned_shape_, rows, output.size(1),
+                                                      AutotuneTable::kTrtllmFp8MoeFormats, kOp)
                               : std::array<std::int64_t, 2>{-1, -1};
   const bool pdl = pdl_ && device_capability(device_) != 107;
   const auto none = nullptr;
